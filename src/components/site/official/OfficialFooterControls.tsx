@@ -1,32 +1,35 @@
 'use client'
 import { useEffect, useId, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { usePathname } from 'next/navigation'
 
 const LANGUAGES = [
-  'English',
-  '简体中文',
-  '繁體中文（台灣）',
-  '繁體中文（香港）',
-  '日本語',
-  '한국어',
-  'ไทย',
-  'Tiếng Việt',
-  'हिन्दी',
-  'español (España)',
-  'español (Latinoamérica)',
-  'Deutsch',
-  'français (France)',
-  'italiano',
-  'português (Brasil)',
-  'português (Portugal)',
-  'Türkçe',
-  'русский',
-  'українська',
-  'العربية',
-]
+  ['English', 'English'],
+  ['简体中文', 'Chinese (Simplified)'],
+  ['繁體中文（台灣）', 'Chinese (Traditional, Taiwan)'],
+  ['繁體中文（香港）', 'Chinese (Traditional, Hong Kong)'],
+  ['日本語', 'Japanese'],
+  ['한국어', 'Korean'],
+  ['ไทย', 'Thai'],
+  ['Tiếng Việt', 'Vietnamese'],
+  ['हिन्दी', 'Hindi'],
+  ['español (España)', 'Spanish (Spain)'],
+  ['español (Latinoamérica)', 'Spanish (Latin America)'],
+  ['Deutsch', 'German'],
+  ['français (France)', 'French (France)'],
+  ['italiano', 'Italian'],
+  ['português (Brasil)', 'Portuguese (Brazil)'],
+  ['português (Portugal)', 'Portuguese (Portugal)'],
+  ['Türkçe', 'Turkish'],
+  ['русский', 'Russian'],
+  ['українська', 'Ukrainian'],
+  ['العربية', 'Arabic'],
+] as const
 
 /** Preview-only locale list; English remains the only supported language. */
 export function OfficialFooterLanguage() {
+  const pathname = usePathname()
+  const useEnglishNames = pathname === '/compare' || pathname?.startsWith('/compare/')
   const [open, setOpen] = useState(false)
   const root = useRef<HTMLDivElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
@@ -98,11 +101,11 @@ export function OfficialFooterLanguage() {
       </button>
       {open && (
         <div className="footer-language__panel" role="listbox" aria-label="Language" id={id}>
-          {LANGUAGES.map((language, index) => (
+          {LANGUAGES.map(([nativeName, englishName], index) => (
             <button
               type="button"
               role="option"
-              key={language}
+              key={nativeName}
               aria-selected={index === 0}
               aria-disabled={index !== 0}
               onClick={() => {
@@ -112,7 +115,7 @@ export function OfficialFooterLanguage() {
                 }
               }}
             >
-              {language}
+              {useEnglishNames ? englishName : nativeName}
             </button>
           ))}
         </div>

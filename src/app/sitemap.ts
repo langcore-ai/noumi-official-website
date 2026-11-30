@@ -26,6 +26,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '',
     '/about',
     '/blog',
+    '/compare',
+    '/compare/noumi-vs-chatgpt',
     '/contact',
     '/faqs',
     '/features',

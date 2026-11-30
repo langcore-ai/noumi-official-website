@@ -13,11 +13,18 @@ const nextConfig: NextConfig = {
       : []
   },
   async redirects() {
-    return Object.entries(prototypeRoutes).map(([file, destination]) => ({
-      source: '/' + file,
-      destination,
-      permanent: true,
-    }))
+    return [
+      { source: '/design-preview/compare-v3', destination: '/compare', permanent: true },
+      { source: '/design-preview/compare-v3/index.html', destination: '/compare', permanent: true },
+      { source: '/design-preview/compare-v3/chatgpt.html', destination: '/compare/noumi-vs-chatgpt', permanent: true },
+      { source: '/compare-pages/index.html', destination: '/compare', permanent: true },
+      { source: '/compare-pages/chatgpt.html', destination: '/compare/noumi-vs-chatgpt', permanent: true },
+      ...Object.entries(prototypeRoutes).map(([file, destination]) => ({
+        source: '/' + file,
+        destination,
+        permanent: true,
+      })),
+    ]
   },
   images: {
     localPatterns: [

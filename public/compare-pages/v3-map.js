@@ -26,7 +26,7 @@ export function bindMap(root) {
       }
       if (directory) directory.hidden = matches === 0;
       empty.hidden = matches > 0 || query === 'noumi';
-      status.textContent = `${matches} matching products. Noumi remains visible for comparison.`;
+      status.textContent = `${matches} matching ${matches === 1 ? 'product' : 'products'}. Noumi remains visible for comparison.`;
     }
 
     for (const filter of filters) {

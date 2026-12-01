@@ -1406,6 +1406,9 @@ button {
     display: none;
   }
 
+}
+
+@media (max-width: 900px) {
   .mobile-nav {
     display: block;
     margin-left: auto;
@@ -1526,6 +1529,9 @@ button {
     margin-top: 8px;
     padding: 0 4px;
   }
+}
+
+@media (max-width: 760px) {
 
   .brand__icon--img {
     width: 30px;

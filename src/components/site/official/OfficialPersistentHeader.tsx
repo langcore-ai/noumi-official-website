@@ -26,6 +26,10 @@ function getActivePrimaryNavItem(pathname: string): ActiveNavItem | undefined {
     return '/blog'
   }
 
+  if (pathname === '/compare' || pathname.startsWith('/compare/')) {
+    return '/compare'
+  }
+
   if (pathname === '/pricing') {
     return '/pricing'
   }
@@ -59,13 +63,24 @@ export function OfficialPersistentHeader({ menu }: { menu?: MenuSetting | null }
     const observer = new ResizeObserver(updateHeight)
     observer.observe(wrapper)
     updateHeight()
+    const closeOutside = (event: PointerEvent) => {
+      const target = event.target
+      if (!(target instanceof Node)) return
+      for (const group of wrapper.querySelectorAll<HTMLDetailsElement>('details[open]')) {
+        if (!group.contains(target)) group.open = false
+      }
+    }
+    document.addEventListener('pointerdown', closeOutside)
     return () => {
+      document.removeEventListener('pointerdown', closeOutside)
       observer.disconnect()
       shell.style.removeProperty('--official-header-height')
     }
   }, [])
 
   useEffect(() => {
+    headerWrapperRef.current?.querySelectorAll<HTMLDetailsElement>('details[open]')
+      .forEach((group) => { group.open = false })
     // 切页后关闭移动端菜单，避免持久 header 保留上一次的展开状态。
     headerWrapperRef.current
       ?.querySelectorAll<HTMLInputElement>('.mobile-nav__toggle')

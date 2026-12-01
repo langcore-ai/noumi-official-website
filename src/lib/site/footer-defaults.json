@@ -26,6 +26,19 @@
       ]
     },
     {
+      "title": "Compare",
+      "links": [
+        {
+          "label": "All comparisons",
+          "href": "/compare"
+        },
+        {
+          "label": "vs ChatGPT",
+          "href": "/compare/noumi-vs-chatgpt"
+        }
+      ]
+    },
+    {
       "title": "Resources",
       "links": [
         {

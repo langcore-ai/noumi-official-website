@@ -132,7 +132,44 @@ describe('published metadata and menus', () => {
     expect(screen.getAllByRole('link', { name: 'Custom' })).toHaveLength(2)
     expect(screen.queryByRole('link', { name: 'Hidden' })).toBeNull()
     expect(screen.queryByRole('heading', { name: 'Product' })).toBeNull()
+    expect(screen.queryByRole('heading', { name: 'Compare' })).toBeNull()
+    expect(screen.queryByText('Resources')).toBeNull()
     expect(screen.getByText('Custom copyright')).toBeTruthy()
+    unmount()
+  })
+
+  it('uses the published labels and order for Compare links in the header and footer', () => {
+    const links = [
+      { label: 'Blog', href: '/blog' },
+      { label: 'All comparisons', href: '/compare' },
+      { label: 'ChatGPT comparison', href: '/compare/noumi-vs-chatgpt' },
+      { label: 'Hidden resource', href: '/hidden', hidden: true },
+    ]
+    const menu: MenuSetting = {
+      id: 1,
+      enabled: true,
+      header: [{ label: 'Resources', href: '/blog', children: links }],
+      footer: [
+        { title: 'Compare', links: links.slice(1) },
+        { title: 'Hidden column', hidden: true, links: [links[0]] },
+      ],
+    }
+    const { container, unmount } = render(
+      <>
+        <OfficialHomeHeader menu={menu} pathname="/compare/noumi-vs-chatgpt" />
+        <OfficialHomeFooter menu={menu} />
+      </>,
+    )
+    const expected = ['Blog', 'All comparisons', 'ChatGPT comparison']
+    for (const nav of ['.site-nav', '.mobile-nav']) {
+      const children = container.querySelector(`${nav} .managed-nav-children`)!
+      expect(Array.from(children.querySelectorAll('a'), (link) => link.textContent)).toEqual(expected)
+      expect(children.querySelector('a[aria-current="page"]')?.textContent).toBe('ChatGPT comparison')
+      expect(children.querySelectorAll('a[aria-current]')).toHaveLength(1)
+    }
+    const compare = screen.getByRole('heading', { name: 'Compare' }).parentElement!
+    expect(Array.from(compare.querySelectorAll('a'), (link) => link.textContent)).toEqual(expected.slice(1))
+    expect(screen.queryByText('Hidden column')).toBeNull()
     unmount()
   })
 })
@@ -160,6 +197,8 @@ it('opens desktop submenus on mouse hover while leaving touch menus click-driven
   expect(mobile.querySelectorAll('.managed-nav-children a')).toHaveLength(1)
   expect(desktop.querySelector('a[href="/features"]')).toBeNull()
   pointer(desktop, 'pointerover', 'mouse')
+  expect(desktop.open).toBe(true)
+  fireEvent.click(desktop.querySelector('summary')!, { detail: 1 })
   expect(desktop.open).toBe(true)
   pointer(desktop, 'pointerout', 'mouse')
   expect(desktop.open).toBe(false)

@@ -17,13 +17,17 @@
   background: #fff; color: #a4a0ad;
   transition: border-color .18s ease, box-shadow .18s ease;
 }
-.fit-search:focus-within { border-color: #a894ce; box-shadow: 0 0 0 3px #7154bd0a; }
+.fit-search:focus-within { border-color: var(--fit-purple); box-shadow: 0 0 0 3px #7154bd0a; }
 .fit-search svg { flex: none; }
 .fit-search input {
   min-width: 0; width: 100%; border: 0; outline: 0; padding: 18px 0;
   background: transparent; color: var(--fit-ink); font: 400 18px/1.4 var(--sans, sans-serif);
 }
+.fit-search input:focus-visible { outline: none; }
 .fit-search input::placeholder { color: #8b8698; opacity: 1; }
+@media (forced-colors: active) {
+  .fit-search:focus-within { outline: 2px solid Highlight; outline-offset: 2px; }
+}
 .fit-filters {
   display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
   margin-top: 20px;

@@ -1,4 +1,5 @@
 import footerDefaults from '@/lib/site/footer-defaults.json'
+import { headerDefaults } from '@/lib/site/header-defaults'
 import type { Field, GlobalConfig } from 'payload'
 import { contentUpdateAccess } from '@/access/cms'
 import { marketingGlobalReadAccess, PUBLIC_GLOBAL_VERSIONS } from '@/lib/site/publishing'
@@ -36,13 +37,7 @@ export const MenuSettings: GlobalConfig = {
         ...linkFields,
         { name: 'children', label: '子菜单', type: 'array', fields: linkFields },
       ],
-      defaultValue: [
-        { label: 'Features', href: '/features' },
-        { label: 'Use Cases', href: '/use-cases' },
-        { label: 'Blog', href: '/blog' },
-        { label: 'Pricing', href: '/pricing' },
-        { label: 'About Us', href: '/about' },
-      ],
+      defaultValue: headerDefaults,
     },
     {
       name: 'footer',

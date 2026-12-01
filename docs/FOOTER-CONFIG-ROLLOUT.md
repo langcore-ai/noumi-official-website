@@ -19,6 +19,16 @@ bun run footer:sync refresh            # 触发生产页面快照刷新
 
 `export <来源>` 会把页脚写回 `src/lib/site/footer-defaults.json`，供新环境初始化使用；改动后需按常规流程提交。
 
+## Compare 导航首次发布
+
+正式站现有数据仍是独立的 Blog 菜单，Footer 也还没有 Compare 栏。前端停用自动插入后，会按后台已发布的数据逐项显示。发布代码前，可在正式后台「网站管理 → 菜单配置」保留当前版本，然后只改这两处：
+
+1. Header 原 Blog 的位置改为 `Resources`（链接 `/blog`），子菜单按顺序添加 `Blog`（`/blog`）、`All comparisons`（`/compare`）、`vs ChatGPT`（`/compare/noumi-vs-chatgpt`）。
+2. Footer 在 Product 与 Resources 之间添加 `Compare` 栏，依次添加 `All comparisons`（`/compare`）、`vs ChatGPT`（`/compare/noumi-vs-chatgpt`）。
+3. 确认菜单配置已启用并发布。等代码部署后，核对后台已发布数据、官网桌面和移动端菜单，以及页脚链接。其他页面若仍有旧菜单，按上文刷新官网快照。
+
+机器可读默认项见 `src/lib/site/header-defaults.ts` 和 `src/lib/site/footer-defaults.json`，用于未启用 CMS 的页面及新环境初始化。已发布的配置通过现有 Payload 版本机制保存。
+
 ## 手工发布步骤
 
 当前开发数据已按 `src/lib/site/footer-defaults.json` 配置。不使用脚本时：
@@ -27,7 +37,7 @@ bun run footer:sync refresh            # 触发生产页面快照刷新
 2. 在正式后台打开「网站管理 → 菜单配置」，先保留当前已发布版本作为回退依据。
 3. 仅将 Footer 栏目及版权更新为 `src/lib/site/footer-defaults.json` 的内容；保留 Header、按钮、联系信息等其他设置。
 4. 页脚说明填写 `The trustworthy AI teammate for presales & solution consultants.`。保持菜单配置启用并点击发布。
-5. 检查正式站三列链接、Contact us 复制、社交链接、版权与语言菜单。若仍显示旧内容，确认发布状态及官网快照刷新情况。
+5. 检查正式站四列链接、Contact us 复制、社交链接、版权与语言菜单。若仍显示旧内容，确认发布状态及官网快照刷新情况。
 
 Contact us 使用 `mailto:official@noumi.ai` 作为后台链接值；新组件会把 footer 中的 mailto 链接呈现为复制邮箱按钮。其余链接照常跳转。语言列表当前仅用于展示，English 始终选中，其他项不会切换语言。
 

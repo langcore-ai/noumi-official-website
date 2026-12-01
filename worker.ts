@@ -23,8 +23,8 @@ const DEFAULT_OFFICIAL_SNAPSHOT_R2_PREFIX = 'official-site-snapshots'
 const OFFICIAL_HTML_SNAPSHOT_BYPASS_HEADER = 'x-official-snapshot-bypass'
 /** HTML 快照命中响应头。 */
 const OFFICIAL_HTML_SNAPSHOT_HEADER = 'x-official-snapshot'
-/** 不应按页面 HTML 快照处理的路径前缀。 */
-const HTML_SNAPSHOT_EXCLUDED_PREFIXES = ['/api', '/admin', '/_next', '/assets', '/cdn-cgi']
+/** 不应按页面 HTML 快照处理的路径前缀。Compare 页使用当前构建的客户端脚本。 */
+const HTML_SNAPSHOT_EXCLUDED_PREFIXES = ['/api', '/admin', '/_next', '/assets', '/cdn-cgi', '/compare']
 /** 不应按页面 HTML 快照处理的独立文件路径。 */
 const HTML_SNAPSHOT_EXCLUDED_PATHS = [
   '/apple-touch-icon.png',

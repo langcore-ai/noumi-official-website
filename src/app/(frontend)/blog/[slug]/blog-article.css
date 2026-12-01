@@ -82,10 +82,6 @@
   min-width: 0;
 }
 
-.blog-article-body > :is(table, pre, figure, p:has(> img:only-child)) {
-  grid-column: 1 / -1;
-}
-
 .blog-article .blog-prose,
 .blog-article .post-wrap--section {
   color: var(--blog-ink);
@@ -227,6 +223,10 @@
   vertical-align: top;
   word-break: normal;
   overflow-wrap: break-word;
+}
+
+:is(.blog-prose, .blog-article .post-wrap--section .markdown-content) th:not([align]) {
+  text-align: start;
 }
 
 .blog-prose th,

@@ -1,3 +1,6 @@
+'use client'
+
+import { usePathname } from 'next/navigation'
 import Link from 'next/link'
 import {
   OFFICIAL_PRODUCT_AUTH_TARGET_PATH,
@@ -7,6 +10,8 @@ import styles from './OfficialFinalCTA.module.css'
 
 /** Shared closing invitation, rendered once before the global footer. */
 export function OfficialFinalCTA() {
+  const pathname = usePathname()
+  if (pathname === '/about' || pathname === '/about/') return null
   return (
     <section className={styles.section} id="final-cta" aria-labelledby="final-cta-title">
       <div className={styles.card}>

@@ -210,6 +210,9 @@ export type OfficialAboutFaqItem = {
  * About 页面视图。
  */
 export type OfficialAboutPageView = {
+  story?: AboutPage['story']
+  photos?: AboutPage['photos']
+  people?: AboutPage['people']
   /** 团队成员卡片 */
   teamMembers: OfficialAboutTeamMember[]
   /** FAQ 角标 */
@@ -1710,6 +1713,9 @@ async function readOfficialAboutPage(
   const typedPage = page as AboutPage
 
   return {
+    story: typedPage.story,
+    photos: typedPage.photos,
+    people: typedPage.people,
     teamMembers: (typedPage.teamMembers ?? [])
       .map((member, index) => mapAboutTeamMember(member, index))
       .filter(isPresent),

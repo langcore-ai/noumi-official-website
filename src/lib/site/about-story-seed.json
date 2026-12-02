@@ -1,0 +1,138 @@
+{
+  "story": {
+    "eyebrow": "",
+    "title": "Building an AI teammate\nworthy of serious work.",
+    "intro": "We’re a tight-knit team creating trustworthy AI that understands your context and sees complex requirements through to real business outcomes.",
+    "whyLabel": "",
+    "whyTitle": "Understanding the work\nchanges everything.",
+    "whyBody": "The work you do\nBusiness and solution professionals work through scattered documents, complex requirements, and shifting context to create results people can trust.\n\nThe teammate we’re building\nWe believe AI should understand that context and work alongside you. Noumi is the teammate that remembers the details and helps turn them into real business outcomes.",
+    "deskSrc": "",
+    "deskAlt": "",
+    "teamLabel": "",
+    "teamTitle": "Built by people\nwho’ve been there.",
+    "teamBody": "We know what it’s like to clarify what a customer needs, break it down into requirements, dig through a pile of docs for one answer, and revise a proposal when those requirements change.\n\n**Between us, we’ve spent more than a decade working as presales and solution consultants.** We know what it feels like to present a solution to a client and have to stand behind every detail.\n\nThat’s why we built Noumi. We wanted a teammate we could trust with our serious work: one that could break down requirements line by line, find the evidence, keep up with our projects, and help us deliver work we’d be willing to put our names on. So we got together and built the AI teammate we wish we’d had.",
+    "cultureBody": "",
+    "inviteTitle": "The humans behind Noumi.",
+    "inviteBody": "",
+    "email": "official@noumi.ai",
+    "company": "AGENTWILL PTE. LTD.",
+    "securityLabel": "Trust & security",
+    "securityHref": "/security",
+    "peopleLabel": "Meet the team",
+    "trustTitle": "Built for real work.",
+    "audience": "For business & solution professionals"
+  },
+  "photos": [
+    {
+      "src": "/assets/about/life/team.webp",
+      "alt": "Team members together in the office, holding cats and toys",
+      "placement": "hero",
+      "focus": "50% 76%"
+    },
+    {
+      "src": "/assets/about/life/selfie.webp",
+      "alt": "A smiling group selfie with a cat in the background",
+      "placement": "hero",
+      "focus": "50% 50%"
+    },
+    {
+      "src": "/assets/about/life/work.webp",
+      "alt": "A teammate working at a desk beside the window",
+      "placement": "hero",
+      "focus": "50% 50%"
+    },
+    {
+      "src": "/assets/about/life/dog.webp",
+      "alt": "A small white dog on a yellow sofa beside a green table",
+      "placement": "hero",
+      "focus": "50% 72%"
+    },
+    {
+      "src": "/assets/about/life/grey-cat.webp",
+      "alt": "A grey cat investigating a plant beside a monitor",
+      "placement": "hero",
+      "focus": "50% 40%"
+    },
+    {
+      "src": "/assets/about/life/textures.webp",
+      "alt": "Colorful textile samples and cushions",
+      "placement": "hero",
+      "focus": "50% 45%"
+    },
+    {
+      "src": "/assets/about/life/office-group-selfie.webp",
+      "alt": "Noumi teammates taking a group selfie at the office",
+      "placement": "hero",
+      "focus": "50% 76%"
+    },
+    {
+      "src": "/assets/about/life/office.webp",
+      "alt": "Three colleagues posing together by their desks",
+      "placement": "hero",
+      "focus": "50% 65%"
+    },
+    {
+      "src": "/assets/about/life/birthday.webp",
+      "alt": "A birthday celebration around the table",
+      "placement": "hero",
+      "focus": "100% 60%"
+    },
+    {
+      "src": "/assets/about/life/orange-cat.webp",
+      "alt": "An orange and white cat reclining against a bag",
+      "placement": "hero",
+      "focus": "50% 45%"
+    }
+  ],
+  "people": [
+    {
+      "name": "Abel Zhai",
+      "role": "Co-founder & CEO",
+      "href": "https://www.linkedin.com/in/zhaixingji/",
+      "portraitSrc": "/assets/about/crew/abel-zhai.webp"
+    },
+    {
+      "name": "Billy Chi",
+      "role": "Co-founder & CTO",
+      "href": "https://www.linkedin.com/in/billy-chi-98670b231/",
+      "portraitSrc": "/assets/about/crew/billy-chi.webp"
+    },
+    {
+      "name": "Arnold Hu",
+      "role": "Co-founder & COO",
+      "href": "https://linkedin.com/in/captain1386/?skipRedirect=true",
+      "portraitSrc": "/assets/about/crew/arnold-hu.webp"
+    },
+    {
+      "name": "Tao Yang",
+      "role": "Product Lead",
+      "href": "https://www.linkedin.com/in/tao-yang-777317289/",
+      "portraitSrc": "/assets/about/crew/tao-yang.webp"
+    },
+    {
+      "name": "Chuck Liao",
+      "role": "Principal Solutions Advisor",
+      "href": "https://www.linkedin.com/in/chuck-liao-bb193a110/"
+    },
+    {
+      "name": "Grit Zhao",
+      "role": "Head of User Strategy",
+      "href": ""
+    },
+    {
+      "name": "Kun Jiang",
+      "role": "Product Manager",
+      "href": "https://www.linkedin.com/in/kun-jiang-b91b17423/"
+    },
+    {
+      "name": "Ruini Zhang",
+      "role": "Product Manager",
+      "href": "https://www.linkedin.com/in/ruini-zhang-732477376/"
+    },
+    {
+      "name": "Huiling Pan",
+      "role": "Growth Lead",
+      "href": "https://www.linkedin.com/in/huilingpan257/"
+    }
+  ]
+}

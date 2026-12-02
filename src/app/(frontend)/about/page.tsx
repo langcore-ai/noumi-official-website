@@ -1,146 +1,207 @@
 import { createManagedMetadata, getManagedJsonLd } from '@/lib/site/managed-settings'
+import { getOfficialAboutPage } from '@/lib/site/official-cms'
 import { StructuredData } from '@/components/site/StructuredData'
 import { ABOUT_PAGE_JSON_LD } from '@/lib/site/json-ld'
-import { AboutFaq } from './AboutFaq'
-import content from './prototype-content.json'
+import type { AboutPage as AboutContent } from '@/payload-types'
 import styles from './about.module.css'
 
-const title = 'About Noumi'
-
-export function generateMetadata() {
+export async function generateMetadata() {
+  const { story } = await getOfficialAboutPage()
   return createManagedMetadata({
-    title,
-    description: content.intro[0],
+    title: 'About Noumi',
+    description: story?.intro || undefined,
     pathname: '/about',
   })
 }
 
-function Kicker({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="redesign-kicker redesign-kicker--dark">
-      <span aria-hidden="true" className="redesign-kicker__mark redesign-kicker__mark--left" />
-      <span>{children}</span>
-      <span aria-hidden="true" className="redesign-kicker__mark redesign-kicker__mark--right" />
-    </p>
-  )
+function headingText(text?: string | null) {
+  // Noto Serif SC gives the curly apostrophe a full-width advance.
+  return text?.replaceAll('’', "'")
 }
 
-/** Content snapshot deliberately follows about.html; legacy CMS records remain untouched. */
+function Paragraphs({ text }: { text?: string | null }) {
+  return text
+    ?.split('\n\n')
+    .filter(Boolean)
+    .map((paragraph) => (
+      <p key={paragraph}>
+        {paragraph
+          .split(/(\*\*[^*\n]+\*\*)/)
+          .map((part, index) =>
+            index % 2 === 1 ? <strong key={index}>{part.slice(2, -2)}</strong> : part,
+          )}
+      </p>
+    ))
+}
+
+/** Each CMS group has an optional heading on its first line, then the full paragraph. */
+function ConvictionCopy({ text }: { text?: string | null }) {
+  return text
+    ?.split('\n\n')
+    .filter(Boolean)
+    .map((block) => {
+      const [firstLine, ...body] = block.split('\n')
+      return (
+        <div className={styles.convictionBlock} key={block}>
+          {body.length > 0 && <h3>{headingText(firstLine)}</h3>}
+          <p>{body.length > 0 ? body.join(' ') : firstLine}</p>
+        </div>
+      )
+    })
+}
+
+function safeURL(value?: string | null) {
+  return value && (/^\/(?!\/)/.test(value) || /^https:\/\//.test(value)) ? value : undefined
+}
+
+// Slots follow the existing CMS album order. Extra photographs flow below the composition.
+const photoSlots = [
+  'teamPhoto',
+  'selfie',
+  'work',
+  'dog',
+  'grey',
+  'textures',
+  'dinner',
+  'office',
+  'birthday',
+  'orange',
+]
+
+function Album({ photos }: { photos: AboutContent['photos'] }) {
+  return photos?.map((photo, index) => {
+    if (!safeURL(photo.src)) return null
+    const slot = photoSlots[index]
+    return (
+      <figure
+        className={`${styles.photo} ${slot ? styles[slot] : styles.extraPhoto}`}
+        key={photo.id || photo.src}
+      >
+        <img
+          src={safeURL(photo.src)}
+          alt={photo.alt}
+          loading={[0, 1, 8].includes(index) ? 'eager' : 'lazy'}
+          fetchPriority={index === 1 ? 'high' : 'auto'}
+          width={index === 8 ? 900 : 1200}
+          height={index === 8 ? 1200 : 900}
+          style={{
+            objectPosition: /^\d{1,3}% \d{1,3}%$/.test(photo.focus || '')
+              ? photo.focus!
+              : '50% 50%',
+          }}
+        />
+        {slot === 'birthday' && <figcaption>Off the clock</figcaption>}
+      </figure>
+    )
+  })
+}
+
 export default async function AboutPage() {
+  const { story: s, photos, people } = await getOfficialAboutPage()
+  const leaders = people?.filter((person) => safeURL(person.portraitSrc)).slice(0, 4) || []
   return (
-    <div className="page-body">
-      <StructuredData
-        data={await getManagedJsonLd('/about', {
-          ...ABOUT_PAGE_JSON_LD,
-          '@graph': ABOUT_PAGE_JSON_LD['@graph'].map((node) =>
-            node['@type'] === 'AboutPage'
-              ? { ...node, name: title, description: content.intro[0] }
-              : node,
-          ),
-        })}
-      />
-      <main className={styles.page} data-about-prototype>
-        <section className={styles.hero} data-about-motion="hero">
-          <Kicker>About Noumi</Kicker>
-          <h1>
-            We build tools for the people who know their <em>Craft</em>
-          </h1>
-        </section>
-        <section className={styles.intro} data-about-motion="intro" aria-label="Our approach">
-          {content.intro.map((paragraph, index) => {
-            const emphasized = "the people who've spent years earning their judgment."
-            return (
-              <p key={paragraph}>
-                {index === 0 && paragraph.endsWith(emphasized) ? (
-                  <>
-                    {paragraph.slice(0, -emphasized.length)}
-                    <u>{emphasized}</u>
-                  </>
-                ) : (
-                  paragraph
-                )}
-              </p>
-            )
-          })}
-        </section>
-        <section className={styles.team} id="team" aria-labelledby="team-heading">
-          <div className={styles.teamHeading} data-about-motion="crew">
-            <h2 id="team-heading">Meet the team</h2>
+    <main className={styles.page} data-about-story data-about-direction="b">
+      <StructuredData data={await getManagedJsonLd('/about', ABOUT_PAGE_JSON_LD)} />
+      <section className={styles.hero} aria-labelledby="about-title">
+        <div className={styles.heroCopy}>
+          <h1 id="about-title">{headingText(s?.title)}</h1>
+          <p>{s?.intro}</p>
+        </div>
+        <div className={styles.canvas}>
+          <Album photos={photos} />
+        </div>
+        <div className={styles.note}>
+          <p>{headingText(s?.inviteTitle)}</p>
+          <a href="#people">
+            {s?.peopleLabel}
+            <span aria-hidden="true"> ↓</span>
+          </a>
+        </div>
+      </section>
+      <section className={styles.conviction} aria-labelledby="why-title">
+        <div className={styles.convictionLayout}>
+          <div className={styles.featureGallery} aria-label="A closer look at Noumi">
+            {[
+              ['accuracy', 'Verify every requirement'],
+              ['knowledge-base', 'Your library, in every deal'],
+              ['deliverables', 'Deliverables you can trust'],
+              ['skills', 'Presales skills, ready to run'],
+            ].map(([file, label]) => (
+              <a
+                className={styles.featureCard}
+                key={file}
+                href={`/assets/about/features/${file}.webp`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${label} — view full image (opens in a new tab)`}
+              >
+                <img
+                  src={`/assets/about/features/${file}.webp`}
+                  alt={label}
+                  width={1600}
+                  height={900}
+                  loading="lazy"
+                />
+              </a>
+            ))}
           </div>
-          <div className={styles.teamGrid} data-about-team>
-            {content.team.map((member) => {
-              const body = (
-                <>
-                  <div className={styles.portrait}>
-                    <div data-about-motion="portrait">
-                      <img
-                        src={member.image}
-                        alt={member.name}
-                        loading="lazy"
-                        style={{
-                          transform: `scale(${member.portraitScale})`,
-                          transformOrigin: member.portraitOrigin,
-                        }}
-                        width={900}
-                        height={675}
-                      />
-                    </div>
-                    <span
-                      aria-hidden="true"
-                      className={styles.overlay}
-                      data-about-motion="overlay"
-                    />
-                  </div>
-                  <div className={styles.memberCaption}>
-                    <h3>{member.name}</h3>
-                    <p>{member.role}</p>
-                  </div>
-                </>
-              )
-              return (
-                <article className={styles.member} key={member.name}>
-                  {member.href === '#' ? (
-                    body
-                  ) : (
-                    <a href={member.href} target="_blank" rel="noopener noreferrer">
-                      {body}
-                    </a>
-                  )}
-                </article>
-              )
-            })}
-          </div>
-          <section className={styles.recruitment} aria-labelledby="join-h2">
-            <div>
-              <h2 id="join-h2" data-about-motion="join-title">
-                Build the AI that actually works.
-              </h2>
-              <div
-                className={styles.recruitmentCopy}
-                data-about-motion="join-copy"
-                dangerouslySetInnerHTML={{ __html: content.recruitment }}
-              />
-              <div className={styles.email} data-about-motion="email">
-                <h3>Email :</h3>
-                <a href="mailto:official@noumi.ai">official@noumi.ai</a>
-              </div>
+          <div className={styles.convictionInner}>
+            <h2 id="why-title">{headingText(s?.whyTitle)}</h2>
+            <div className={styles.convictionCopy}>
+              <ConvictionCopy text={s?.whyBody} />
             </div>
-            <img
-              className={styles.teamPhoto}
-              src="/assets/about/team.jpg"
-              alt="Noumi team working together"
-              loading="lazy"
-            />
-          </section>
-        </section>
-        <section className={styles.faqSection} aria-labelledby="about-faq-title">
-          <div className={styles.faqHeading} data-about-motion="faq-heading">
-            <Kicker>FAQ</Kicker>
-            <h2 id="about-faq-title">Frequently Asked Questions</h2>
           </div>
-          <AboutFaq />
-        </section>
-      </main>
-    </div>
+        </div>
+      </section>
+      <section className={styles.people} id="people" aria-labelledby="team-title">
+        <div className={styles.teamGrid}>
+          <div>
+            <h2 id="team-title">{headingText(s?.teamTitle)}</h2>
+            <ol className={styles.leaders}>
+              {leaders.map((person, index) => (
+                <li key={person.id || person.name}>
+                  <span className={styles.number} aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <div className={styles.person}>
+                    <h3>
+                      {safeURL(person.href) ? (
+                        <a href={safeURL(person.href)} target="_blank" rel="noopener noreferrer">
+                          {person.name}
+                          <span className={styles.profileArrow} aria-hidden="true">
+                            {' '}
+                            ↗
+                          </span>
+                        </a>
+                      ) : (
+                        person.name
+                      )}
+                    </h3>
+                    <p>{person.role}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className={styles.teamStory}>
+            <div className={styles.portraits}>
+              {leaders.map((person) => (
+                <img
+                  key={person.id || person.name}
+                  src={safeURL(person.portraitSrc)}
+                  alt={person.name}
+                  width={120}
+                  height={120}
+                  loading="lazy"
+                />
+              ))}
+            </div>
+            <div className={styles.teamNarrative}>
+              <Paragraphs text={s?.teamBody} />
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
   )
 }

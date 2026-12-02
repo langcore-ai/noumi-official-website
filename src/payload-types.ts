@@ -2146,8 +2146,58 @@ export interface UseCasesPage {
  */
 export interface AboutPage {
   id: number;
+  story?: {
+    eyebrow?: string | null;
+    title?: string | null;
+    intro?: string | null;
+    whyLabel?: string | null;
+    whyTitle?: string | null;
+    /**
+     * 每组第一行填写小标题，换一行填写正文。组与组之间空一行。
+     */
+    whyBody?: string | null;
+    deskSrc?: string | null;
+    deskAlt?: string | null;
+    teamLabel?: string | null;
+    teamTitle?: string | null;
+    teamBody?: string | null;
+    cultureBody?: string | null;
+    inviteTitle?: string | null;
+    inviteBody?: string | null;
+    email?: string | null;
+    company?: string | null;
+    securityLabel?: string | null;
+    securityHref?: string | null;
+    peopleLabel?: string | null;
+    trustTitle?: string | null;
+    audience?: string | null;
+  };
   /**
-   * 控制 About 页面人物介绍卡片；未填写的字段前台保持为空。
+   * 所有照片集中在首屏，前十张使用错落照片墙布局。图片地址可填写媒体库文件 URL。
+   */
+  photos?:
+    | {
+        src: string;
+        alt: string;
+        placement: 'hero' | 'life';
+        focus?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * 填写头像的前四位成员展示在团队区，其他成员保留作存档。
+   */
+  people?:
+    | {
+        name: string;
+        role?: string | null;
+        href?: string | null;
+        portraitSrc?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * 历史成员存档；新版前台使用上方 People 字段。
    */
   teamMembers?:
     | {
@@ -2806,6 +2856,49 @@ export interface UseCasesPageSelect<T extends boolean = true> {
  * via the `definition` "about-page_select".
  */
 export interface AboutPageSelect<T extends boolean = true> {
+  story?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        intro?: T;
+        whyLabel?: T;
+        whyTitle?: T;
+        whyBody?: T;
+        deskSrc?: T;
+        deskAlt?: T;
+        teamLabel?: T;
+        teamTitle?: T;
+        teamBody?: T;
+        cultureBody?: T;
+        inviteTitle?: T;
+        inviteBody?: T;
+        email?: T;
+        company?: T;
+        securityLabel?: T;
+        securityHref?: T;
+        peopleLabel?: T;
+        trustTitle?: T;
+        audience?: T;
+      };
+  photos?:
+    | T
+    | {
+        src?: T;
+        alt?: T;
+        placement?: T;
+        focus?: T;
+        id?: T;
+      };
+  people?:
+    | T
+    | {
+        name?: T;
+        role?: T;
+        href?: T;
+        portraitSrc?: T;
+        id?: T;
+      };
   teamMembers?:
     | T
     | {

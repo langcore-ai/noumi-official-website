@@ -42,6 +42,11 @@ const nextConfig: NextConfig = {
     '@payloadcms/db-d1-sqlite',
   ],
   webpack: (webpackConfig: any) => {
+    webpackConfig.module.rules.push({
+      test: /(?:[/\\]assets[/\\]fonts[/\\]fonts|blog-shared)\.css$/,
+      enforce: 'pre',
+      use: [require.resolve('./tooling/inline-latin-fonts.cjs')],
+    })
     webpackConfig.resolve.extensionAlias = {
       '.cjs': ['.cts', '.cjs'],
       '.js': ['.ts', '.tsx', '.js', '.jsx'],

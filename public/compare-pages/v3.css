@@ -1,11 +1,11 @@
 @font-face{font-family:'Noumi Compare Sans';src:url('/assets/fonts/font-109.woff2') format('woff2');font-weight:300 700;font-display:optional}
 @font-face{font-family:'Noumi Compare Serif';src:url('/assets/fonts/font-210.woff2') format('woff2');font-weight:300 700;font-display:optional}
-.ed-standalone,.ed-page{--paper:#faf9f6;--ink:#242321;--muted:#575750;--accent:#654da5;--serif:'Noumi Compare Serif',Georgia,serif;--sans:'Noumi Compare Sans',system-ui,sans-serif;--width:1240px;font-family:var(--sans);color:var(--ink);background:var(--paper);font-synthesis:none;color-scheme:light;line-height:1.5}
+.ed-standalone,.ed-page{--paper:#faf9f6;--ink:#242321;--muted:#575750;--accent:#654da5;--serif:'Noto Serif SC','Noumi Compare Serif',Georgia,serif;--sans:'Noto Sans SC','Noumi Compare Sans',system-ui,sans-serif;--width:1240px;font-family:var(--sans);color:var(--ink);background:var(--paper);font-synthesis:none;color-scheme:light;line-height:1.5}
 :is(.ed-standalone,.ed-page) :is(*,*::before,*::after){box-sizing:border-box}
 html:has(.ed-standalone){scroll-padding-top:84px}
 html:has(.page-shell .ed-page){scroll-padding-top:84px}
-body:has(.ed-page) :is(.site-header--home,#footer){--ff-body:'Noumi Compare Sans',system-ui,sans-serif;font-family:var(--ff-body)}
-body:has(.ed-page) :is(.site-header--home,#footer) .brand__wordmark{font-family:'Noumi Compare Serif',Georgia,serif}
+body:has(.ed-page) :is(.site-header--home,#footer){--ff-body:'Noto Sans SC','Noumi Compare Sans',system-ui,sans-serif;font-family:var(--ff-body)}
+body:has(.ed-page) :is(.site-header--home,#footer) .brand__wordmark{font-family:'Noto Serif SC','Noumi Compare Serif',Georgia,serif}
 body:has(.ed-page) .mobile-nav__summary::after{
   content:"";display:inline-block;width:9px;height:6px;background:currentColor;
   clip-path:polygon(0 18%,12% 0,50% 65%,88% 0,100% 18%,50% 100%);

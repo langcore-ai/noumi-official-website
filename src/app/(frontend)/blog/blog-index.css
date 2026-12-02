@@ -14,7 +14,10 @@
   margin: 0 0 clamp(22px, 3.5vw, 42px);
 }
 
-.blog-filters button {
+.blog-filters a {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
   min-height: 44px;
   padding: 6px 13px;
   border: 0;
@@ -26,12 +29,12 @@
   font-size: 0.9375rem;
 }
 
-.blog-filters button:hover {
+.blog-filters a:hover {
   background: var(--blog-surface);
   color: var(--blog-ink);
 }
 
-.blog-filters button[aria-pressed='true'] {
+.blog-filters a[aria-current='page'] {
   background: var(--blog-surface);
   color: var(--blog-accent);
   font-weight: 600;
@@ -195,7 +198,7 @@
     gap: 0 2px;
   }
 
-  .blog-filters button {
+  .blog-filters a {
     padding-inline: 9px;
     font-size: 0.875rem;
   }

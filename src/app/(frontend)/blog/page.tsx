@@ -5,7 +5,7 @@ import { StructuredData } from '@/components/site/StructuredData'
 import { getOfficialBlogPosts } from '@/lib/site/official-cms'
 import { BLOG_PAGE_JSON_LD, OFFICIAL_JSON_LD_PAGE_META } from '@/lib/site/json-ld'
 
-import { BlogTabs } from './BlogTabs'
+import { BlogTabs, blogCategorySlug } from './BlogTabs'
 import '../prototype-pages.css'
 import './blog-shared.css'
 import './blog-index.css'
@@ -23,9 +23,16 @@ export async function generateMetadata() {
   })
 }
 
-export default async function BlogIndexPage() {
-  const posts = await getOfficialBlogPosts()
+export default async function BlogIndexPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ category?: string | string[] }>
+}) {
+  const [posts, query] = await Promise.all([getOfficialBlogPosts(), searchParams])
   const categories = [...new Set(posts.flatMap((post) => post.tags.slice(0, 1)))]
+  const activeCategory =
+    categories.find((name) => blogCategorySlug(name) === query.category) ?? null
+  const articles = activeCategory ? posts.filter((post) => post.tags[0] === activeCategory) : posts
   const featuredSlug = posts[0]?.slug
 
   return (
@@ -37,10 +44,10 @@ export default async function BlogIndexPage() {
           <h1>Field notes from Noumi</h1>
         </header>
 
-        <BlogTabs categories={categories}>
-          {posts.length ? (
+        <BlogTabs categories={categories} activeCategory={activeCategory}>
+          {articles.length ? (
             <ul className="blog-list">
-              {posts.map((post) => {
+              {articles.map((post) => {
                 const isFeatured = post.slug === featuredSlug
                 const meta = [post.tags[0], post.publishedAt].filter(Boolean).join(' · ')
                 const excerpt = post.excerpt || post.lead

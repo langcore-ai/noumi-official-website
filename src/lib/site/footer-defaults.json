@@ -26,6 +26,51 @@
       ]
     },
     {
+      "title": "Compare",
+      "links": [
+        {
+          "label": "All comparisons",
+          "href": "/compare"
+        },
+        {
+          "label": "vs ChatGPT",
+          "href": "/compare/noumi-vs-chatgpt"
+        },
+        {
+          "label": "vs Claude",
+          "href": "/compare/noumi-vs-claude"
+        },
+        {
+          "label": "vs SiftHub",
+          "href": "/compare/noumi-vs-sifthub"
+        },
+        {
+          "label": "vs Loopio",
+          "href": "/compare/noumi-vs-loopio"
+        },
+        {
+          "label": "vs Responsive",
+          "href": "/compare/noumi-vs-responsive"
+        },
+        {
+          "label": "vs Inventive AI",
+          "href": "/compare/noumi-vs-inventive-ai"
+        },
+        {
+          "label": "vs Microsoft 365 Copilot",
+          "href": "/compare/noumi-vs-microsoft-365-copilot"
+        },
+        {
+          "label": "vs QorusDocs",
+          "href": "/compare/noumi-vs-qorusdocs"
+        },
+        {
+          "label": "vs Gemini",
+          "href": "/compare/noumi-vs-gemini"
+        }
+      ]
+    },
+    {
       "title": "Resources",
       "links": [
         {

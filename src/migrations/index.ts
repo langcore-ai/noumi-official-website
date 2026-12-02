@@ -1,3 +1,4 @@
+import * as compareNavigation from './20261202_160000_compare_navigation'
 import * as seoStructured from './20261016_102000_seo_structured_data'
 import * as seoRoutes from './20261016_101000_seed_seo_routes'
 import * as siteManagement from './20261016_100000_site_management'
@@ -96,4 +97,5 @@ export const migrations = [
   { up: siteManagement.up, down: siteManagement.down, name: '20261016_100000_site_management' },
   { up: seoRoutes.up, down: seoRoutes.down, name: '20261016_101000_seed_seo_routes' },
   { up: seoStructured.up, down: seoStructured.down, name: '20261016_102000_seo_structured_data' },
+  { up: compareNavigation.up, down: compareNavigation.down, name: '20261202_160000_compare_navigation' },
 ]

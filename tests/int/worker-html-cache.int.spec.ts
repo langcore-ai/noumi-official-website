@@ -158,6 +158,26 @@ describe('HTML snapshot edge cache', () => {
     expect(memoryCache.put).not.toHaveBeenCalled()
   })
 
+  it.each(['/compare', '/compare/noumi-vs-chatgpt'])(
+    'renders %s with the current build instead of replaying cached HTML',
+    async (pathname) => {
+      const url = `https://noumi.ai${pathname}`
+      memoryCache.entries.set(url, new Response(SNAPSHOT_HTML))
+      openNext.fetch.mockResolvedValueOnce(
+        new Response('Current compare page', { headers: { 'content-type': 'text/html' } }),
+      )
+      const r2Get = r2WithSnapshot()
+      const { ctx, tasks } = createContext()
+
+      const response = await worker.fetch(new Request(url), createEnv(r2Get), ctx)
+
+      expect(await response.text()).toBe('Current compare page')
+      expect(memoryCache.match).not.toHaveBeenCalled()
+      expect(r2Get).not.toHaveBeenCalled()
+      expect(tasks).toHaveLength(0)
+    },
+  )
+
   it('skips the cache entirely when snapshots are disabled', async () => {
     openNext.fetch.mockResolvedValueOnce(new Response('Preview build'))
     const env = {

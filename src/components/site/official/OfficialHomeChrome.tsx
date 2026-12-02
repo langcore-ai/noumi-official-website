@@ -1,4 +1,5 @@
 import footerDefaults from '@/lib/site/footer-defaults.json'
+import { headerDefaults } from '@/lib/site/header-defaults'
 import { OfficialFooterContact, OfficialFooterLanguage } from './OfficialFooterControls'
 import type { MenuSetting } from '@/payload-types'
 import { safeHref } from '@/lib/site/managed-routing'
@@ -12,57 +13,10 @@ import {
 
 import { OfficialBetaBanner } from './OfficialBetaBanner'
 
-/** 官网主导航固定链接。 */
-const PRIMARY_NAV_ITEMS = [
-  { href: '/features', label: 'Features' },
-  { href: '/use-cases', label: 'Use Cases' },
-  { href: '/blog', label: 'Blog' },
-  { href: '/pricing', label: 'Pricing' },
-] as const
-
-/** 官网主导航项 key。 */
-type PrimaryNavItem = (typeof PRIMARY_NAV_ITEMS)[number]['href'] | '/compare'
-
-/** 官网导航可高亮项。 */
-export type ActiveNavItem = PrimaryNavItem | '/about'
-
 type HeaderItem = NonNullable<MenuSetting['header']>[number]
 
-const resources = {
-  label: 'Resources',
-  href: '/blog',
-  children: [
-    { label: 'Compare', href: '/compare' },
-    { label: 'Blog', href: '/blog' },
-  ],
-} satisfies HeaderItem
-
-function getHeaderItems(menu?: MenuSetting | null): HeaderItem[] {
-  const items: HeaderItem[] = menu?.header ?? [
-    ...PRIMARY_NAV_ITEMS,
-    { href: '/about', label: 'About Us' },
-  ]
-  const visible = items.filter((item) => !item.hidden && safeHref(item.href))
-  const resourcesIndex = visible.findIndex((item) => item.label.trim().toLowerCase() === 'resources')
-  const blogIndex = visible.findIndex((item) => item.href.replace(/\/$/, '') === '/blog')
-  const targetIndex = resourcesIndex >= 0 ? resourcesIndex : blogIndex
-
-  if (targetIndex < 0) {
-    const pricingIndex = visible.findIndex((item) => item.href === '/pricing')
-    visible.splice(pricingIndex < 0 ? visible.length : pricingIndex, 0, resources)
-    return visible
-  }
-
-  return visible.flatMap((item, index) => {
-    if (index === targetIndex) {
-      const otherChildren = (item.children || []).filter(
-        (child) => !['/compare', '/blog'].includes(child.href.replace(/\/$/, '')),
-      )
-      return [{ ...resources, children: [...resources.children, ...otherChildren] }]
-    }
-    return index === blogIndex ? [] : [item]
-  })
-}
+/** 官网导航可高亮项。 */
+export type ActiveNavItem = (typeof headerDefaults)[number]['href'] | '/compare'
 
 /**
  * 官网统一主导航
@@ -72,92 +26,134 @@ function getHeaderItems(menu?: MenuSetting | null): HeaderItem[] {
 export function OfficialHomeHeader(props: {
   activeItem?: ActiveNavItem
   menu?: MenuSetting | null
+  category?: string | null
   pathname?: string
 }) {
-  const { activeItem, menu, pathname } = props
+  const { activeItem, category, menu, pathname } = props
   const ctaHref = menu?.ctaHref && safeHref(menu.ctaHref) ? menu.ctaHref : OFFICIAL_PRODUCT_AUTH_URL
   const ctaLabel = menu?.ctaLabel || 'Try Noumi Free'
-  const headerItems = getHeaderItems(menu)
+  const headerItems: HeaderItem[] = menu ? (menu.header ?? []) : headerDefaults
+  const visibleHeaderItems = headerItems.filter((item) => !item.hidden && safeHref(item.href))
   const renderNavigation = (mobile: boolean) =>
-    headerItems.map((item) => {
-        const children = (item.children || []).filter(
-          (child) => !child.hidden && safeHref(child.href),
-        )
-        const active =
-          activeItem === item.href ||
-          pathname === item.href ||
-          (item.href !== '/' && pathname?.startsWith(`${item.href}/`)) ||
-          children.some((child) => pathname === child.href || pathname?.startsWith(`${child.href}/`))
-        const link = (
-          <Link
-            className={
-              mobile
-                ? 'mobile-nav__link'
-                : [item.href === '/about' && 'site-nav__about', active && 'is-active'].filter(Boolean).join(' ') || undefined
+    visibleHeaderItems.map((item) => {
+      const children = (item.children || []).filter(
+        (child) => !child.hidden && safeHref(child.href),
+      )
+      const isComparison = (href: string) => href === '/compare' || href.startsWith('/compare/')
+      const resourceColumns =
+        (item.href === '/blog' || item.label === 'Resources') &&
+        children.some((child) => isComparison(child.href))
+      const categoryHref =
+        pathname === '/blog' && category ? `/blog?category=${encodeURIComponent(category)}` : null
+      const currentChild =
+        children.find((child) => categoryHref === child.href) ??
+        children.find((child) => pathname === child.href) ??
+        children.find((child) => pathname?.startsWith(`${child.href}/`))
+      const active =
+        activeItem === item.href ||
+        pathname === item.href ||
+        (item.href !== '/' && pathname?.startsWith(`${item.href}/`)) ||
+        Boolean(currentChild)
+      const link = (
+        <Link
+          className={
+            mobile
+              ? 'mobile-nav__link'
+              : [item.href === '/about' && 'site-nav__about', active && 'is-active']
+                  .filter(Boolean)
+                  .join(' ') || undefined
+          }
+          aria-current={active ? 'page' : undefined}
+          href={item.href}
+        >
+          {item.label}
+        </Link>
+      )
+      const renderChild = (child: (typeof children)[number]) => (
+        <Link
+          key={child.id || child.href}
+          href={child.href}
+          aria-current={
+            child === currentChild
+              ? pathname === child.href || categoryHref === child.href
+                ? 'page'
+                : 'location'
+              : undefined
+          }
+          onClick={(event) => {
+            const group = event.currentTarget.closest('details')
+            if (group) group.open = false
+          }}
+          className={mobile ? 'mobile-nav__link' : undefined}
+        >
+          {child.label}
+        </Link>
+      )
+      return children.length ? (
+        <details
+          className={[
+            'managed-nav-group',
+            active && 'is-active',
+            resourceColumns && 'managed-nav-group--resources',
+          ]
+            .filter(Boolean)
+            .join(' ')}
+          key={item.id || item.href}
+          name={mobile ? 'mobile-primary' : 'desktop-primary'}
+          onKeyDown={(event) => {
+            if (event.key === 'Escape') {
+              event.currentTarget.open = false
+              event.currentTarget.querySelector('summary')?.focus()
             }
-            aria-current={active ? 'page' : undefined}
-            href={item.href}
+          }}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+              event.currentTarget.open = false
+            }
+          }}
+          onPointerEnter={(event) => {
+            const group = event.currentTarget
+            if (!mobile && event.pointerType === 'mouse' && !group.open) {
+              group.dataset.preview = 'true'
+              group.open = true
+            }
+          }}
+          onPointerLeave={(event) => {
+            const group = event.currentTarget
+            const active = document.activeElement
+            const hasKeyboardFocus = group.contains(active) && active?.matches(':focus-visible')
+            if (event.pointerType === 'mouse' && group.dataset.preview && !hasKeyboardFocus) {
+              group.open = false
+              delete group.dataset.preview
+            }
+          }}
+        >
+          <summary
+            onClick={(event) => {
+              const group = event.currentTarget.parentElement as HTMLDetailsElement
+              if (group.open && group.dataset.preview) {
+                event.preventDefault()
+                if (event.detail === 0) delete group.dataset.preview
+              }
+            }}
           >
             {item.label}
-          </Link>
-        )
-        return children.length ? (
-          <details
-            className={active ? 'managed-nav-group is-active' : 'managed-nav-group'}
-            key={item.id || item.href}
-            name={mobile ? 'mobile-primary' : 'desktop-primary'}
-            onKeyDown={(event) => {
-              if (event.key === 'Escape') {
-                event.currentTarget.open = false
-                event.currentTarget.querySelector('summary')?.focus()
-              }
-            }}
-            onBlur={(event) => {
-              if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-                event.currentTarget.open = false
-              }
-            }}
-            onPointerEnter={(event) => {
-              const group = event.currentTarget
-              if (!mobile && event.pointerType === 'mouse' && !group.open) {
-                group.dataset.preview = 'true'
-                group.open = true
-              }
-            }}
-            onPointerLeave={(event) => {
-              const group = event.currentTarget
-              if (event.pointerType === 'mouse' && group.dataset.preview && !group.contains(document.activeElement)) {
-                group.open = false
-                delete group.dataset.preview
-              }
-            }}
-          >
-            <summary onClick={(event) => {
-              const group = event.currentTarget.parentElement as HTMLDetailsElement
-              if (group.open && group.dataset.preview) event.preventDefault()
-              delete group.dataset.preview
-            }}>{item.label}</summary>
-            <div className="managed-nav-children">
-              {children.map((child) => (
-                <Link
-                  key={child.id || child.href}
-                  href={child.href}
-                  aria-current={pathname === child.href ? 'page' : pathname?.startsWith(`${child.href}/`) ? 'location' : undefined}
-                  onClick={(event) => {
-                    const group = event.currentTarget.closest('details')
-                    if (group) group.open = false
-                  }}
-                  className={mobile ? 'mobile-nav__link' : undefined}
-                >
-                  {child.label}
-                </Link>
-              ))}
-            </div>
-          </details>
-        ) : (
-          <span key={item.id || item.href}>{link}</span>
-        )
-      })
+          </summary>
+          <div className="managed-nav-children">
+            {resourceColumns ? (
+              <>
+                <div>{children.filter((child) => !isComparison(child.href)).map(renderChild)}</div>
+                <div>{children.filter((child) => isComparison(child.href)).map(renderChild)}</div>
+              </>
+            ) : (
+              children.map(renderChild)
+            )}
+          </div>
+        </details>
+      ) : (
+        <span key={item.id || item.href}>{link}</span>
+      )
+    })
 
   return (
     <header className="site-header site-header--home" data-official-nav id="nav">
@@ -241,18 +237,9 @@ export function OfficialHomeFooter({ menu }: { menu?: MenuSetting | null } = {})
     !menu?.copyright || oldCopyright.includes(menu.copyright.trim())
       ? footerDefaults.copyright
       : menu.copyright
-  const columns = (menu?.footer ?? footerDefaults.footer).filter(
-    (column) => !('hidden' in column && column.hidden) && column.title.trim().toLowerCase() !== 'compare',
-  )
-  const resourcesIndex = columns.findIndex((column) => column.title.trim().toLowerCase() === 'resources')
-  const productIndex = columns.findIndex((column) => column.title.trim().toLowerCase() === 'product')
-  columns.splice(resourcesIndex < 0 ? productIndex + 1 : resourcesIndex, 0, {
-    title: 'Compare',
-    links: [
-      { label: 'All comparisons', href: '/compare' },
-      { label: 'vs ChatGPT', href: '/compare/noumi-vs-chatgpt' },
-    ],
-  })
+  const columns: NonNullable<MenuSetting['footer']> = menu
+    ? (menu.footer ?? [])
+    : footerDefaults.footer
   return (
     <footer className="site-footer" id="footer">
       <div className="container footer-grid">
@@ -310,12 +297,12 @@ export function OfficialHomeFooter({ menu }: { menu?: MenuSetting | null } = {})
           </nav>
         </div>
         {columns
-          .filter((column) => !('hidden' in column && column.hidden))
+          .filter((column) => !column.hidden)
           .map((column) => (
             <div className="footer-column" key={column.title}>
               <h2 className="footer-heading">{column.title}</h2>
               {(column.links || [])
-                .filter((link) => !('hidden' in link && link.hidden) && safeHref(link.href))
+                .filter((link) => !link.hidden && safeHref(link.href))
                 .map((link) =>
                   link.href.startsWith('mailto:') ? (
                     <OfficialFooterContact

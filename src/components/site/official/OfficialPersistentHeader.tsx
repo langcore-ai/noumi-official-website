@@ -4,7 +4,7 @@ import type { MenuSetting } from '@/payload-types'
 
 import { useEffect, useRef } from 'react'
 
-import { usePathname } from 'next/navigation'
+import { usePathname, useSearchParams } from 'next/navigation'
 
 import { OfficialHomeHeader, type ActiveNavItem } from './OfficialHomeChrome'
 
@@ -47,6 +47,7 @@ function getActivePrimaryNavItem(pathname: string): ActiveNavItem | undefined {
  */
 export function OfficialPersistentHeader({ menu }: { menu?: MenuSetting | null }) {
   const pathname = usePathname() || '/'
+  const category = useSearchParams()?.get('category')
   const headerWrapperRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -79,21 +80,25 @@ export function OfficialPersistentHeader({ menu }: { menu?: MenuSetting | null }
   }, [])
 
   useEffect(() => {
-    headerWrapperRef.current?.querySelectorAll<HTMLDetailsElement>('details[open]')
-      .forEach((group) => { group.open = false })
+    headerWrapperRef.current
+      ?.querySelectorAll<HTMLDetailsElement>('details[open]')
+      .forEach((group) => {
+        group.open = false
+      })
     // 切页后关闭移动端菜单，避免持久 header 保留上一次的展开状态。
     headerWrapperRef.current
       ?.querySelectorAll<HTMLInputElement>('.mobile-nav__toggle')
       .forEach((input) => {
         input.checked = false
       })
-  }, [pathname])
+  }, [pathname, category])
 
   return (
     <div className="official-persistent-header" ref={headerWrapperRef}>
       <OfficialHomeHeader
         menu={menu}
         pathname={pathname}
+        category={category}
         activeItem={getActivePrimaryNavItem(pathname)}
       />
     </div>

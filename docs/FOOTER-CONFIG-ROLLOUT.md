@@ -19,6 +19,10 @@ bun run footer:sync refresh            # 触发生产页面快照刷新
 
 `export <来源>` 会把页脚写回 `src/lib/site/footer-defaults.json`，供新环境初始化使用；改动后需按常规流程提交。
 
+## Compare 导航首次发布
+
+随 D1 迁移自动更新 Resources 和 Compare，保留其他菜单项及现有草稿。
+
 ## 手工发布步骤
 
 当前开发数据已按 `src/lib/site/footer-defaults.json` 配置。不使用脚本时：
@@ -27,7 +31,7 @@ bun run footer:sync refresh            # 触发生产页面快照刷新
 2. 在正式后台打开「网站管理 → 菜单配置」，先保留当前已发布版本作为回退依据。
 3. 仅将 Footer 栏目及版权更新为 `src/lib/site/footer-defaults.json` 的内容；保留 Header、按钮、联系信息等其他设置。
 4. 页脚说明填写 `The trustworthy AI teammate for presales & solution consultants.`。保持菜单配置启用并点击发布。
-5. 检查正式站三列链接、Contact us 复制、社交链接、版权与语言菜单。若仍显示旧内容，确认发布状态及官网快照刷新情况。
+5. 检查正式站四列链接、Contact us 复制、社交链接、版权与语言菜单。若仍显示旧内容，确认发布状态及官网快照刷新情况。
 
 Contact us 使用 `mailto:official@noumi.ai` 作为后台链接值；新组件会把 footer 中的 mailto 链接呈现为复制邮箱按钮。其余链接照常跳转。语言列表当前仅用于展示，English 始终选中，其他项不会切换语言。
 

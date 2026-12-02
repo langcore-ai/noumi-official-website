@@ -1,3 +1,6 @@
+import * as notebookFaqs from './20261202_180000_notebooklm_faqs'
+import * as compareFaqs from './20261202_130000_compare_faqs'
+import * as comparePages from './20261201_190000_compare_pages'
 import * as compareNavigation from './20261202_160000_compare_navigation'
 import * as seoStructured from './20261016_102000_seo_structured_data'
 import * as seoRoutes from './20261016_101000_seed_seo_routes'
@@ -98,4 +101,7 @@ export const migrations = [
   { up: seoRoutes.up, down: seoRoutes.down, name: '20261016_101000_seed_seo_routes' },
   { up: seoStructured.up, down: seoStructured.down, name: '20261016_102000_seo_structured_data' },
   { up: compareNavigation.up, down: compareNavigation.down, name: '20261202_160000_compare_navigation' },
+  { up: comparePages.up, down: comparePages.down, name: '20261201_190000_compare_pages' },
+  { up: compareFaqs.up, down: compareFaqs.down, name: '20261202_130000_compare_faqs' },
+  { up: notebookFaqs.up, down: notebookFaqs.down, name: '20261202_180000_notebooklm_faqs' },
 ]

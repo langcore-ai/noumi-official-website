@@ -20,6 +20,7 @@ import {
   writeOfficialSnapshotManifest,
 } from '@/lib/site/official-snapshot-store'
 import { getSitePayloadClient } from '@/lib/site/payload-client'
+import { getPublishedComparisonPaths } from '@/lib/site/compare-cms'
 import { normalizeSiteHref } from '@/lib/site/url'
 import type {
   AboutPage,
@@ -2677,6 +2678,8 @@ export async function refreshOfficialSiteSnapshots(
   const snapshotEntries: Array<{ data: unknown; key: string }> = []
   const routes = [
     ...Object.values(prototypeRoutes),
+    '/compare',
+    ...(await getPublishedComparisonPaths()),
     '/',
     '/about',
     '/blog',

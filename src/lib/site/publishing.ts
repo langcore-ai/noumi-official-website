@@ -103,7 +103,12 @@ export const marketingGlobalReadAccess = createPublishedGlobalReadAccess(CMS_CON
 export const legalGlobalReadAccess = createPublishedGlobalReadAccess(CMS_LEGAL_UPDATE_ROLES)
 
 /** 支持 Payload live preview 的集合 slug 列表 */
-export const LIVE_PREVIEW_COLLECTIONS = ['blog-posts', 'feature-pages', 'use-case-pages'] as const
+export const LIVE_PREVIEW_COLLECTIONS = [
+  'blog-posts',
+  'feature-pages',
+  'use-case-pages',
+  'compare-pages',
+] as const
 /** 支持 Payload live preview 的全局配置 slug 列表 */
 export const LIVE_PREVIEW_GLOBALS = [
   'about-page',
@@ -217,6 +222,8 @@ export function getCollectionPreviewPath(
       return `/features/${slug}`
     case 'use-case-pages':
       return `/use-cases/${slug}`
+    case 'compare-pages':
+      return `/compare/${slug}`
     default:
       return null
   }

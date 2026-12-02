@@ -1,3 +1,4 @@
+import * as notebookFaqs from './20261202_180000_notebooklm_faqs'
 import * as compareFaqs from './20261202_130000_compare_faqs'
 import * as comparePages from './20261201_190000_compare_pages'
 import * as compareNavigation from './20261202_160000_compare_navigation'
@@ -102,4 +103,5 @@ export const migrations = [
   { up: compareNavigation.up, down: compareNavigation.down, name: '20261202_160000_compare_navigation' },
   { up: comparePages.up, down: comparePages.down, name: '20261201_190000_compare_pages' },
   { up: compareFaqs.up, down: compareFaqs.down, name: '20261202_130000_compare_faqs' },
+  { up: notebookFaqs.up, down: notebookFaqs.down, name: '20261202_180000_notebooklm_faqs' },
 ]

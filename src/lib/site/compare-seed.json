@@ -880,16 +880,16 @@
     "logo": "/compare-pages/assets/brands/notebooklm.svg",
     "faqs": [
       {
-        "question": "How does Noumi differ from Gemini Notebook, formerly NotebookLM?",
-        "answer": "Gemini Notebook helps you explore selected sources and follow citations back to the material. Noumi uses the buyer's documents alongside your product evidence to prepare a bid response. A typical output is an editable matrix showing which requirements you can meet and which ones still need clarification."
+        "question": "How does Noumi differ from NotebookLM?",
+        "answer": "NotebookLM helps you explore selected sources and follow citations back to the material. Noumi uses the buyer's documents alongside your product evidence to prepare a bid response. A typical output is an editable matrix showing which requirements you can meet and which ones still need clarification."
       },
       {
         "question": "Which tool would help me find the passage behind a technical answer?",
-        "answer": "Gemini Notebook is a good fit for asking a question about a source collection and opening the cited passage. In Noumi, request the reference beside the corresponding requirement in the Excel matrix. That gives the reviewer a place to record the bid team's assessment as well as check the evidence."
+        "answer": "NotebookLM is a good fit for asking a question about a source collection and opening the cited passage. In Noumi, request the reference beside the corresponding requirement in the Excel matrix. That gives the reviewer a place to record the bid team's assessment as well as check the evidence."
       },
       {
         "question": "Can I use a notebook to get a colleague up to speed on an RFP?",
-        "answer": "Yes. An Audio Overview or a slide deck in Gemini Notebook can give a colleague an introduction to the buyer's material. If that colleague is taking over the bid, Noumi can also prepare a handoff brief with outstanding questions, decisions and next steps from the deal project."
+        "answer": "Yes. An Audio Overview or a slide deck in NotebookLM can give a colleague an introduction to the buyer's material. If that colleague is taking over the bid, Noumi can also prepare a handoff brief with outstanding questions, decisions and next steps from the deal project."
       },
       {
         "question": "What should I do when two source documents give different answers?",
@@ -897,7 +897,7 @@
       },
       {
         "question": "What should I hand to the person completing the buyer's checklist?",
-        "answer": "Give them the requirement IDs, the supporting passages and the issues still awaiting a decision. Gemini Notebook can help them explore the source material. Noumi can turn those findings into an [editable requirements matrix](/use-cases?case=1) with source references and a separate Word question list for the customer."
+        "answer": "Give them the requirement IDs, the supporting passages and the issues still awaiting a decision. NotebookLM can help them explore the source material. Noumi can turn those findings into an [editable requirements matrix](/use-cases?case=1) with source references and a separate Word question list for the customer."
       }
     ]
   },

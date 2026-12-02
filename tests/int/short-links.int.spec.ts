@@ -40,6 +40,21 @@ describe('official short links /go/[slug]', () => {
     expect(target.searchParams.get('utm_content')).toBe('trial_invitation_signup')
   })
 
+  it.each([
+    ['examples', `${siteOrigin}/use-cases?utm_source=x&utm_medium=outbound&utm_campaign=se_outreach&utm_content=x_hook_usecase`],
+    ['try-now', `${authOrigin}/auth?utm_source=x&utm_medium=outbound&utm_campaign=se_outreach&utm_content=x_trial_signup`],
+    ['workflows', `${siteOrigin}/use-cases?utm_source=slack&utm_medium=outbound&utm_campaign=se_outreach&utm_content=slack_hook_usecase`],
+    ['try-free', `${authOrigin}/auth?utm_source=slack&utm_medium=outbound&utm_campaign=se_outreach&utm_content=slack_trial_signup`],
+    ['see-examples', `${siteOrigin}/use-cases?utm_source=reddit&utm_medium=outbound&utm_campaign=se_outreach&utm_content=reddit_hook_usecase`],
+    ['sign-up', `${authOrigin}/auth?utm_source=reddit&utm_medium=outbound&utm_campaign=se_outreach&utm_content=reddit_trial_signup`],
+  ])('redirects the social direct-message link /go/%s with full UTM', async (slug, location) => {
+    const response = await callGoRoute(slug)
+    expect(response.status).toBe(302)
+    expect(response.headers.get('location')).toBe(location)
+    expect(response.headers.get('x-robots-tag')).toBe('noindex')
+    expect(response.headers.get('cache-control')).toContain('no-store')
+  })
+
   it('maps every email follow-up slug from the UTM rule table', async () => {
     const expected = [
       ['try-noumi', 'trial_invitation', 'trial_invitation_signup'],

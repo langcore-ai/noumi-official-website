@@ -1,7 +1,7 @@
 import { OFFICIAL_PRODUCT_AUTH_URL, OFFICIAL_SITE_URL } from '@/lib/site/official-site'
 
 /**
- * 官网营销短链映射（飞书 UTM 规则表，编号 UTM-07~16、UTM-20）。
+ * 官网营销短链映射，按飞书 UTM 规则表和私信短链清单维护。
  *
  * 私信/邮件里只发 `noumi.ai/go/<slug>`，服务端 302 到带完整 UTM 的落地页；
  * 落地后的 UTM 采集由 OfficialAnalyticsProvider 现有链路完成，短链本身不进 PostHog。
@@ -22,6 +22,48 @@ const SHORT_LINK_TARGETS = {
     utmMedium: 'outbound',
     utmCampaign: 'se_outreach',
     utmContent: 'trial_invitation_signup',
+  },
+  examples: {
+    pathname: '/use-cases',
+    utmSource: 'x',
+    utmMedium: 'outbound',
+    utmCampaign: 'se_outreach',
+    utmContent: 'x_hook_usecase',
+  },
+  'try-now': {
+    pathname: OFFICIAL_PRODUCT_AUTH_URL,
+    utmSource: 'x',
+    utmMedium: 'outbound',
+    utmCampaign: 'se_outreach',
+    utmContent: 'x_trial_signup',
+  },
+  workflows: {
+    pathname: '/use-cases',
+    utmSource: 'slack',
+    utmMedium: 'outbound',
+    utmCampaign: 'se_outreach',
+    utmContent: 'slack_hook_usecase',
+  },
+  'try-free': {
+    pathname: OFFICIAL_PRODUCT_AUTH_URL,
+    utmSource: 'slack',
+    utmMedium: 'outbound',
+    utmCampaign: 'se_outreach',
+    utmContent: 'slack_trial_signup',
+  },
+  'see-examples': {
+    pathname: '/use-cases',
+    utmSource: 'reddit',
+    utmMedium: 'outbound',
+    utmCampaign: 'se_outreach',
+    utmContent: 'reddit_hook_usecase',
+  },
+  'sign-up': {
+    pathname: OFFICIAL_PRODUCT_AUTH_URL,
+    utmSource: 'reddit',
+    utmMedium: 'outbound',
+    utmCampaign: 'se_outreach',
+    utmContent: 'reddit_trial_signup',
   },
   explore: {
     pathname: '/use-cases',

@@ -1,4 +1,5 @@
 import { sql, type MigrateUpArgs } from '@payloadcms/db-d1-sqlite'
+import type { AboutPage } from '../payload-types'
 import seed from '../lib/site/about-story-seed.json'
 
 export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
@@ -9,7 +10,7 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
       data: {
         story: seed.story,
         people: seed.people,
-        photos: seed.photos.map((photo) => ({
+        photos: seed.photos.map<NonNullable<AboutPage['photos']>[number]>((photo) => ({
           ...photo,
           placement: photo.placement === 'hero' ? 'hero' : 'life',
         })),

@@ -135,6 +135,20 @@ export function OfficialUseCasesGallery() {
             dangerouslySetInnerHTML={{ __html: entry.html }}
           />
         </div>
+        <section className="showcase-video" aria-labelledby="use-cases-video-title">
+          <h2 id="use-cases-video-title">
+            See how Noumi empowers your work across the sales cycle.
+          </h2>
+          <video
+            aria-labelledby="use-cases-video-title"
+            controls
+            playsInline
+            preload="none"
+            poster="/assets/intro-video/noumi-se-film-poster-requirements.webp"
+          >
+            <source src="/assets/intro-video/noumi-se-film-1080p.mp4" type="video/mp4" />
+          </video>
+        </section>
       </div>
     </div>
   )

@@ -127,7 +127,7 @@
   font-size: 12px;
 }
 .se-gallery .tree summary::-webkit-details-marker,
-.se-gallery .done summary::-webkit-details-marker {
+.se-gallery .completion-status summary::-webkit-details-marker {
   display: none;
 }
 .se-gallery .tree summary span {
@@ -324,51 +324,6 @@
 .se-gallery .memory-source {
   font-size: 11px;
   text-decoration: none;
-}
-.se-gallery .done {
-  margin: 18px 0 14px;
-  border: 1px solid #e4e6e9;
-  border-radius: 12px;
-  box-shadow: 0 7px 22px #28384706;
-}
-.se-gallery .done summary {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  cursor: pointer;
-  list-style: none;
-  padding: 13px 16px;
-  color: #737e88;
-  font-size: 12px;
-}
-.se-gallery .done-symbol {
-  display: grid;
-  place-items: center;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: #62b58f;
-  color: white;
-  font-size: 15px;
-  font-weight: 600;
-}
-.se-gallery .done strong {
-  font-size: 12px;
-  letter-spacing: 0.16em;
-  color: #539d86;
-}
-.se-gallery .done .chevron {
-  margin-left: auto;
-  transform: rotate(90deg);
-}
-.se-gallery .done[open] .chevron {
-  transform: rotate(270deg);
-}
-.se-gallery .done p {
-  padding: 0 16px 13px;
-  margin: 0;
-  color: #66727d;
-  font-size: 12px;
 }
 .se-gallery .result-summary {
   margin: 0 0 13px;
@@ -1163,18 +1118,65 @@
   margin: 8px 2px 0;
   color: #687680;
 }
-.se-gallery .done {
-  margin-top: 18px;
-  margin-bottom: 12px;
-}
 .se-gallery .completion-reply {
-  max-width: none;
+  position: relative;
   font-size: 13px;
   line-height: 1.65;
   margin-bottom: 15px;
+  color: #515d66;
 }
-.se-gallery .completion-reply p {
-  margin: 2px 0;
+.se-gallery .completion-reply > p {
+  display: inline;
+  margin: 0;
+}
+.se-gallery .completion-status {
+  display: inline-block;
+  margin-inline-end: 5px;
+}
+.se-gallery .completion-status summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 24px;
+  padding: 0 6px;
+  border-radius: 5px;
+  color: #2e6954;
+  background: #edf5f0;
+  cursor: pointer;
+  list-style: none;
+  font-size: 12px;
+  font-weight: 600;
+}
+.se-gallery .completion-status summary:hover,
+.se-gallery .completion-status[open] summary {
+  background: #e1efe7;
+}
+.se-gallery .completion-status summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.se-gallery .completion-chevron {
+  width: 5px;
+  height: 5px;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+.se-gallery .completion-status[open] .completion-chevron {
+  transform: translateY(1px) rotate(225deg);
+}
+.se-gallery .completion-detail {
+  position: absolute;
+  z-index: 4;
+  inset-block-start: calc(100% + 6px);
+  inset-inline-start: 0;
+  max-width: min(100%, 330px);
+  padding: 10px 12px;
+  border: 1px solid #e1e6e3;
+  border-radius: 8px;
+  background: white;
+  box-shadow: 0 6px 18px #28384712;
+  font-size: 12px;
 }
 .se-gallery .selector .preview {
   height: 290px;
@@ -1251,9 +1253,6 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-.se-gallery .completion-reply {
-  color: #515d66;
 }
 .se-gallery .completion-reply b {
   font-weight: 600;
@@ -1641,30 +1640,6 @@
 .se-gallery .output-download:focus-visible {
   outline: 2px solid #397fc0;
   outline-offset: 1px;
-}
-
-/* Keep the prompt and preference natural; only the file response uses remaining space. */
-.se-gallery .conversation.reply-compact .agent {
-  margin-top: 10px;
-}
-.se-gallery .conversation.reply-compact .agent h2 {
-  margin-bottom: 7px;
-}
-.se-gallery .conversation.reply-compact .retrieval {
-  margin-bottom: 6px;
-}
-.se-gallery .conversation.reply-compact .memory {
-  padding: 8px 15px;
-}
-.se-gallery .conversation.reply-compact .memory p {
-  margin-top: 3px;
-}
-.se-gallery .conversation.reply-dense .prompt {
-  line-height: 1.5;
-  padding: 11px 17px;
-}
-.se-gallery .conversation.reply-dense .prompt p:not(:last-child) {
-  margin-bottom: 8px;
 }
 
 @font-face {
@@ -2145,4 +2120,35 @@ body:has(.se-gallery dialog:modal) {
   .se-gallery .memory-proof {
     opacity: 1;
   }
+}
+
+.se-gallery #se-case-view .prompt {
+  width: min(100%, 620px);
+  margin-left: auto;
+}
+
+.se-gallery .showcase-video {
+  width: min(920px, calc(100% - 40px));
+  margin: clamp(52px, 7vw, 92px) auto 0;
+}
+
+.se-gallery .showcase-video h2 {
+  margin: 0 auto clamp(20px, 3vw, 36px);
+  max-width: 29ch;
+  font-family: var(--noumi-heading-font, Georgia, serif);
+  font-size: clamp(27px, 3.6vw, 46px);
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: -0.035em;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.se-gallery .showcase-video video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  border-radius: clamp(12px, 2vw, 20px);
+  background: #161715;
 }

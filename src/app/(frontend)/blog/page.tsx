@@ -42,7 +42,7 @@ export default async function BlogIndexPage() {
             <ul className="blog-list">
               {posts.map((post) => {
                 const isFeatured = post.slug === featuredSlug
-                const meta = [post.tags[0], post.publishedAt, post.readingTime].filter(Boolean)
+                const meta = [post.tags[0], post.publishedAt].filter(Boolean).join(' · ')
                 const excerpt = post.excerpt || post.lead
 
                 return (
@@ -67,7 +67,14 @@ export default async function BlogIndexPage() {
                       <div className="blog-entry-copy">
                         <h2>{post.title}</h2>
                         {excerpt ? <p className="blog-entry-excerpt">{excerpt}</p> : null}
-                        {meta.length ? <p className="blog-meta">{meta.join(' · ')}</p> : null}
+                        {meta || post.readingTime ? (
+                          <p className="blog-meta">
+                            {meta ? <span>{meta}</span> : null}
+                            {post.readingTime ? (
+                              <span className="blog-entry-reading-time">{post.readingTime}</span>
+                            ) : null}
+                          </p>
+                        ) : null}
                       </div>
                     </Link>
                   </li>

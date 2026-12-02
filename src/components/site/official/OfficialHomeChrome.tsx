@@ -26,100 +26,134 @@ export type ActiveNavItem = (typeof headerDefaults)[number]['href'] | '/compare'
 export function OfficialHomeHeader(props: {
   activeItem?: ActiveNavItem
   menu?: MenuSetting | null
+  category?: string | null
   pathname?: string
 }) {
-  const { activeItem, menu, pathname } = props
+  const { activeItem, category, menu, pathname } = props
   const ctaHref = menu?.ctaHref && safeHref(menu.ctaHref) ? menu.ctaHref : OFFICIAL_PRODUCT_AUTH_URL
   const ctaLabel = menu?.ctaLabel || 'Try Noumi Free'
   const headerItems: HeaderItem[] = menu ? (menu.header ?? []) : headerDefaults
   const visibleHeaderItems = headerItems.filter((item) => !item.hidden && safeHref(item.href))
   const renderNavigation = (mobile: boolean) =>
     visibleHeaderItems.map((item) => {
-        const children = (item.children || []).filter(
-          (child) => !child.hidden && safeHref(child.href),
-        )
-        const currentChild =
-          children.find((child) => pathname === child.href) ??
-          children.find((child) => pathname?.startsWith(`${child.href}/`))
-        const active =
-          activeItem === item.href ||
-          pathname === item.href ||
-          (item.href !== '/' && pathname?.startsWith(`${item.href}/`)) ||
-          Boolean(currentChild)
-        const link = (
-          <Link
-            className={
-              mobile
-                ? 'mobile-nav__link'
-                : [item.href === '/about' && 'site-nav__about', active && 'is-active'].filter(Boolean).join(' ') || undefined
+      const children = (item.children || []).filter(
+        (child) => !child.hidden && safeHref(child.href),
+      )
+      const isComparison = (href: string) => href === '/compare' || href.startsWith('/compare/')
+      const resourceColumns =
+        (item.href === '/blog' || item.label === 'Resources') &&
+        children.some((child) => isComparison(child.href))
+      const categoryHref =
+        pathname === '/blog' && category ? `/blog?category=${encodeURIComponent(category)}` : null
+      const currentChild =
+        children.find((child) => categoryHref === child.href) ??
+        children.find((child) => pathname === child.href) ??
+        children.find((child) => pathname?.startsWith(`${child.href}/`))
+      const active =
+        activeItem === item.href ||
+        pathname === item.href ||
+        (item.href !== '/' && pathname?.startsWith(`${item.href}/`)) ||
+        Boolean(currentChild)
+      const link = (
+        <Link
+          className={
+            mobile
+              ? 'mobile-nav__link'
+              : [item.href === '/about' && 'site-nav__about', active && 'is-active']
+                  .filter(Boolean)
+                  .join(' ') || undefined
+          }
+          aria-current={active ? 'page' : undefined}
+          href={item.href}
+        >
+          {item.label}
+        </Link>
+      )
+      const renderChild = (child: (typeof children)[number]) => (
+        <Link
+          key={child.id || child.href}
+          href={child.href}
+          aria-current={
+            child === currentChild
+              ? pathname === child.href || categoryHref === child.href
+                ? 'page'
+                : 'location'
+              : undefined
+          }
+          onClick={(event) => {
+            const group = event.currentTarget.closest('details')
+            if (group) group.open = false
+          }}
+          className={mobile ? 'mobile-nav__link' : undefined}
+        >
+          {child.label}
+        </Link>
+      )
+      return children.length ? (
+        <details
+          className={[
+            'managed-nav-group',
+            active && 'is-active',
+            resourceColumns && 'managed-nav-group--resources',
+          ]
+            .filter(Boolean)
+            .join(' ')}
+          key={item.id || item.href}
+          name={mobile ? 'mobile-primary' : 'desktop-primary'}
+          onKeyDown={(event) => {
+            if (event.key === 'Escape') {
+              event.currentTarget.open = false
+              event.currentTarget.querySelector('summary')?.focus()
             }
-            aria-current={active ? 'page' : undefined}
-            href={item.href}
-          >
-            {item.label}
-          </Link>
-        )
-        return children.length ? (
-          <details
-            className={active ? 'managed-nav-group is-active' : 'managed-nav-group'}
-            key={item.id || item.href}
-            name={mobile ? 'mobile-primary' : 'desktop-primary'}
-            onKeyDown={(event) => {
-              if (event.key === 'Escape') {
-                event.currentTarget.open = false
-                event.currentTarget.querySelector('summary')?.focus()
-              }
-            }}
-            onBlur={(event) => {
-              if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-                event.currentTarget.open = false
-              }
-            }}
-            onPointerEnter={(event) => {
-              const group = event.currentTarget
-              if (!mobile && event.pointerType === 'mouse' && !group.open) {
-                group.dataset.preview = 'true'
-                group.open = true
-              }
-            }}
-            onPointerLeave={(event) => {
-              const group = event.currentTarget
-              const active = document.activeElement
-              const hasKeyboardFocus = group.contains(active) && active?.matches(':focus-visible')
-              if (event.pointerType === 'mouse' && group.dataset.preview && !hasKeyboardFocus) {
-                group.open = false
-                delete group.dataset.preview
-              }
-            }}
-          >
-            <summary onClick={(event) => {
+          }}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+              event.currentTarget.open = false
+            }
+          }}
+          onPointerEnter={(event) => {
+            const group = event.currentTarget
+            if (!mobile && event.pointerType === 'mouse' && !group.open) {
+              group.dataset.preview = 'true'
+              group.open = true
+            }
+          }}
+          onPointerLeave={(event) => {
+            const group = event.currentTarget
+            const active = document.activeElement
+            const hasKeyboardFocus = group.contains(active) && active?.matches(':focus-visible')
+            if (event.pointerType === 'mouse' && group.dataset.preview && !hasKeyboardFocus) {
+              group.open = false
+              delete group.dataset.preview
+            }
+          }}
+        >
+          <summary
+            onClick={(event) => {
               const group = event.currentTarget.parentElement as HTMLDetailsElement
               if (group.open && group.dataset.preview) {
                 event.preventDefault()
                 if (event.detail === 0) delete group.dataset.preview
               }
-            }}>{item.label}</summary>
-            <div className="managed-nav-children">
-              {children.map((child) => (
-                <Link
-                  key={child.id || child.href}
-                  href={child.href}
-                  aria-current={child === currentChild ? (pathname === child.href ? 'page' : 'location') : undefined}
-                  onClick={(event) => {
-                    const group = event.currentTarget.closest('details')
-                    if (group) group.open = false
-                  }}
-                  className={mobile ? 'mobile-nav__link' : undefined}
-                >
-                  {child.label}
-                </Link>
-              ))}
-            </div>
-          </details>
-        ) : (
-          <span key={item.id || item.href}>{link}</span>
-        )
-      })
+            }}
+          >
+            {item.label}
+          </summary>
+          <div className="managed-nav-children">
+            {resourceColumns ? (
+              <>
+                <div>{children.filter((child) => !isComparison(child.href)).map(renderChild)}</div>
+                <div>{children.filter((child) => isComparison(child.href)).map(renderChild)}</div>
+              </>
+            ) : (
+              children.map(renderChild)
+            )}
+          </div>
+        </details>
+      ) : (
+        <span key={item.id || item.href}>{link}</span>
+      )
+    })
 
   return (
     <header className="site-header site-header--home" data-official-nav id="nav">

@@ -21,13 +21,7 @@ bun run footer:sync refresh            # 触发生产页面快照刷新
 
 ## Compare 导航首次发布
 
-正式站现有数据仍是独立的 Blog 菜单，Footer 也还没有 Compare 栏。前端停用自动插入后，会按后台已发布的数据逐项显示。发布代码前，可在正式后台「网站管理 → 菜单配置」保留当前版本，然后只改这两处：
-
-1. Header 原 Blog 的位置改为 `Resources`（链接 `/blog`），子菜单按顺序添加 `Blog`（`/blog`）、`All comparisons`（`/compare`）、`vs ChatGPT`（`/compare/noumi-vs-chatgpt`）。
-2. Footer 在 Product 与 Resources 之间添加 `Compare` 栏，依次添加 `All comparisons`（`/compare`）、`vs ChatGPT`（`/compare/noumi-vs-chatgpt`）。
-3. 确认菜单配置已启用并发布。等代码部署后，核对后台已发布数据、官网桌面和移动端菜单，以及页脚链接。其他页面若仍有旧菜单，按上文刷新官网快照。
-
-机器可读默认项见 `src/lib/site/header-defaults.ts` 和 `src/lib/site/footer-defaults.json`，用于未启用 CMS 的页面及新环境初始化。已发布的配置通过现有 Payload 版本机制保存。
+随 D1 迁移自动更新 Resources 和 Compare，保留其他菜单项及现有草稿。
 
 ## 手工发布步骤
 

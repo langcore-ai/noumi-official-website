@@ -1,42 +1,39 @@
-'use client'
+import Link from 'next/link'
 
-import { useEffect, useRef, useState } from 'react'
+export function blogCategorySlug(name: string) {
+  return name.toLowerCase().trim().replace(/\s+/g, '-')
+}
 
 export function BlogTabs({
+  activeCategory,
   categories,
   children,
 }: {
+  activeCategory: string | null
   categories: string[]
   children: React.ReactNode
 }) {
-  const listRef = useRef<HTMLDivElement>(null)
-  const [activeCategory, setActiveCategory] = useState<string | null>(null)
-
-  useEffect(() => {
-    for (const item of listRef.current?.querySelectorAll<HTMLElement>('[data-tag]') ?? []) {
-      item.hidden = activeCategory !== null && item.dataset.tag !== activeCategory
-    }
-  }, [activeCategory])
-
   return (
     <div className="blog-catalog" data-filtered={activeCategory !== null}>
       {categories.length > 0 ? (
-        <div aria-label="Filter articles by category" className="blog-filters" role="group">
+        <nav aria-label="Filter articles by category" className="blog-filters">
           {[null, ...categories].map((category) => (
-            <button
-              aria-pressed={activeCategory === category}
+            <Link
+              aria-current={activeCategory === category ? 'page' : undefined}
               key={category ?? 'all-articles'}
-              onClick={() => setActiveCategory(category)}
-              type="button"
+              href={
+                category
+                  ? `/blog?category=${encodeURIComponent(blogCategorySlug(category))}`
+                  : '/blog'
+              }
+              scroll={false}
             >
               {category ?? 'All'}
-            </button>
+            </Link>
           ))}
-        </div>
+        </nav>
       ) : null}
-      <div className="blog-results" ref={listRef}>
-        {children}
-      </div>
+      <div className="blog-results">{children}</div>
     </div>
   )
 }

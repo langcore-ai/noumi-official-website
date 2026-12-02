@@ -57,8 +57,10 @@ it('renders native case content and switches all 12 cases on hover without fetch
     )
     expect(link.getAttribute('aria-current')).toBe('page')
     expect(container.querySelectorAll('[data-choose]')).toHaveLength(item.data.outputs.length)
-    expect(container.querySelector('.retrieval-intro')?.textContent).toBe(item.data.retrieval_intro)
-    expect(container.querySelectorAll('.memory')).toHaveLength(item.data.memory ? 1 : 0)
+    expect(container.querySelector('.workspace, .retrieval')).toBeNull()
+    expect(container.querySelector('.agent > h2')?.textContent).toBe('Noumi')
+    expect(container.querySelectorAll('.agent .completion-reply > p')).toHaveLength(1)
+    expect(container.querySelector('.memory')).toBeNull()
   }
   expect(window.location.search).toBe('')
 })

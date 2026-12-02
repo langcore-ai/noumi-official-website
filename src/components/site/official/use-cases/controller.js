@@ -7,32 +7,6 @@ export function initializeCaseLayout(root, data) {
     next = root.querySelector('#se-rail-next')
   const modalPrev = root.querySelector('#se-modal-previous'),
     modalNext = root.querySelector('#se-modal-next')
-  const workspace = root.querySelector('.workspace')
-  const conversation = root.querySelector('.conversation')
-  const reply = conversation.querySelector('.retrieval')
-  let replyFrame
-  function fitReply() {
-    if (disposed) return
-    // Stacked mobile columns have no shared height to match.
-    const sideBySide = getComputedStyle(workspace.parentElement).display === 'grid'
-    conversation.classList.remove('reply-compact', 'reply-dense')
-    if (!sideBySide) {
-      reply.style.removeProperty('--reply-height')
-      return
-    }
-    const remaining = () =>
-      workspace.getBoundingClientRect().height -
-      (conversation.getBoundingClientRect().height - reply.getBoundingClientRect().height)
-    if (remaining() < 125) conversation.classList.add('reply-compact')
-    if (remaining() < 80) conversation.classList.add('reply-dense')
-    // A readable minimum keeps the response usable on unusually narrow columns.
-    const height = Math.max(80, Math.floor(remaining()))
-    reply.style.setProperty('--reply-height', `${height}px`)
-  }
-  function scheduleReplyFit() {
-    cancelAnimationFrame(replyFrame)
-    replyFrame = requestAnimationFrame(fitReply)
-  }
   let opener,
     active = 0,
     modalPages = [],
@@ -87,9 +61,9 @@ export function initializeCaseLayout(root, data) {
     modalNext.disabled = i === modalPages.length - 1
     dialog.scrollTop = 0
   }
-  function openPreview(output, from, i = 0, customPages = null) {
+  function openPreview(output, from, i) {
     opener = from
-    modalPages = customPages || pages(output)
+    modalPages = pages(output)
     root.querySelector('#se-modal-title').textContent = basename(output)
     root.querySelector('#se-modal-title').title = basename(output)
     root.querySelector('#se-modal-original').href = output.download
@@ -241,22 +215,12 @@ export function initializeCaseLayout(root, data) {
   )
   const railObserver = new ResizeObserver(() => moveTo(active, true))
   railObserver.observe(rail)
-  const replyObserver = new ResizeObserver(scheduleReplyFit)
-  ;[workspace, conversation.querySelector('.prompt'), conversation.querySelector('.memory')]
-    .filter(Boolean)
-    .forEach((node) => replyObserver.observe(node))
-  document.fonts.ready.then(scheduleReplyFit)
-  window.addEventListener('resize', scheduleReplyFit)
-  fitReply()
   const cleanRail = () => {
     disposed = true
     if (dialog.open) dialog.close()
     cancelAnimationFrame(mediaFrame)
-    cancelAnimationFrame(replyFrame)
     clearTimeout(scrollTimer)
     railObserver.disconnect()
-    replyObserver.disconnect()
-    window.removeEventListener('resize', scheduleReplyFit)
   }
   root
     .querySelectorAll('[data-choose]')
@@ -292,69 +256,5 @@ export function initializeCaseLayout(root, data) {
     }
   })
   selectOutput(0)
-  const evidence = root.querySelector('.memory-evidence')
-  if (!evidence) return cleanRail
-  const proof = evidence.querySelector('.memory-proof')
-  const popover = evidence.querySelector('.memory-popover')
-  function placeEvidence() {
-    const anchor = proof.getBoundingClientRect()
-    popover.style.maxHeight = `${window.innerHeight - 24}px`
-    const rect = popover.getBoundingClientRect()
-    let left = Math.max(
-      12,
-      Math.min(anchor.right - rect.width, window.innerWidth - rect.width - 12),
-    )
-    let top
-    if (anchor.top >= rect.height + 20) top = anchor.top - rect.height - 8
-    else if (window.innerHeight - anchor.bottom >= rect.height + 20) top = anchor.bottom + 8
-    else if (anchor.left >= rect.width + 24) {
-      left = anchor.left - rect.width - 8
-      top = Math.max(
-        12,
-        Math.min(anchor.top - rect.height / 2, window.innerHeight - rect.height - 12),
-      )
-    } else {
-      const above = anchor.top - 20,
-        below = window.innerHeight - anchor.bottom - 20
-      popover.style.maxHeight = `${Math.max(80, above, below)}px`
-      top = above > below ? 12 : anchor.bottom + 8
-    }
-    popover.style.left = `${left}px`
-    popover.style.top = `${top}px`
-  }
-  function showEvidence() {
-    evidence.removeAttribute('data-dismissed')
-    placeEvidence()
-  }
-  evidence.addEventListener('pointerenter', showEvidence)
-  proof.addEventListener('focus', showEvidence)
-  evidence.querySelector('.evidence-screenshot').addEventListener('load', placeEvidence)
-  // Only measure a visible tooltip; idle scrolling must not trigger hidden-image layout work.
-  const positionVisibleEvidence = () => {
-    if (
-      !disposed &&
-      evidence.matches(':hover,:focus-within') &&
-      !evidence.hasAttribute('data-dismissed')
-    )
-      placeEvidence()
-  }
-  window.addEventListener('resize', positionVisibleEvidence)
-  window.addEventListener('scroll', positionVisibleEvidence, { passive: true })
-  proof.addEventListener('click', () => {
-    evidence.setAttribute('data-dismissed', '')
-    const output = data.outputs[data.memory_preview.output_index]
-    openPreview(output, proof, 0, [
-      { src: data.memory_preview.image, page: 1, caption: data.memory_preview.alt },
-    ])
-  })
-  const dismissEvidence = (e) => {
-    if (e.key === 'Escape') evidence.setAttribute('data-dismissed', '')
-  }
-  document.addEventListener('keydown', dismissEvidence)
-  return () => {
-    cleanRail()
-    window.removeEventListener('resize', positionVisibleEvidence)
-    window.removeEventListener('scroll', positionVisibleEvidence)
-    document.removeEventListener('keydown', dismissEvidence)
-  }
+  return cleanRail
 }

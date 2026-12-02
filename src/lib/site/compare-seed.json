@@ -1,0 +1,1264 @@
+[
+  {
+    "slug": "noumi-vs-chatgpt",
+    "competitor": "ChatGPT",
+    "lead": "ChatGPT is built for **general-purpose work**. Noumi is built for **solution consultants**, with specialist RFP analysis and complete, professional proposals, compliance matrices and solution decks.",
+    "sectionTitle": "From requirements to complete deliverables.",
+    "sectionDescription": "Compare how each tool analyzes requirements, checks evidence and prepares files for customer review.",
+    "rows": [
+      {
+        "dimension": "Built for",
+        "noumi": "**A specialist workspace for solution consultants.** Presales workflows for requirements analysis, technical proposals and customer decisions.",
+        "competitor": "A general-purpose AI workspace for research, writing and analysis across many kinds of work."
+      },
+      {
+        "dimension": "RFP requirements review",
+        "noumi": "**Compliance and technical deviation matrices.** Apply your review rules to the RFP package and flag gaps and questions alongside the source evidence.",
+        "competitor": "General-purpose document analysis, research and response drafting, including RFPs and requirements matrices."
+      },
+      {
+        "dimension": "Complex document parsing",
+        "noumi": "**Structure stays connected.** Format-specific parsing preserves headings, table relationships and page references, with quality checks and retries.",
+        "competitor": "Reads common documents and spreadsheets. OpenAI cautions that exact values can be unreliable in scanned tables and complex visual layouts."
+      },
+      {
+        "dimension": "Knowledge & memory",
+        "noumi": "**A reusable working knowledge base.** Project and Library files are organized and retrieved for the task. Your preferences and working rules carry forward.",
+        "competitor": "Projects retain files, chats and instructions. Memory and connected sources can supply context, subject to settings and availability."
+      },
+      {
+        "dimension": "Professional Skills",
+        "noumi": "**Built-in presales workflows.** Customer research, requirements analysis, solution documents, presentations, customer visit preparation and process maps.",
+        "competitor": "Supports reusable Skills across many kinds of work on eligible workspaces."
+      },
+      {
+        "dimension": "Deliverables",
+        "noumi": "**Complete, review-ready deliverables.** Editable Word responses, Excel compliance matrices, PowerPoint solutions, diagrams and interactive prototypes.",
+        "competitor": "Can create and edit files and reuse templates through supported tools. Formats and actions vary by plan and working environment."
+      },
+      {
+        "dimension": "The complete deal",
+        "noumi": "**One project from discovery to handoff.** Customer materials, vendor knowledge, decisions and deliverables remain connected as the deal develops.",
+        "competitor": "Projects retain files, chats and instructions across tasks within a general-purpose workspace."
+      },
+      {
+        "dimension": "Getting started & pricing",
+        "noumi": "**Built for presales value out of the box.** Try Noumi free on a live deal with encrypted project workspaces, built-in SE skills, and zero prompt setup.",
+        "competitor": "Free tier ($0) plus paid plans (Go $8, Plus $20, Pro $100 to $500, Business $20 to $25/user/mo), with project file caps (5 to 40 files) varying by tier."
+      }
+    ],
+    "logo": "/compare-pages/assets/brands/chatgpt.svg",
+    "title": "Noumi vs ChatGPT for presales and solution consultants",
+    "description": "Compare Noumi’s specialist workspace for solution consultants with ChatGPT, from requirements analysis to complete, editable proposals, matrices and presentations.",
+    "faqs": [
+      {
+        "question": "Why choose Noumi if I already use ChatGPT?",
+        "answer": "Noumi brings specialist presales Skills, reusable project knowledge and professional deliverables into one workspace for solution consultants. ChatGPT supports a broader range of research, analysis and file creation. Noumi's focus is the specific work of analyzing customer requirements and preparing complete proposals, matrices and solution presentations."
+      },
+      {
+        "question": "How do Noumi and ChatGPT support an RFP response?",
+        "answer": "Both tools can work with RFP documents and draft responses. Noumi's specialist workflow connects requirement analysis, supporting evidence, compliance assessments and proposal preparation. Its compliance and technical deviation matrices bring the original requirement, vendor evidence, assessment and proposed response together, making exceptions and unresolved questions visible before they enter the proposal."
+      },
+      {
+        "question": "Can both Noumi and ChatGPT create editable files?",
+        "answer": "Yes, both can create editable files. Noumi focuses on presales outputs such as Word responses, Excel compliance matrices, PowerPoint solutions and HTML customer briefs. ChatGPT also supports document, spreadsheet and presentation creation through its available tools; formats and editing options depend on the plan, workspace and working environment."
+      },
+      {
+        "question": "How do Noumi's professional Skills compare with ChatGPT Skills?",
+        "answer": "Noumi provides Skills for specific presales tasks, including requirements analysis, solution proposals and customer visit preparation. They guide how source files are read and how the deliverable is produced. ChatGPT supports reusable Skills across many kinds of work, with availability depending on the workspace and product."
+      },
+      {
+        "question": "Can I keep my company's proposal or presentation template?",
+        "answer": "Noumi can work with supplied templates as part of its document and presentation workflows. ChatGPT also supports reference files and reusable templates through supported tools. Noumi's specialist workflows combine those templates with customer requirements and product evidence to prepare a structured, editable proposal or solution deck."
+      },
+      {
+        "question": "What does Noumi add to customer research?",
+        "answer": "Noumi's customer research Skill organizes account information for a presales conversation, connecting business context to discovery questions. The Bosch HTML example includes an executive assessment, company profile and discovery agenda with linked sources. It shows the kind of brief a solution consultant can use before a first meeting."
+      },
+      {
+        "question": "How does Noumi's workspace compare with ChatGPT Projects?",
+        "answer": "ChatGPT Projects keep related files, conversations and instructions together and can share that context across project work, subject to settings. Noumi organizes customer materials, vendor knowledge and working files around presales tasks, while retaining preferences and working rules. The difference is the specialist organization and use of that knowledge."
+      },
+      {
+        "question": "How does Noumi handle complex RFP tables and diagrams?",
+        "answer": "Noumi uses format-specific parsing to preserve headings, table relationships and page references when reading source material. The document examples let you inspect an RFP evaluation table and components in an architecture slide. This structure helps keep a requirement connected to its weight, supporting evidence or surrounding context."
+      },
+      {
+        "question": "What is a useful first task to try in Noumi?",
+        "answer": "Try an RFP analysis using customer requirements and the product material you would normally consult. Ask for a compliance matrix that includes evidence and open questions, or choose a customer research brief for an upcoming meeting. You can [inspect the examples](#sample-files) before [starting in Noumi](https://www.noumi.ai/auth)."
+      }
+    ]
+  },
+  {
+    "slug": "noumi-vs-sifthub",
+    "competitor": "SiftHub",
+    "lead": "SiftHub is built for **team-wide RFP responses and sales enablement**. Noumi is built for **solution consultants**, combining deep requirement analysis with editable technical proposals, compliance matrices, ROI models, and solution decks.",
+    "sectionTitle": "From discovery to deliverables on the same deal.",
+    "sectionDescription": "Compare how each tool turns customer files and call context into verified, client-ready deliverables.",
+    "rows": [
+      {
+        "dimension": "Built for",
+        "noumi": "**A specialist workspace for solution consultants.** Built to take a complex deal from raw requirements to technical proposals, demos, and handoff.",
+        "competitor": "An AI RFP response and deal orchestration platform built for B2B sales, presales, and proposal teams across the funnel."
+      },
+      {
+        "dimension": "RFP requirements review",
+        "noumi": "**Clause-level compliance and deviation matrices.** Apply your review rules across the RFP package, separating verified fits from gaps and client questions with source evidence.",
+        "competitor": "Automates RFP, RFI, and security questionnaire first drafts with source citations, plus bid/no-bid analysis grounded in your knowledge base."
+      },
+      {
+        "dimension": "Complex document parsing",
+        "noumi": "**Structure stays connected across messy files.** Format-specific parsing preserves headings, multi-column tables, formulas, and page references, with quality checks and retries.",
+        "competitor": "Works inside Word, Excel, Google Docs, Sheets, and vendor portals to map answers into rows and fields while keeping buyer templates intact."
+      },
+      {
+        "dimension": "Knowledge & memory",
+        "noumi": "**Scoped project knowledge plus editable memory.** Each deal keeps its files, rules, and caveats together, and your preferences carry forward without manual library upkeep.",
+        "competitor": "Pulls live context from connected CRM, Gong calls, Slack, Confluence, and cloud drives. Output quality depends on keeping org-wide repositories clean and current."
+      },
+      {
+        "dimension": "Professional Skills",
+        "noumi": "**Built-in presales workflows ready on day one.** Run structured skills for requirement analysis, contract review, battlecards, ROI cases, talk tracks, and process maps.",
+        "competitor": "Provides specialized workflows for RFP auto-fill, live call assistance (Pulse), deal briefs, and dynamic battlecards tied to connected GTM tools."
+      },
+      {
+        "dimension": "Deliverables",
+        "noumi": "**Complete, editable technical and commercial files.** Produces native Word proposals, Excel matrices and ROI workbooks with live formulas, PowerPoint decks, diagrams, and HTML briefs.",
+        "competitor": "Focuses on completed RFP and security questionnaires, executive summaries, deal briefs, battlecards, and tailored sales collateral inside office tools."
+      },
+      {
+        "dimension": "The complete deal",
+        "noumi": "**Every artifact stays aligned as terms change.** Customer specs, vendor docs, risk flags, and deliverables remain linked in one isolated project from discovery through follow-up.",
+        "competitor": "Bridges sales and presales signals across CRM and call tools, centered on accelerating questionnaire turnaround and mid-funnel sales responses."
+      },
+      {
+        "dimension": "Getting started & pricing",
+        "noumi": "**Try Noumi free on a live deal.** Self-serve onboarding with encrypted, isolated project workspaces and no org-wide connector setup required.",
+        "competitor": "Custom enterprise quotes based on team size and modules (standalone RFP Agent vs. full AI platform), typically deployed with org-wide integrations."
+      }
+    ],
+    "logo": "/compare-pages/assets/brands/sifthub.png",
+    "faqs": [
+      {
+        "question": "When would a solutions team choose Noumi over SiftHub?",
+        "answer": "SiftHub helps a team draw on shared knowledge to answer RFPs and create sales materials. Noumi is a fit when a consultant needs to work through a particular deal, from interpreting the buyer's requirements to preparing the technical proposal and evaluation deck."
+      },
+      {
+        "question": "Can both tools use what we learned in discovery?",
+        "answer": "Yes. SiftHub Projects can use supporting documents and, when enabled, context from connected CRM or call-recording tools. In Noumi, bring the discovery brief and product documents into the deal workspace. Ask which buyer requests the evidence supports and which need a follow-up question."
+      },
+      {
+        "question": "How would I handle an ambiguous requirement?",
+        "answer": "Suppose the buyer asks for single sign-on without naming an identity provider. Noumi can record the requirement ID, cite the product's supported options and draft a question for the buyer. The reviewer can see exactly which part is still open."
+      },
+      {
+        "question": "Which tool fits sellers who need an answer inside a buyer's portal?",
+        "answer": "SiftHub supports questionnaire completion in a web portal and in Office documents. Noumi is useful when a consultant also needs an editable record of the analysis, such as an Excel matrix that links the buyer's questions to product evidence and exceptions."
+      },
+      {
+        "question": "What can I take into a technical evaluation meeting?",
+        "answer": "SiftHub can generate sales decks and battlecards from shared knowledge. In Noumi, you can build a PowerPoint from the opportunity's requirements, then prepare a [timed agenda and talk track](/use-cases?case=8) around the capabilities the buyer wants demonstrated."
+      },
+      {
+        "question": "What can I hand over after the customer meeting?",
+        "answer": "SiftHub offers deal handoff briefs for the receiving team. With Noumi, use the meeting notes and proposal to draft minutes, a mutual action plan and a follow-up email. Review proposed dates and owners against what the customer actually agreed."
+      }
+    ]
+  },
+  {
+    "slug": "noumi-vs-loopio",
+    "competitor": "Loopio",
+    "lead": "Loopio is built for **approved Q&A libraries and team RFP workflows**. Noumi is built for **solution consultants**, analyzing messy project files, flagging bid gaps and contract risks, and producing complete solution deliverables.",
+    "sectionTitle": "Resolve bid gaps before you draft the response.",
+    "sectionDescription": "Compare how each tool handles approved answers, project exceptions, and complex technical deliverables.",
+    "rows": [
+      {
+        "dimension": "Built for",
+        "noumi": "**A specialist workspace for solution consultants.** Designed for handling messy requirements, technical trade-offs, and client-ready deliverables on live deals.",
+        "competitor": "A library-first RFP, RFI, DDQ, and security questionnaire platform built for centralized proposal teams and structured SME collaboration."
+      },
+      {
+        "dimension": "RFP requirements review",
+        "noumi": "**Separates fits, gaps, and clarifications upfront.** Cross-checks every clause against vendor specs and draft contracts so you resolve deviations and open questions before drafting.",
+        "competitor": "Imports questions via SmartScan and drafts responses from approved library entries with source views and confidence cues, centered on answering the questionnaire."
+      },
+      {
+        "dimension": "Complex document parsing",
+        "noumi": "**Preserves complex layouts and table logic.** Format-specific parsing handles multi-column PDFs, scanned specs, and structured Excel matrices with traceable page references.",
+        "competitor": "Handles standard Word, Excel, and portal imports well, though users frequently report manual formatting cleanup when exporting into heavily customized or locked client Excel templates."
+      },
+      {
+        "dimension": "Knowledge & memory",
+        "noumi": "**Works directly from raw deal files and memory.** Organizes project and vendor files on the fly while retaining your working rules without maintaining a static Q&A tree.",
+        "competitor": "Centers on a curated Content Library with tags, owners, and scheduled review cycles. Keeping entries fresh and duplicate-free requires ongoing admin effort and SME follow-up."
+      },
+      {
+        "dimension": "Professional Skills",
+        "noumi": "**Built-in presales workflows beyond Q&A.** Includes dedicated skills for contract review, Go/No-Go decisions, competitive comparisons, ROI modeling, meeting agendas, and swimlane diagrams.",
+        "competitor": "Provides structured project assignment, multi-step review workflows (on higher tiers), SME routing, and AI-assisted drafting for questionnaire projects."
+      },
+      {
+        "dimension": "Deliverables",
+        "noumi": "**Editable proposals, models, decks, and diagrams.** Creates native Word responses, Excel compliance and ROI workbooks with live formulas, PowerPoint evaluation decks, and visual workflows.",
+        "competitor": "Exports completed RFP and security questionnaire responses back to Word, Excel, or styled proposal templates, focused primarily on Q&A-driven submissions."
+      },
+      {
+        "dimension": "The complete deal",
+        "noumi": "**One connected workspace from discovery to handoff.** Carries verified constraints, client preferences, and decisions forward from RFP intake to evaluation decks and mutual action plans.",
+        "competitor": "Built around discrete RFP and questionnaire projects, with CRM and Microsoft 365 integrations available depending on plan tier and add-ons."
+      },
+      {
+        "dimension": "Getting started & pricing",
+        "noumi": "**Try Noumi free without building a library first.** Drop in your deal files and templates right away, with self-serve plans for individuals and teams.",
+        "competitor": "Quote-based annual seat contracts (Foundations starting at a 10-seat baseline, Enhanced, and Enterprise), with multi-language libraries and multi-step reviews gated to higher tiers."
+      }
+    ],
+    "logo": "/compare-pages/assets/brands/loopio.svg",
+    "faqs": [
+      {
+        "question": "When is Loopio the better fit, and when does Noumi help?",
+        "answer": "Loopio suits proposal teams that repeatedly answer similar questions, maintain approved responses and coordinate subject experts. Noumi suits the consultant who must interpret a new RFP, reconcile it with the technical specifications and turn the findings into files the customer can review."
+      },
+      {
+        "question": "How do we reuse a standard answer without overlooking a buyer's exception?",
+        "answer": "Loopio can suggest an approved answer from its library for a reviewer to adapt. In Noumi, supply that answer and the buyer's clause, then ask for the exact condition the standard wording covers and any exception that still needs a decision."
+      },
+      {
+        "question": "The RFP and its spreadsheet overlap. Can I review them together?",
+        "answer": "Yes. Noumi can map clauses in the RFP and entries in the checklist to their source locations in an Excel matrix. Keeping the buyer's original IDs makes it easier to spot a requirement that appears in both files under different wording."
+      },
+      {
+        "question": "How does each tool involve the technical reviewer?",
+        "answer": "Loopio can assign individual questions to experts and remind them when responses are due. With Noumi, give the reviewer a matrix showing the proposed answer, source and unresolved point for each requirement. They can inspect the underlying evidence before signing off."
+      },
+      {
+        "question": "Which files can I edit when the response is drafted?",
+        "answer": "Loopio can export completed responses back to a buyer's Word or Excel format. Noumi can prepare [the Word proposal](/use-cases?case=6), an Excel compliance matrix and a separate list of customer questions, so each reviewer can work in the file relevant to their role."
+      },
+      {
+        "question": "What happens when a buyer clarifies a requirement late in the bid?",
+        "answer": "Add the written clarification to the Noumi project and ask which requirement IDs and proposal sections it affects. Review the revised rows and wording together before releasing the bid. Keeping the clarification alongside the original request gives the reviewer a reason for the change."
+      }
+    ]
+  },
+  {
+    "slug": "noumi-vs-responsive",
+    "competitor": "Responsive",
+    "lead": "Responsive is built for **enterprise response governance and cross-team Q&A scale**. Noumi is built for **solution consultants**, turning complex requirements into technical compliance matrices, custom decks, ROI models, and deal handoffs in one workspace.",
+    "sectionTitle": "Build the technical deliverables behind the response.",
+    "sectionDescription": "Compare enterprise response governance with a dedicated workspace built for daily solution consulting.",
+    "rows": [
+      {
+        "dimension": "Built for",
+        "noumi": "**Daily technical execution for solution consultants.** Built for the SE or SC owning discovery, requirement analysis, technical solutioning, and customer-facing deliverables.",
+        "competitor": "An enterprise Strategic Response Management (SRM) platform built for proposal Centers of Excellence, governance, and high-volume team responses."
+      },
+      {
+        "dimension": "RFP requirements review",
+        "noumi": "**Deep technical gap and deviation analysis.** Maps every RFP and checklist item against product capabilities and contract terms, surfacing risks and clarification logs with citations.",
+        "competitor": "Offers Fit Analysis for Go/No-Go screening, automated drafting from governed libraries, and TRACE Score citations to audit AI-suggested responses."
+      },
+      {
+        "dimension": "Complex document parsing",
+        "noumi": "**Format-aware parsing built for technical specs.** Keeps multi-column layouts, tables, formulas, and page-level citations connected across dense RFP packages and vendor docs.",
+        "competitor": "Supports Word, PDF, and Excel import and export, though reviewers note that complex tables, bullets, and post-import edits can introduce formatting friction on export."
+      },
+      {
+        "dimension": "Knowledge & memory",
+        "noumi": "**Living project workspace plus personal memory.** Keeps customer materials, vendor docs, and your review rules scoped to each deal without a dedicated ops team pruning Q&As.",
+        "competitor": "Anchored by a governed Content Library accessible via LookUp across Office, Slack, and browsers. Accuracy relies on atomic Q&A hygiene and ongoing content ownership."
+      },
+      {
+        "dimension": "Professional Skills",
+        "noumi": "**Pre-built presales skills out of the box.** Ready to run customer research, bid risk reviews, battlecards, evaluation talk tracks, ROI models, and process diagrams immediately.",
+        "competitor": "Includes Agent Studio (no-code builder) for organizations to configure custom multi-step AI agents combining governed library content and approved external context."
+      },
+      {
+        "dimension": "Deliverables",
+        "noumi": "**Full suite of client-ready technical artifacts.** Generates editable Word proposals, Excel workbooks with live formulas, PowerPoint decks with notes, architecture diagrams, and HTML briefs.",
+        "competitor": "Focuses on RFP, RFI, and security questionnaire responses, plus LookUp and PowerPoint add-ins to search and insert approved slides and Q&A blocks."
+      },
+      {
+        "dimension": "The complete deal",
+        "noumi": "**One continuous project from discovery to close.** Every change in customer scope or commercial terms stays visible across proposals, evaluation decks, and post-meeting action plans.",
+        "competitor": "Connects to CRM, Jira, and collaboration tools to govern response pipelines, approvals, and reporting, with a steeper learning curve for occasional contributors."
+      },
+      {
+        "dimension": "Getting started & pricing",
+        "noumi": "**Lightweight setup for individual SEs and teams.** Try Noumi free directly from your current deal folder with transparent, self-serve access.",
+        "competitor": "Custom annual contracts combining a platform fee, named-user seat licenses, and optional modules or implementation services."
+      }
+    ],
+    "logo": "/compare-pages/assets/brands/responsive.png",
+    "faqs": [
+      {
+        "question": "Which tool fits a central bid team managing several RFPs?",
+        "answer": "Responsive gives proposal managers a view across response projects, with roles and review tasks for contributors. Noumi focuses on the technical work within an opportunity, such as mapping an RFP to product evidence and explaining unresolved conditions in a bid brief."
+      },
+      {
+        "question": "Can both tools help with a go/no-go decision?",
+        "answer": "Yes. Responsive's requirements analysis helps teams assess how well their content covers an RFP. Noumi can prepare [a recommendation](/use-cases?case=5) from the opportunity brief, requirements, contract and product materials, with the outstanding approvals listed beside the recommendation."
+      },
+      {
+        "question": "How do I keep contract exceptions visible to the bid lead?",
+        "answer": "Ask Noumi to compare the buyer's draft agreement with your standard terms and acceptance guidance. A bid brief can identify clauses that need an owner, such as an uncapped liability provision, and show which decisions must be made before submission."
+      },
+      {
+        "question": "What if security, legal and product all need to review the response?",
+        "answer": "Responsive can assign response and review tasks to the appropriate experts. In Noumi, you can prepare a review matrix that groups open issues by owner and references each source clause. Your team can then use its existing approval process to record decisions."
+      },
+      {
+        "question": "Can the same analysis support the buyer's presentation?",
+        "answer": "Use the reviewed requirements in Noumi to build an editable deck. For example, show the buyer's evaluation criteria, the evidence you can demonstrate and the exceptions that need discussion. The bid team can check those slides against the underlying matrix."
+      },
+      {
+        "question": "How do I compare reporting across bids with analysis of one deal?",
+        "answer": "Responsive reports on response-team activity and outcomes across projects. Noumi can analyze CRM records you supply for an individual opportunity, identify comparable deals and explain the limits of the sample in a win/loss brief."
+      }
+    ]
+  },
+  {
+    "slug": "noumi-vs-qorusdocs",
+    "competitor": "QorusDocs",
+    "lead": "QorusDocs is built for **brand-governed proposal assembly inside Microsoft 365**. Noumi is built for **solution consultants**, turning raw RFP packages and vendor specs into verified requirement matrices, technical proposals, ROI models, and editable decks.",
+    "sectionTitle": "Turn source material into an editable solution proposal.",
+    "sectionDescription": "Compare Microsoft 365 template assembly with end-to-end technical analysis and deal deliverables.",
+    "rows": [
+      {
+        "dimension": "Built for",
+        "noumi": "**End-to-end technical solutioning across any stack.** Built for solution consultants who analyze complex requirements and deliver proposals, models, diagrams, and decks.",
+        "competitor": "A proposal management and pursuit intelligence platform built around Microsoft 365 (Word, PowerPoint, Excel, SharePoint, and Teams) for professional services and enterprise teams."
+      },
+      {
+        "dimension": "RFP requirements review",
+        "noumi": "**Clause-by-clause compliance and risk review.** Breaks down large RFP packages into compliance matrices, technical deviations, contract holds, and client clarification questions with evidence links.",
+        "competitor": "Uses QPilot (Azure OpenAI) and intent-based search to auto-answer Word, PowerPoint, and Excel RFx questionnaires from past proposals, bios, and approved content."
+      },
+      {
+        "dimension": "Complex document parsing",
+        "noumi": "**Handles dense technical packs natively.** Format-specific parsing preserves complex tables, multi-column layouts, figures, and source references across PDFs, Office files, and transcripts.",
+        "competitor": "Works natively inside Word, PowerPoint, and Excel add-ins to insert approved content blocks and populate structured fields, though heavy library fetches can occasionally lag."
+      },
+      {
+        "dimension": "Knowledge & memory",
+        "noumi": "**Project-scoped files and editable working memory.** Upload deal materials from any source and carry forward your personal grading rules and caveat standards across deliverables.",
+        "competitor": "Grounded in centralized SharePoint and QorusDocs hubs (past proposals, case studies, team bios) via QPilot Workspace, requiring structured content tagging and hub governance."
+      },
+      {
+        "dimension": "Professional Skills",
+        "noumi": "**Built-in presales workflows with zero admin setup.** Ready-to-run skills cover requirement breakdown, battlecards, ROI models, evaluation talk tracks, and process diagrams.",
+        "competitor": "Offers Smart Rules, Smart Templates, and QPilot Smart Skills modeled on APMP and Shipley methodologies, which require upfront template engineering and admin configuration."
+      },
+      {
+        "dimension": "Deliverables",
+        "noumi": "**Editable Office files, diagrams, and web briefs.** Outputs native Word proposals, Excel compliance and ROI models with live formulas, PowerPoint decks, swimlane diagrams, and HTML one-pagers.",
+        "competitor": "Excels at brand-compliant Word proposals and PowerPoint pitch decks assembled from governed master templates, dynamic fields, and reusable slide libraries."
+      },
+      {
+        "dimension": "The complete deal",
+        "noumi": "**Works independently of your office suite.** Connects discovery, bid decisions, proposals, customer demos, and follow-up plans in one cloud workspace without SharePoint lock-in.",
+        "competitor": "Extends across pursuit research, drafting, and review via QPilot Workspace, optimized primarily for organizations standardized on Microsoft 365 and Dynamics or Salesforce."
+      },
+      {
+        "dimension": "Getting started & pricing",
+        "noumi": "**Try Noumi free on a real deal right away.** Self-serve cloud workspace with no SharePoint migration or multi-month template rollout required.",
+        "competitor": "Custom enterprise quotes only (no self-serve trial), scoped by hub selection (ProposalHub, PitchHub, ValueHub), user seats, CRM integrations, and implementation services."
+      }
+    ],
+    "logo": "/compare-pages/assets/brands/qorusdocs.ico",
+    "faqs": [
+      {
+        "question": "Which tool fits a team that starts proposals in Microsoft 365?",
+        "answer": "QorusDocs helps proposal teams assemble branded documents from templates, bios and case studies in Microsoft 365. Noumi is useful when the consultant first needs to interpret buyer requirements, check product evidence and draft the technical sections that go into the proposal."
+      },
+      {
+        "question": "Can Noumi use the proposal or presentation template we already have?",
+        "answer": "Yes. Supply your Word or PowerPoint template with the opportunity materials and specify which sections or slide layouts to use. Review the resulting file in Office, especially where a long requirement table or diagram has to fit a fixed layout."
+      },
+      {
+        "question": "What if we need a compliance matrix before writing the proposal?",
+        "answer": "Give Noumi the RFP, buyer checklist and product specifications. It can prepare an editable Excel matrix with requirement IDs, source references, gaps and questions. The proposal writer can then draw on the reviewed rows when drafting the technical response."
+      },
+      {
+        "question": "How would we build the financial part of the business case?",
+        "answer": "QorusDocs offers structured value models in which you and the customer can adjust assumptions together. Noumi can produce an [Excel ROI model](/use-cases?case=9) for a particular opportunity, with formulas and assumptions a finance reviewer can inspect, alongside a customer one-pager explaining the estimate."
+      },
+      {
+        "question": "Which tool would I use for a pitch deck?",
+        "answer": "QorusDocs is a fit for teams building on-brand pitches from approved materials. In Noumi, a consultant can start with the buyer's evaluation criteria and build an editable PowerPoint that explains the proposed solution, supporting evidence and remaining decisions."
+      }
+    ]
+  },
+  {
+    "slug": "noumi-vs-inventive-ai",
+    "competitor": "Inventive AI",
+    "lead": "Inventive AI is built for **AI-native questionnaire automation and revenue execution**. Noumi is built for **solution consultants**, extending source-traced requirement analysis into editable proposals, ROI models, solution decks, and architecture diagrams.",
+    "sectionTitle": "From cited answers to complete deal deliverables.",
+    "sectionDescription": "Compare how each platform traces evidence, resolves source conflicts, and produces finished customer files.",
+    "rows": [
+      {
+        "dimension": "Built for",
+        "noumi": "**A full-cycle deliverable workspace for solution consultants.** Built for SEs and SCs turning complex client materials into technical proposals, models, diagrams, and decks.",
+        "competitor": "An AI-native RFP, RFI, DDQ, and security questionnaire platform expanding into team-level AI revenue execution and deal intelligence."
+      },
+      {
+        "dimension": "RFP requirements review",
+        "noumi": "**Separates compliance, gaps, and contract risks.** Maps every requirement and checklist ID with source links, flagging unconfirmed capabilities, bid holds, and customer questions.",
+        "competitor": "Generates cited questionnaire answers with item-level confidence scores, flags missing evidence for human review, and runs Go/No-Go and compliance checks via Strategic Agents."
+      },
+      {
+        "dimension": "Complex document parsing",
+        "noumi": "**Preserves layout, formulas, and cross-file traceability.** Format-specific parsing handles multi-column PDFs, technical diagrams, and complex Excel sheets with page-level source verification.",
+        "competitor": "Maps Word, Excel (including merged cells, dropdowns, and multi-tab scans), and procurement portals, with human-assisted tagging for complex spreadsheet layouts."
+      },
+      {
+        "dimension": "Knowledge & memory",
+        "noumi": "**Isolated deal workspaces plus visible, editable memory.** Keeps customer and vendor files organized per project while explicitly remembering and showing your review rules.",
+        "competitor": "Connects to SharePoint, Google Drive, Confluence, and Notion through an AI Knowledge Hub with automated conflict detection across connected documents."
+      },
+      {
+        "dimension": "Professional Skills",
+        "noumi": "**Built-in presales skills across the entire deal.** Covers customer research, contract review, battlecards, ROI models, evaluation agendas, talk tracks, and visual process maps.",
+        "competitor": "Deploys Strategic Agents for Go/No-Go, drafting, content governance, daily deal briefings, and CRM updates, with MCP support for connected workflows."
+      },
+      {
+        "dimension": "Deliverables",
+        "noumi": "**Bespoke Office files, visual diagrams, and HTML briefs.** Produces editable Word proposals, Excel ROI and compliance workbooks with live formulas, PowerPoint decks, diagrams, and one-pagers.",
+        "competitor": "Strong on completed questionnaires, narrative proposals, and multi-format RFP responses (Word, Excel, PowerPoint, portals); focused on Q&A and text responses over native diagrams or custom financial models."
+      },
+      {
+        "dimension": "The complete deal",
+        "noumi": "**One living project from discovery to handoff.** Every verified constraint, pricing caveat, and product boundary stays synchronized across proposals, demos, and post-meeting action plans.",
+        "competitor": "Connects RFP execution with CRM forecasting and revenue workflows, designed primarily for revenue and proposal teams standardizing org-wide deal operations."
+      },
+      {
+        "dimension": "Getting started & pricing",
+        "noumi": "**Try Noumi free on a live opportunity.** Self-serve plans for individuals and teams without annual team contracts or org-wide repository setup.",
+        "competitor": "Usage-based RFP plans starting around $830/month (billed annually) with unlimited seats, plus custom enterprise quotes for the full AI Revenue Execution Platform."
+      }
+    ],
+    "logo": "/compare-pages/assets/brands/inventive-ai.svg",
+    "faqs": [
+      {
+        "question": "How do Inventive AI and Noumi show what supports an answer?",
+        "answer": "Inventive AI attaches a citation and confidence score to a drafted questionnaire answer. Noumi can put the requirement, source reference and assessment in an [editable matrix](/use-cases?case=1). A reviewer can follow a row back to the document and check whether the evidence covers the whole request."
+      },
+      {
+        "question": "What happens if the source covers only part of a requirement?",
+        "answer": "Inventive AI flags missing information and can route a gap to a subject expert. In Noumi, ask for the documented portion, the open condition and a clarification question in separate fields. This helps a reviewer tell a product limitation from an ambiguous customer request."
+      },
+      {
+        "question": "Which option fits a questionnaire in a procurement portal?",
+        "answer": "Inventive AI supports drafting and returning answers in a buyer's portal, as well as filling Word and Excel questionnaires. Noumi is useful when the buyer or bid team needs an editable workbook connecting the answers to product specifications and contract exceptions."
+      },
+      {
+        "question": "Can either product help decide whether to pursue an RFP?",
+        "answer": "Inventive AI offers agents for go/no-go and compliance review. In Noumi, use the RFP, agreement and opportunity brief to draft a bid recommendation that names the unresolved commercial and technical issues. The bid owner can see which decisions still require approval."
+      },
+      {
+        "question": "How can I test whether a citation actually supports the claim?",
+        "answer": "Choose a clause with two conditions, such as encryption in transit and at rest, and supply evidence for just one. Open the reference, check which condition it establishes and see whether the other stays visible as an open question in the final response."
+      },
+      {
+        "question": "What if the customer asks for an ROI model after the questionnaire?",
+        "answer": "Inventive AI describes ROI calculators and one-pagers among the materials its collateral agents can build from approved content. In Noumi, reuse the agreed scope, pricing and pilot assumptions to draft an editable Excel model and a one-page explanation. Finance can inspect the formulas and change an assumption before the customer sees the estimate."
+      }
+    ]
+  },
+  {
+    "slug": "noumi-vs-claude",
+    "competitor": "Claude",
+    "lead": "Claude is built for **general-purpose reasoning, writing, and coding**. Noumi is built for **solution consultants**, pairing specialist RFP parsing with built-in presales workflows and complete, client-ready proposals, compliance matrices, and solution decks.",
+    "sectionTitle": "From long-context chat to client-ready deliverables.",
+    "sectionDescription": "Compare a general-purpose AI assistant with a specialist workspace built for presales accuracy and delivery.",
+    "rows": [
+      {
+        "dimension": "Built for",
+        "noumi": "**A specialist workspace for solution consultants.** Purpose-built for requirements analysis, technical proposals, compliance checks, and customer decisions.",
+        "competitor": "A general-purpose AI assistant widely used for writing, coding, research, and analysis across individuals and teams."
+      },
+      {
+        "dimension": "RFP requirements review",
+        "noumi": "**Structured compliance and technical deviation matrices.** Applies your review rules across every RFP clause, flagging gaps, risks, and clarification questions with source links.",
+        "competitor": "Strong at reading long documents and drafting prose responses, requiring custom prompts and manual checklists to enforce clause-by-clause compliance and deviation tracking."
+      },
+      {
+        "dimension": "Complex document parsing",
+        "noumi": "**Format-specific parsing with verification loops.** Preserves multi-column PDF layouts, scanned specs, embedded tables, formulas, and page references with automated quality checks.",
+        "competitor": "Reads PDFs, Word docs, and Excel workbooks natively, subject to general project file caps (around 30 MB per file) and prompt-driven checking on complex scanned layouts."
+      },
+      {
+        "dimension": "Knowledge & memory",
+        "noumi": "**Deal-scoped Library, Projects, and editable memory.** Organizes customer and vendor files into one living project while carrying your grading rules and caveats forward.",
+        "competitor": "Offers Projects (isolated files and instructions) and cross-chat Memory. Free accounts cap at 5 projects, and shared team workspaces require Team or Enterprise plans."
+      },
+      {
+        "dimension": "Professional Skills",
+        "noumi": "**Built-in presales workflows ready on day one.** Pre-engineered skills cover RFP breakdown, contract review, Go/No-Go briefs, battlecards, ROI models, and evaluation talk tracks.",
+        "competitor": "Supports custom instructions, Artifacts templates, and user-authored workflows across any domain, leaving presales structure and verification logic to the user."
+      },
+      {
+        "dimension": "Deliverables",
+        "noumi": "**Complete, review-ready Office and visual files.** Produces editable Word proposals, Excel matrices and ROI workbooks with live formulas, PowerPoint decks, diagrams, and HTML briefs.",
+        "competitor": "Generates interactive Artifacts and downloadable Office files, plus official Microsoft 365 add-ins on paid plans, while multi-file deal packages still require manual assembly."
+      },
+      {
+        "dimension": "The complete deal",
+        "noumi": "**One connected project from discovery to handoff.** Customer specs, vendor limits, decisions, and downstream deliverables stay aligned as deal terms evolve.",
+        "competitor": "Groups chats and files inside Projects, operating primarily as a conversation workspace around individual threads across general tasks."
+      },
+      {
+        "dimension": "Getting started & pricing",
+        "noumi": "**Try Noumi free on a live presales project.** Cloud workspace running 24/7 in encrypted, isolated containers with transparent individual and team access.",
+        "competitor": "Free ($0) and paid tiers (Pro $20, Max $100, Ultra $200/mo; Team $20 to $25/seat/mo; Enterprise custom), with rolling 5-hour and weekly usage caps on lower tiers."
+      }
+    ],
+    "logo": "/compare-pages/assets/brands/claude.svg",
+    "faqs": [
+      {
+        "question": "When would I use Noumi if I already work in Claude Projects?",
+        "answer": "Claude Projects are useful when several conversations need the same background files and instructions. Noumi is worth trying when a buyer sends an RFP and a separate checklist. You can ask it to reconcile the two, check each item against your product documentation and prepare the questions you need to send back."
+      },
+      {
+        "question": "How do Claude Skills compare with Noumi's presales Skills?",
+        "answer": "Claude lets you create reusable Skills for your team's own procedures. Noumi comes with Skills for work such as requirements analysis, contract review and proposal preparation. For a bid review, start with your RFP and standard terms, then ask which exceptions need an owner's decision."
+      },
+      {
+        "question": "Can both tools deliver an editable compliance workbook?",
+        "answer": "Yes. Claude can generate Excel workbooks, including formulas, as well as Word and PowerPoint files. Noumi can deliver [an Excel matrix](/use-cases?case=1) with a row for each requirement, its assessment and supporting evidence. Before submission, a reviewer can filter for gaps and check the references behind individual answers."
+      },
+      {
+        "question": "How can I check whether either tool overstates product fit?",
+        "answer": "Give both tools a clause your product documentation answers only in part. Look for the supported portion, its source and a clear account of what the evidence leaves unresolved. In Noumi, you can ask for a separate Word list of points the buyer needs to clarify and flag any product claims that your own team needs to verify."
+      },
+      {
+        "question": "Can I carry an RFP review into a solution presentation?",
+        "answer": "Yes. Claude can use project materials to produce a presentation. In Noumi, keep the reviewed matrix and the buyer's clarifications in the deal project, then request a solution deck and speaker notes. Check that any commitment described as conditional in the response is also conditional on the slide."
+      }
+    ]
+  },
+  {
+    "slug": "noumi-vs-gemini",
+    "competitor": "Gemini",
+    "lead": "Gemini is built for **general-purpose multimodal AI and Google Workspace productivity**. Noumi is built for **solution consultants**, delivering source-traced RFP compliance matrices, contract risk checks, and complete, editable customer deliverables.",
+    "sectionTitle": "From broad synthesis to verifiable presales files.",
+    "sectionDescription": "Compare a general multimodal ecosystem with a dedicated workspace built for complex RFP execution.",
+    "rows": [
+      {
+        "dimension": "Built for",
+        "noumi": "**A specialist workspace for solution consultants.** Engineered for complex B2B presales, requirement breakdown, technical proposals, and structured customer handoffs.",
+        "competitor": "A general-purpose multimodal AI assistant integrated across Google Search, Google One consumer tiers, and Google Workspace apps (Docs, Sheets, Slides, Gmail, Meet)."
+      },
+      {
+        "dimension": "RFP requirements review",
+        "noumi": "**Clause-level compliance and deviation tracking.** Cross-checks every requirement against product documentation and contracts, separating confirmed fits from gaps and client questions.",
+        "competitor": "Summarizes massive PDFs and drafts responses across large context windows, serving as general document analysis without structured compliance matrices or bid-hold workflows."
+      },
+      {
+        "dimension": "Complex document parsing",
+        "noumi": "**Preserves technical layouts and exact references.** Format-specific OCR and vision parsing keeps multi-column tables, formulas, and page citations intact with built-in retries.",
+        "competitor": "Offers 1M to 2M token context windows on paid tiers for native multimodal ingestion; heavy PDF workflows draw on dynamic compute quotas and complex spreadsheets still need manual checks."
+      },
+      {
+        "dimension": "Knowledge & memory",
+        "noumi": "**Organized deal repositories plus editable memory.** Stores hundreds of customer and vendor files per workspace while explicitly carrying forward your working rules and caveats.",
+        "competitor": "Supports Gems (up to 10 knowledge files per Gem) and Drive search in Workspace, though web chat Gems and Docs or Sheets side-panel Skills run separately."
+      },
+      {
+        "dimension": "Professional Skills",
+        "noumi": "**Built-in presales workflows out of the box.** Run specialized skills for customer research, contract review, battlecards, ROI cases, meeting agendas, and process diagrams immediately.",
+        "competitor": "Provides user-configured Gems and Workspace Skills (`SKILL.md` in side panels) for general productivity, without pre-built solution-consulting workflows or bid templates."
+      },
+      {
+        "dimension": "Deliverables",
+        "noumi": "**Complete, native Office files and visual assets.** Generates editable Word proposals, Excel matrices and ROI models with live formulas, PowerPoint decks, diagrams, and HTML one-pagers.",
+        "competitor": "Drafts and edits natively inside Google Docs, Sheets, and Slides, though automated multi-slide layouts and multi-tab spreadsheet modeling frequently need manual polish."
+      },
+      {
+        "dimension": "The complete deal",
+        "noumi": "**One continuous project from discovery to close.** Keeps every spec, risk flag, competitive proof point, and deliverable synchronized in one isolated project workspace.",
+        "competitor": "Assists task by task across Gmail, Meet, and Docs, without a unified deal project that propagates requirement changes across every proposal artifact."
+      },
+      {
+        "dimension": "Getting started & pricing",
+        "noumi": "**Try Noumi free across any office suite.** Cloud-hosted, isolated workspaces built for solution consultants regardless of whether your team uses Microsoft or Google.",
+        "competitor": "Free ($0) and Google AI plans (Plus ~$5 to $10, Pro ~$20, Ultra ~$100 to $200/mo), or Google Workspace Business plans ($7 to $16.80+/user/mo for native Workspace AI)."
+      }
+    ],
+    "logo": "/compare-pages/assets/brands/gemini.png",
+    "faqs": [
+      {
+        "question": "When should a Google Workspace team use Gemini or Noumi?",
+        "answer": "Gemini is convenient for drafting in Google Docs and collaborating on a presentation in Slides. Noumi is useful when the buyer expects a set of bid documents, such as a Word response, an Excel checklist and a solution deck that all reflect the same agreed scope."
+      },
+      {
+        "question": "How do Gemini Gems compare with Noumi's presales Skills?",
+        "answer": "A Gem lets you reuse custom instructions in Gemini, including from supported Workspace apps. Noumi provides starting workflows for tasks such as requirements analysis and customer visit preparation. For a first meeting, give it the account brief and ask for questions tied to the customer's stated priorities."
+      },
+      {
+        "question": "Which tool would I use to research a customer before discovery?",
+        "answer": "Gemini Deep Research can build a report from web research and selected files. Noumi can use customer research alongside your discovery notes and product materials to prepare a meeting brief. That helps a consultant decide which assumptions to check with the buyer during the call."
+      },
+      {
+        "question": "Can I get an editable presentation from both tools?",
+        "answer": "Yes. Gemini can create a presentation you can open and edit in Google Slides. Noumi can produce an editable PowerPoint from the deal files and a supplied presentation template. Choose the format your team will use for the final round of comments."
+      },
+      {
+        "question": "What if the customer's Google Doc and spreadsheet disagree?",
+        "answer": "Give the two versions to the reviewer together. Gemini can help you examine the materials in Workspace. In Noumi, ask for [a matrix](/use-cases?case=1) that identifies the conflicting passages and a clarification question for the buyer. Keep the affected response open until you have their answer."
+      }
+    ]
+  },
+  {
+    "slug": "noumi-vs-microsoft-365-copilot",
+    "competitor": "Microsoft 365 Copilot",
+    "lead": "Microsoft 365 Copilot is built for **everyday AI assistance inside Word, Excel, PowerPoint, and Teams**. Noumi is built for **solution consultants**, delivering ready-to-use RFP analysis, compliance matrices, and connected deal deliverables without IT setup.",
+    "sectionTitle": "Specialist presales depth without suite lock-in.",
+    "sectionDescription": "Compare suite-wide office assistance with a turnkey workspace engineered for technical sales.",
+    "rows": [
+      {
+        "dimension": "Built for",
+        "noumi": "**Turnkey technical solutioning for presales pros.** Purpose-built for solution consultants handling complex RFPs, technical specs, commercial modeling, and customer presentations.",
+        "competitor": "An organization-wide AI assistant embedded across Microsoft 365 apps (Word, Excel, PowerPoint, Outlook, Teams) for general knowledge-worker productivity."
+      },
+      {
+        "dimension": "RFP requirements review",
+        "noumi": "**Built-in compliance and deviation review.** Automatically maps RFP clauses against vendor docs and contracts to flag gaps, bid holds, and clarification questions with page-level evidence.",
+        "competitor": "Can assist with RFP drafting by querying SharePoint files, while specialized RFP agents require building and governing custom workflows in Copilot Studio."
+      },
+      {
+        "dimension": "Complex document parsing",
+        "noumi": "**Purpose-built for messy multi-file RFP packs.** Format-aware parsing preserves complex PDF tables, multi-column layouts, figures, and Excel formulas across external client packages.",
+        "competitor": "Works smoothly inside Microsoft 365 files and SharePoint graphs, though users report prompt-engineering friction and manual cleanup on complex Excel models and slide layouts."
+      },
+      {
+        "dimension": "Knowledge & memory",
+        "noumi": "**Isolated deal folders plus visible personal memory.** Keeps each opportunity's files, rules, and confirmed limits separate without pulling stale SharePoint drafts into live bids.",
+        "competitor": "Inherits enterprise Microsoft Graph and SharePoint permissions across emails, chats, and drives. Output quality depends heavily on SharePoint hygiene and IT permission governance."
+      },
+      {
+        "dimension": "Professional Skills",
+        "noumi": "**Pre-built presales skills ready immediately.** Includes ready-to-run workflows for requirement matrices, contract review, battlecards, ROI models, talk tracks, and swimlane diagrams.",
+        "competitor": "Provides app-specific Agent Modes in Word, Excel, and PowerPoint plus Copilot Studio for custom agents, which often requires admin setup and extra consumption credits."
+      },
+      {
+        "dimension": "Deliverables",
+        "noumi": "**Complete, multi-format deal packages.** Generates editable Word responses, Excel workbooks with live formulas, PowerPoint decks with notes, architecture diagrams, and HTML one-pagers.",
+        "competitor": "Creates and directly edits Word, Excel, and PowerPoint files inside OneDrive and SharePoint, focused on single-document assistance within the Microsoft suite."
+      },
+      {
+        "dimension": "The complete deal",
+        "noumi": "**Works across any client or vendor file stack.** Connects discovery, bid review, proposals, demos, and post-meeting plans in one workspace without locking you to Microsoft 365.",
+        "competitor": "Tightly integrated within the Microsoft 365 and Teams ecosystem; connecting non-Microsoft tools or external repositories typically adds custom configuration overhead."
+      },
+      {
+        "dimension": "Getting started & pricing",
+        "noumi": "**Try Noumi free on your next deal in minutes.** Self-serve individual and team plans with no enterprise Microsoft license prerequisites or IT rollout required.",
+        "competitor": "Paid per-seat add-on ($18 to $21/user/mo on Business; $30/user/mo annual on Enterprise E3/E5) on top of base Microsoft 365 licenses, plus Copilot Studio consumption costs."
+      }
+    ],
+    "logo": "/compare-pages/assets/brands/microsoft-copilot.ico",
+    "faqs": [
+      {
+        "question": "What does Noumi add for a team that already uses Microsoft 365 Copilot?",
+        "answer": "Copilot helps people work with their email, meetings and Office files. Noumi gives a solution consultant a place to work through one bid from requirements review to handoff. For example, record a known product gap as a limitation in the proposal. If the buyer's requirement is ambiguous, put it on the clarification list before committing to a response."
+      },
+      {
+        "question": "Can I still edit Noumi's outputs in Word, Excel and PowerPoint?",
+        "answer": "Yes. Noumi can deliver a Word proposal, an Excel requirements matrix and a PowerPoint solution deck. Your reviewers can open the appropriate file in Office and edit it there. Copilot is also an option for further edits directly inside those apps."
+      },
+      {
+        "question": "Which tool should I use to add a slide to an existing PowerPoint?",
+        "answer": "Copilot in PowerPoint can draft a slide from a reference file directly in the deck you have open. Use Noumi when you still need to decide what belongs on that slide, for example by checking a proposed rollout against the customer's requirements and the assumptions in your proposal."
+      },
+      {
+        "question": "How would I handle a bid decision that depends on contract exceptions?",
+        "answer": "In Noumi, provide the draft agreement, standard terms and bid criteria, then request a [go/no-go brief](/use-cases?case=5). Ask for the clauses that need legal or commercial review and the decision each owner must make. With Copilot, your team can draw on the relevant Microsoft 365 files and correspondence as it prepares its review."
+      },
+      {
+        "question": "How can we compare the two on an actual bid?",
+        "answer": "Choose a completed bid with a known exception. Give each tool the RFP, the exception and the same Office template. Ask for a revised response and a matching matrix, then have the original reviewer check the affected clause, its evidence and the wording in both files."
+      }
+    ]
+  },
+  {
+    "slug": "noumi-vs-vivun",
+    "competitor": "Vivun",
+    "lead": "Vivun is built for **PreSales operations and real-time AI sales assistance (Hero)**. Noumi is built for **solution consultants**, turning RFPs, technical specs, and discovery notes into verified compliance matrices, proposals, ROI models, and editable decks.",
+    "sectionTitle": "From live call support to finished technical artifacts.",
+    "sectionDescription": "Compare real-time PreSales operations and call assistance with deep document analysis and deliverable creation.",
+    "rows": [
+      {
+        "dimension": "Built for",
+        "noumi": "**Hands-on deliverable production for solution consultants.** Built for SEs and SCs analyzing dense customer documents and building client-ready technical and commercial outputs.",
+        "competitor": "A PreSales operations and AI Sales Teammate platform (Hero, formerly Ava) built for live call guidance, demo operations, product-gap tracking, and CRM execution."
+      },
+      {
+        "dimension": "RFP requirements review",
+        "noumi": "**Dedicated clause-by-clause RFP and contract analysis.** Maps every requirement and checklist ID against product evidence, flagging technical deviations, bid holds, and customer questions.",
+        "competitor": "Surfaces contextual product capabilities and technical answers during active deals, without acting as a document-heavy RFP parser or line-by-line compliance matrix engine."
+      },
+      {
+        "dimension": "Complex document parsing",
+        "noumi": "**Deep multi-format parsing for technical packages.** Handles 100+ page RFPs, scanned tables, diagrams, and multi-tab Excel spreadsheets while keeping page-level citations intact.",
+        "competitor": "Grounded primarily in structured CRM records, call transcripts, and configured product catalogs, with limited focus on parsing heavily formatted external procurement files."
+      },
+      {
+        "dimension": "Knowledge & memory",
+        "noumi": "**Scoped deal files plus editable personal memory.** Upload raw customer and vendor files per project and keep your review standards and confirmed caveats active across tasks.",
+        "competitor": "Uses a proprietary Sales Reasoning Model grounded in enterprise CRM history, product catalogs, and sales methodologies, requiring upfront admin setup and data cleanup."
+      },
+      {
+        "dimension": "Professional Skills",
+        "noumi": "**Built-in skills for every presales deliverable.** Runs structured workflows for RFP responses, contract reviews, battlecards, ROI workbooks, evaluation decks, and process diagrams.",
+        "competitor": "Excels at pre-call account briefs, real-time live-call whisper answers, post-call follow-ups, CRM auto-updates, and tracking product feature gaps back to engineering."
+      },
+      {
+        "dimension": "Deliverables",
+        "noumi": "**Editable Office files, diagrams, and HTML briefs.** Produces native Word proposals, Excel models with live formulas, PowerPoint decks with talk tracks, architecture diagrams, and one-pagers.",
+        "competitor": "Produces pre-call briefs, live-call answers, post-call summaries, evaluation plans, and follow-up drafts focused on keeping deal momentum moving inside CRM workflows."
+      },
+      {
+        "dimension": "The complete deal",
+        "noumi": "**Connects every document artifact across the deal.** Keeps RFP findings, commercial terms, demos, and mutual action plans consistent inside one dedicated project workspace.",
+        "competitor": "Bridges Sales, PreSales, and Product leadership across the pipeline, performing best when deployed organization-wide with aligned CRM and demo operations."
+      },
+      {
+        "dimension": "Getting started & pricing",
+        "noumi": "**Try Noumi free on a live deal.** Self-serve onboarding for any individual SE or team with zero CRM overhaul or multi-department rollout required.",
+        "competitor": "Custom tiered enterprise subscriptions based on seats and modules (with streamlined trial paths for Hero), frequently cited by enterprise buyers as a substantial platform investment."
+      }
+    ],
+    "logo": "/compare-pages/assets/brands/vivun.png",
+    "faqs": [
+      {
+        "question": "Would Vivun or Noumi help a seller during a live technical call?",
+        "answer": "Vivun's Hero provides in-call help with objections and product questions. Noumi helps the consultant prepare and follow through, using the RFP and discovery notes to build the agenda, evidence, talk track and action plan for that evaluation."
+      },
+      {
+        "question": "How would I prepare a demo against the buyer's scoring criteria?",
+        "answer": "Vivun's Hero Enterprise can build and run a custom demo. With Noumi, supply the scoring criteria and product specifications, then ask for a run of show that pairs each criterion with a demo step, evidence to show and a fallback if the step fails."
+      },
+      {
+        "question": "What if a buyer's technical question needs more research after the call?",
+        "answer": "Bring the question, meeting notes and relevant product documentation into Noumi. It can draft a sourced response and flag any condition that still needs an engineer's confirmation. You can use the reviewed wording in the follow-up email and technical proposal."
+      },
+      {
+        "question": "What follow-up can each tool prepare?",
+        "answer": "Hero can draft a recap and update the CRM after a call. Noumi can turn the meeting notes you provide into minutes, a follow-up email draft and [a mutual action plan](/use-cases?case=12), keeping proposed dates and owners distinct from commitments made in the meeting."
+      },
+      {
+        "question": "What can I give a steering committee that didn't attend the demo?",
+        "answer": "Hero Enterprise can leave the buyer with a shareable custom demo. Noumi can prepare an editable evaluation deck and decision brief that explain the requirements discussed, the evidence shown, open questions and the approvals the committee needs to give."
+      }
+    ]
+  },
+  {
+    "slug": "noumi-vs-gong",
+    "competitor": "Gong",
+    "lead": "Gong is built for **revenue intelligence, call recording, and pipeline forecasting**. Noumi is built for **solution consultants**, turning meeting transcripts, RFPs, and technical specs into verified compliance matrices, proposals, ROI models, and customer decks.",
+    "sectionTitle": "Turn call insights into complete customer deliverables.",
+    "sectionDescription": "Compare conversation intelligence and pipeline forecasting with hands-on presales analysis and file delivery.",
+    "rows": [
+      {
+        "dimension": "Built for",
+        "noumi": "**Technical analysis and deliverable creation.** Built for solution consultants transforming customer discovery and procurement files into winning proposals, models, and decks.",
+        "competitor": "A Revenue AI platform (Core, Engage, and Forecast) built for sales leaders and reps to record customer calls, coach teams, automate outreach, and forecast pipeline health."
+      },
+      {
+        "dimension": "RFP requirements review",
+        "noumi": "**Clause-level compliance, gap, and bid-risk review.** Cross-checks full RFP packages and draft contracts against product specs to produce traceable matrices and client clarification lists.",
+        "competitor": "Focuses on tracking spoken deal topics, buyer objections, and pipeline risks across recorded calls and emails; not designed for RFP parsing or technical compliance review."
+      },
+      {
+        "dimension": "Complex document parsing",
+        "noumi": "**Format-aware parsing across messy deal files.** Extracts exact tables, multi-column PDFs, technical diagrams, and Excel spreadsheets with source verification and retry checks.",
+        "competitor": "Excels at audio and video transcription across Zoom, Teams, and Meet plus email capture, without parsing complex technical PDFs, compliance spreadsheets, or contract schedules."
+      },
+      {
+        "dimension": "Knowledge & memory",
+        "noumi": "**Deal-scoped document library plus editable memory.** Combines call transcripts with RFPs, vendor specs, and your personal working rules in one isolated workspace per opportunity.",
+        "competitor": "Builds an enterprise Revenue Graph from captured calls, emails, and CRM records, while offline meetings and external technical specification packs sit outside automated capture."
+      },
+      {
+        "dimension": "Professional Skills",
+        "noumi": "**Built-in presales deliverable workflows.** Covers requirement breakdown, contract risk checks, battlecards, ROI modeling, evaluation talk tracks, and visual process diagrams.",
+        "competitor": "Provides AI call summaries, custom keyword trackers, automated sales outreach sequences (Engage), and predictive pipeline roll-ups (Forecast)."
+      },
+      {
+        "dimension": "Deliverables",
+        "noumi": "**Complete, client-ready Office and visual files.** Outputs editable Word proposals, Excel matrices and ROI workbooks with live formulas, PowerPoint decks, diagrams, and HTML briefs.",
+        "competitor": "Produces call briefs, coaching scorecards, deal boards, forecast views, and follow-up email drafts focused on sales visibility and outreach execution."
+      },
+      {
+        "dimension": "The complete deal",
+        "noumi": "**Turns discovery transcripts into finished work.** Works naturally alongside call recorders by turning raw meeting transcripts into aligned proposals, decks, and action plans.",
+        "competitor": "Gives revenue leadership end-to-end visibility into pipeline movement and rep execution, serving as a revenue intelligence layer upstream of technical authoring."
+      },
+      {
+        "dimension": "Getting started & pricing",
+        "noumi": "**Try Noumi free on a real deal today.** Transparent individual and team plans with no mandatory multi-year enterprise platform fee.",
+        "competitor": "Custom annual or multi-year enterprise contracts combining a base platform fee, per-seat Foundations licenses, and paid add-on modules (Engage, Forecast) with rigid seat commitments."
+      }
+    ],
+    "logo": "/compare-pages/assets/brands/gong.png",
+    "faqs": [
+      {
+        "question": "If our sales team already records calls in Gong, what would Noumi add?",
+        "answer": "Gong captures the conversation and can summarize its key points. In Noumi, bring the transcript together with the RFP and product specifications to turn what the buyer said into technical requirements, an editable proposal or a list of questions for the next meeting."
+      },
+      {
+        "question": "Can I use a Gong call transcript in a Noumi project?",
+        "answer": "If your Gong permissions allow it, download the transcript and add it to the relevant project in Noumi. Include the buyer's written requirements so the consultant can check whether a request mentioned on the call is already part of the agreed scope."
+      },
+      {
+        "question": "What if a buyer says something different from the written RFP?",
+        "answer": "Gong's transcript lets you find the statement and replay that moment. In Noumi, compare the statement with the written clause and draft a clarification question that refers to both. Once the buyer confirms it in writing, that answer can inform the revised proposal."
+      },
+      {
+        "question": "How do the follow-ups differ after a customer call?",
+        "answer": "Gong can draft an email from the recorded call. Noumi can use the transcript alongside the existing action plan and proposal to prepare [meeting minutes](/use-cases?case=12), an updated plan and an email draft that distinguishes agreed actions from suggestions."
+      },
+      {
+        "question": "Which tool helps with a pipeline review, and which helps with a bid review?",
+        "answer": "Gong deal boards bring CRM fields, activity and risk signals together across opportunities. For a bid review, Noumi can examine one opportunity's requirements, evidence gaps and contract exceptions, then draft a brief explaining what must be resolved before submission."
+      },
+      {
+        "question": "Can I turn several discovery calls into a workshop agenda?",
+        "answer": "Gather the relevant transcripts or notes and the buyer's evaluation criteria in the Noumi project. Ask for an agenda organized around the open decisions, with the customer questions and product evidence you need for each discussion."
+      }
+    ]
+  },
+  {
+    "slug": "noumi-vs-notebooklm",
+    "competitor": "NotebookLM",
+    "lead": "NotebookLM is built for **source-grounded research, study guides, and audio summaries**. Noumi is built for **solution consultants**, turning large RFP packages and vendor docs into verified compliance matrices, editable Word proposals, Excel models, and solution decks.",
+    "sectionTitle": "Beyond source Q&A to editable deal deliverables.",
+    "sectionDescription": "Compare a source-grounded research notebook with a specialist workspace built for complex deal execution.",
+    "rows": [
+      {
+        "dimension": "Built for",
+        "noumi": "**Client-ready presales execution and delivery.** Built for solution consultants producing verified RFP responses, technical proposals, ROI models, and customer decks.",
+        "competitor": "A Google AI research notebook designed for reading, synthesizing, and questioning uploaded sources, complete with inline citations and Audio Overviews."
+      },
+      {
+        "dimension": "RFP requirements review",
+        "noumi": "**Structured compliance matrices and risk flags.** Separates verified capabilities from gaps, contract holds, and customer clarification questions with traceable source evidence.",
+        "competitor": "Strong at answering factual questions strictly from uploaded sources, without built-in compliance matrix workflows, deviation grading, or bid-decision checklists."
+      },
+      {
+        "dimension": "Complex document parsing",
+        "noumi": "**Handles native Excel, messy PDFs, and large packs.** Parses `.xlsx`, `.docx`, `.pptx`, and multi-column PDFs natively without manual conversion or tight per-notebook source caps.",
+        "competitor": "Supports PDF, Word, and PowerPoint uploads (50 sources Free, up to 600 on top tiers; 500k words/source), while native `.xlsx` files require conversion to Google Sheets or CSV first."
+      },
+      {
+        "dimension": "Knowledge & memory",
+        "noumi": "**Shared vendor Library plus isolated deal Projects.** Reuses company and vendor libraries across deals while keeping each project's files and your editable preferences organized.",
+        "competitor": "Keeps every notebook strictly siloed with no cross-notebook search, meaning reusable vendor specs and historical proposals must be re-uploaded into each deal notebook."
+      },
+      {
+        "dimension": "Professional Skills",
+        "noumi": "**Built-in presales workflows ready to run.** Includes specialist skills for RFP review, contract risk checks, battlecards, ROI calculators, talk tracks, and process diagrams.",
+        "competitor": "Offers Studio generators for Audio Overviews, study guides, briefings, flashcards, and slide outlines oriented toward learning and general research synthesis."
+      },
+      {
+        "dimension": "Deliverables",
+        "noumi": "**Editable Word, Excel, PowerPoint, and diagrams.** Outputs native Word proposals, Excel workbooks with live formulas, editable PowerPoint decks with notes, diagrams, and HTML briefs.",
+        "competitor": "Exports notes to Google Docs, tables to Google Sheets, and decks to PDF or PowerPoint (where visual slides can export as flattened elements), with limited native `.docx` authoring."
+      },
+      {
+        "dimension": "The complete deal",
+        "noumi": "**Keeps every deal file synchronized end to end.** Carries confirmed requirements, caveats, and decisions from discovery through RFP submission, demos, and follow-up action plans.",
+        "competitor": "Built for static source exploration inside isolated notebooks, without propagating commercial or scope changes across multi-stage customer deliverables."
+      },
+      {
+        "dimension": "Getting started & pricing",
+        "noumi": "**Try Noumi free on a live presales deal.** Self-serve encrypted workspaces built for complex B2B files, reusable libraries, and client-facing delivery.",
+        "competitor": "Free Standard tier ($0) and expanded limits via Google AI Plus, Pro, Ultra, or managed Google Workspace and Cloud business editions."
+      }
+    ],
+    "logo": "/compare-pages/assets/brands/notebooklm.svg",
+    "faqs": [
+      {
+        "question": "How does Noumi differ from Gemini Notebook, formerly NotebookLM?",
+        "answer": "Gemini Notebook helps you explore selected sources and follow citations back to the material. Noumi uses the buyer's documents alongside your product evidence to prepare a bid response. A typical output is an editable matrix showing which requirements you can meet and which ones still need clarification."
+      },
+      {
+        "question": "Which tool would help me find the passage behind a technical answer?",
+        "answer": "Gemini Notebook is a good fit for asking a question about a source collection and opening the cited passage. In Noumi, request the reference beside the corresponding requirement in the Excel matrix. That gives the reviewer a place to record the bid team's assessment as well as check the evidence."
+      },
+      {
+        "question": "Can I use a notebook to get a colleague up to speed on an RFP?",
+        "answer": "Yes. An Audio Overview or a slide deck in Gemini Notebook can give a colleague an introduction to the buyer's material. If that colleague is taking over the bid, Noumi can also prepare a handoff brief with outstanding questions, decisions and next steps from the deal project."
+      },
+      {
+        "question": "What should I do when two source documents give different answers?",
+        "answer": "Keep both versions visible and ask which passages conflict. In Noumi, ask for a clarification question tied to the affected requirement and leave the response open until the buyer confirms it. When exploring the same issue in a notebook, open both citations and check the dates and scope."
+      },
+      {
+        "question": "What should I hand to the person completing the buyer's checklist?",
+        "answer": "Give them the requirement IDs, the supporting passages and the issues still awaiting a decision. Gemini Notebook can help them explore the source material. Noumi can turn those findings into an [editable requirements matrix](/use-cases?case=1) with source references and a separate Word question list for the customer."
+      }
+    ]
+  },
+  {
+    "slug": "noumi-vs-youmind",
+    "competitor": "YouMind",
+    "lead": "YouMind is built for **solo research, web clipping, and multi-format content creation**. Noumi is built for **solution consultants**, turning RFP packages, contracts, and vendor docs into verified compliance matrices, technical proposals, ROI models, and customer decks.",
+    "sectionTitle": "From collected links to verified B2B deliverables.",
+    "sectionDescription": "Compare a creator-focused research studio with a technical workspace built for high-stakes presales.",
+    "rows": [
+      {
+        "dimension": "Built for",
+        "noumi": "**High-stakes technical presales and B2B delivery.** Engineered for solution consultants managing complex RFPs, technical architecture trade-offs, and client-facing proposals.",
+        "competitor": "An AI creation studio and research workspace built for solo creators, writers, and researchers turning web articles, podcasts, and videos into published content."
+      },
+      {
+        "dimension": "RFP requirements review",
+        "noumi": "**Clause-by-clause compliance and deviation checks.** Maps every RFP requirement and checklist ID against product evidence, flagging technical gaps, contract holds, and open buyer questions.",
+        "competitor": "Excels at summarizing saved links, videos, and PDFs into outlines and mind maps, without clause-level RFP compliance matrices or commercial risk review workflows."
+      },
+      {
+        "dimension": "Complex document parsing",
+        "noumi": "**Format-aware parsing built for technical packs.** Preserves multi-column PDF tables, scanned specifications, formulas, and page-level citations with automated verification checks.",
+        "competitor": "Strong at capturing web pages, tweets, and timestamped YouTube transcripts alongside PDFs, focused on readable content synthesis over strict technical table and formula fidelity."
+      },
+      {
+        "dimension": "Knowledge & memory",
+        "noumi": "**Deal-scoped Projects, vendor Library, and memory.** Separates reusable vendor knowledge from isolated client projects while retaining your explicit review preferences across tasks.",
+        "competitor": "Organizes saved materials into topic-based Boards across multiple LLM backends (GPT, Claude, Gemini, DeepSeek), tailored to solo content curation and personal research."
+      },
+      {
+        "dimension": "Professional Skills",
+        "noumi": "**Pre-built presales skills grounded in real deals.** Covers RFP breakdown, contract review, Go/No-Go briefs, battlecards, ROI workbooks, evaluation talk tracks, and process maps.",
+        "competitor": "Offers a Skills Marketplace and studio tools centered on writing articles, generating slide decks, narrated videos, images, audio, and lightweight webpages."
+      },
+      {
+        "dimension": "Deliverables",
+        "noumi": "**Editable Office files, ROI models, and diagrams.** Produces native Word proposals, Excel workbooks with live formulas, editable PowerPoint decks, swimlane diagrams, and HTML briefs.",
+        "competitor": "Focuses on creator publishing formats including blog posts, outlines, visual slide decks, narrated videos, audio clips, and hosted webpages."
+      },
+      {
+        "dimension": "The complete deal",
+        "noumi": "**One isolated, encrypted project from brief to handoff.** Keeps customer commitments, technical boundaries, and all commercial deliverables aligned as deal conditions change.",
+        "competitor": "Designed for individual research-to-content workflows with limited team collaboration and rigid export pathways for large enterprise deal packages."
+      },
+      {
+        "dimension": "Getting started & pricing",
+        "noumi": "**Try Noumi free on a live customer opportunity.** Cloud-hosted, isolated workspaces built specifically for technical presales deliverables and predictable deal execution.",
+        "competitor": "Credit-based freemium model: Free ($0, ~2,000 credits, 100 saved materials), Starter/Pro (~$20/mo, ~20,000 credits), and Max (~$100/mo, ~200,000 credits); heavy media tasks burn credits fast."
+      }
+    ],
+    "logo": "/compare-pages/assets/brands/youmind.png",
+    "faqs": [
+      {
+        "question": "When is a YouMind Board a good fit for presales research?",
+        "answer": "Use a Board to collect articles, videos, PDFs and notes about a customer, compare what the sources say and develop a research brief. Noumi is useful once you need to use those findings in a deal, for example to decide which parts of the buyer's scope your solution can support."
+      },
+      {
+        "question": "How do YouMind Boards and Noumi projects organize information differently?",
+        "answer": "A YouMind Board keeps the material you collect and the content you create together. In Noumi, you can keep a customer's RFP and clarifications in its project and use product documentation from your Library across deals. That helps distinguish a reusable capability from an exception agreed with one buyer."
+      },
+      {
+        "question": "Can both tools turn research into a presentation?",
+        "answer": "Yes. YouMind can turn selected Board sources into a presentation and let you revise the result. In Noumi, start with the customer's requirements and the reviewed proposal, then ask for a solution presentation that explains the recommended approach and its limitations."
+      },
+      {
+        "question": "How would I turn a competitor announcement into a buyer-facing comparison?",
+        "answer": "In YouMind, save the announcement with supporting sources and compare their claims. In Noumi, add the published material and the buyer's priorities to the deal project, then request an editable comparison organized around those priorities. Ask it to distinguish documented differences from claims you still need to verify."
+      },
+      {
+        "question": "What if the buyer wants a workbook as well as a research brief?",
+        "answer": "Use YouMind for a brief the team can edit and trace back to its research. In Noumi, request an [editable Excel comparison](/use-cases?case=3) organized by the buyer's criteria. A consultant can add a decision or follow-up beside each criterion before sending the workbook to the customer."
+      }
+    ]
+  },
+  {
+    "slug": "noumi-vs-remio",
+    "competitor": "remio",
+    "lead": "remio is built as a **local-first personal knowledge hub and second brain**. Noumi is built for **solution consultants**, running in encrypted cloud workspaces to turn RFPs and deal files into verified compliance matrices, proposals, and solution decks.",
+    "sectionTitle": "From personal recall to client-ready solutioning.",
+    "sectionDescription": "Compare a local desktop second brain with a cloud presales workspace built for end-to-end delivery.",
+    "rows": [
+      {
+        "dimension": "Built for",
+        "noumi": "**End-to-end presales analysis and client delivery.** Built for solution consultants turning dense procurement packages and vendor specs into finished, customer-ready files.",
+        "competitor": "A local-first personal knowledge hub and AI assistant designed for solo professionals to auto-capture browsing, meetings, and local folders into a searchable second brain."
+      },
+      {
+        "dimension": "RFP requirements review",
+        "noumi": "**Specialist compliance, gap, and bid-risk review.** Cross-checks every RFP clause and checklist item against product evidence, separating confirmed fits from gaps and client questions.",
+        "competitor": "Supports cross-document Q&A and side-by-side comparisons with citations from personal notes and files, without specialized RFP compliance matrices or contract bid-hold workflows."
+      },
+      {
+        "dimension": "Complex document parsing",
+        "noumi": "**Format-specific parsing with verification retries.** Preserves multi-column PDFs, scanned specs, embedded tables, Excel formulas, and page-level references across large deal folders.",
+        "competitor": "Indexes local PDFs, text files, emails, web pages, and meeting transcripts on-device for fast personal retrieval, without structured technical specification or formula auditing."
+      },
+      {
+        "dimension": "Knowledge & memory",
+        "noumi": "**Cloud-isolated deal Projects plus editable memory.** Separates reusable vendor libraries from individual client projects and explicitly carries your review standards across every task.",
+        "competitor": "Passively captures desktop folders, browser history, Slack, and emails locally on your machine, optimized for broad personal recall over isolated client deal workspaces."
+      },
+      {
+        "dimension": "Professional Skills",
+        "noumi": "**Built-in presales workflows out of the box.** Includes ready-to-run skills for RFP breakdown, contract review, battlecards, ROI models, evaluation talk tracks, and process diagrams.",
+        "competitor": "Offers grounded AI chat, bot-free local meeting transcription, and general deep research memos across multiple cloud or BYOK LLM providers."
+      },
+      {
+        "dimension": "Deliverables",
+        "noumi": "**Complete, editable Office and visual packages.** Produces native Word proposals, Excel matrices and ROI workbooks with live formulas, PowerPoint decks, diagrams, and HTML briefs.",
+        "competitor": "Drafts research reports, comparison tables, memos, and general Office exports from personal context, without template-faithful technical proposals, ROI workbooks, or architecture visuals."
+      },
+      {
+        "dimension": "The complete deal",
+        "noumi": "**Runs 24/7 in the cloud across any device.** Keeps long-running deal tasks moving even when your laptop is closed, ready for individual SEs and collaborating teams.",
+        "competitor": "Strictly a solo desktop application (Windows 10+ and Apple Silicon Macs only; no Intel Mac or Linux), with mobile apps functioning only as tethered companions."
+      },
+      {
+        "dimension": "Getting started & pricing",
+        "noumi": "**Try Noumi free in the browser with no install.** Encrypted, isolated cloud containers built for live B2B opportunities from day one.",
+        "competitor": "Freemium desktop app with Free (~500 monthly credits), Pro (~$12 to $20/mo for ~10,000 credits), and Bring Your Own Key (BYOK) options, with opaque per-task credit burn."
+      }
+    ],
+    "logo": "/compare-pages/assets/brands/remio.png",
+    "faqs": [
+      {
+        "question": "When would a solution consultant reach for remio or Noumi?",
+        "answer": "Use remio when you remember seeing an answer but need to find it in your collected notes and files. Use Noumi when you need to establish whether that answer applies to the current bid and put the relevant evidence into the buyer's response or requirements matrix."
+      },
+      {
+        "question": "How do the tools decide which material to use?",
+        "answer": "In remio you can select a note or file for a conversation and configure which supported sources it can search. In Noumi you can supply the customer's project files and draw on your reusable Library. For a bid exception, include the dated approval and specify the customer it applies to."
+      },
+      {
+        "question": "Can remio also create spreadsheets and presentations?",
+        "answer": "Yes. remio offers tools for both spreadsheets and presentations. Noumi focuses on the documents a presales team hands over, such as an ROI workbook with editable assumptions and a solution deck that explains those assumptions to the buyer."
+      },
+      {
+        "question": "What should I do with a useful answer from an older deal?",
+        "answer": "Use remio to find the original note and reopen its source. Before reusing the answer in Noumi, check the product version and the scope the previous customer agreed to. Add the applicable evidence to the current project and flag any customer-specific exception for review."
+      },
+      {
+        "question": "Which tool fits the follow-up after a discovery call?",
+        "answer": "If you need to recover a detail from your notes, ask remio to locate it in the sources you selected. If you need to send the buyer a follow-up, give Noumi the meeting notes and action plan. Ask for [a draft](/use-cases?case=12) that distinguishes agreed owners and dates from proposals still awaiting confirmation."
+      }
+    ]
+  },
+  {
+    "slug": "noumi-vs-notion",
+    "competitor": "Notion",
+    "lead": "Notion is built for **team wikis, databases, and collaborative internal docs**. Noumi is built for **solution consultants**, parsing RFP packages to produce verified compliance matrices, editable Word proposals, Excel models, and client solution decks.",
+    "sectionTitle": "From internal docs to verified customer deliverables.",
+    "sectionDescription": "Compare a flexible team wiki and database platform with a specialist workspace built for presales delivery.",
+    "rows": [
+      {
+        "dimension": "Built for",
+        "noumi": "**Specialist presales analysis and external delivery.** Built for solution consultants turning messy procurement files and vendor specs into client-ready technical proposals and decks.",
+        "competitor": "An all-in-one collaborative workspace combining team wikis, project databases, meeting notes, and Notion AI for internal knowledge management and operations."
+      },
+      {
+        "dimension": "RFP requirements review",
+        "noumi": "**Automated clause-level compliance and risk review.** Maps every RFP requirement and contract clause against source evidence, flagging technical deviations, bid holds, and customer questions.",
+        "competitor": "Teams can store past Q&As in Notion databases and query them with Notion Agent, without native RFP compliance matrix parsing, deviation grading, or portal workflows."
+      },
+      {
+        "dimension": "Complex document parsing",
+        "noumi": "**Format-specific parsing for dense external files.** Preserves multi-column PDF layouts, scanned technical tables, Excel formulas, and page-level references with automated quality checks.",
+        "competitor": "Imports Markdown, CSV, and Word files cleanly into Notion blocks, without specialized parsing for 100+ page technical PDFs or multi-tab Excel formulas."
+      },
+      {
+        "dimension": "Knowledge & memory",
+        "noumi": "**Deal-scoped Libraries, Projects, and working memory.** Keeps raw vendor specs and customer files organized per opportunity while carrying forward your personal review rules across deliverables.",
+        "competitor": "Centralizes internal company knowledge in structured pages and databases, plus Enterprise Search across Slack and GitHub, requiring manual database setup for complex bids."
+      },
+      {
+        "dimension": "Professional Skills",
+        "noumi": "**Pre-built presales workflows ready on day one.** Includes dedicated skills for RFP analysis, contract review, battlecards, ROI calculators, evaluation talk tracks, and process maps.",
+        "competitor": "Provides Notion Agent, AI Meeting Notes, Custom Agents, and automated Workers inside the workspace, requiring teams to build and maintain their own presales templates."
+      },
+      {
+        "dimension": "Deliverables",
+        "noumi": "**Native Office files, diagrams, and web briefs.** Outputs editable Word proposals, Excel compliance and ROI workbooks with live formulas, PowerPoint decks, swimlane diagrams, and HTML one-pagers.",
+        "competitor": "Exports pages to PDF, Markdown, CSV, and Word (where complex nested layouts may need reformatting); not designed for native PowerPoint decks or multi-tab Excel models."
+      },
+      {
+        "dimension": "The complete deal",
+        "noumi": "**Turns internal knowledge into client-ready handoffs.** Complements an internal Notion wiki by acting as the dedicated execution workspace where external customer deliverables are built and verified.",
+        "competitor": "Excels as an internal system of record for team docs, playbooks, and project trackers, operating upstream of external technical proposal production."
+      },
+      {
+        "dimension": "Getting started & pricing",
+        "noumi": "**Try Noumi free without upgrading your whole org.** Self-serve encrypted workspaces built for solo SEs or teams working live deals immediately.",
+        "competitor": "Free ($0) and Plus ($10/user/mo annual) include a limited AI trial; full Notion AI and Agent require upgrading the full workspace to Business ($20/user/mo annual) plus Credits for Custom Agents."
+      }
+    ],
+    "logo": "/compare-pages/assets/brands/notion.svg",
+    "faqs": [
+      {
+        "question": "Where does Noumi fit if we already keep the sales playbook in Notion?",
+        "answer": "Notion works well as the place your team maintains a shared playbook, product pages and project records. Bring the relevant approved material into a Noumi bid project when you need to apply it to one customer's clauses, write a proposal or build a compliance matrix."
+      },
+      {
+        "question": "How does finding an answer in Notion compare with reviewing a requirement in Noumi?",
+        "answer": "Notion Enterprise Search can return cited answers from your workspace and connected tools. In Noumi, ask for the applicable evidence beside the buyer's requirement, an assessment of product fit and any question that needs to go back to the buyer. The reviewer can edit that decision in the matrix."
+      },
+      {
+        "question": "Should we track bid tasks in Notion or prepare an action plan in Noumi?",
+        "answer": "Use a Notion project database when teammates need to update task owners, status and dependencies over time. Use Noumi when you need a [customer-facing mutual action plan](/use-cases?case=7) based on discovery notes, particularly when the buyer still needs to confirm dates or responsibilities."
+      },
+      {
+        "question": "Can I keep an internal wiki and still deliver the proposal in our Word template?",
+        "answer": "Yes. Keep the wiki as your team's reference and provide the relevant material and approved Word template to Noumi. Ask for a response organized around the buyer's scope, then let the bid owner check the claims before sharing the document."
+      },
+      {
+        "question": "How can I keep a one-off customer concession out of our standard answer?",
+        "answer": "Keep the standard wording in your Notion playbook. Put the approved concession and its conditions in the customer's Noumi project. When preparing the response, ask for the general policy and the exception to be identified separately so the reviewer can see which applies."
+      }
+    ]
+  },
+  {
+    "slug": "noumi-vs-gamma",
+    "competitor": "Gamma",
+    "lead": "Gamma is built for **fast AI presentations, docs, and webpages from prompts or outlines**. Noumi is built for **solution consultants**, grounding every editable PowerPoint deck, Word proposal, Excel matrix, and ROI model in verified deal files.",
+    "sectionTitle": "From quick slide drafts to source-backed solution decks.",
+    "sectionDescription": "Compare a rapid visual deck generator with an end-to-end presales workspace grounded in deal evidence.",
+    "rows": [
+      {
+        "dimension": "Built for",
+        "noumi": "**Evidence-backed technical proposals and deal delivery.** Built for solution consultants who must verify complex requirements before presenting a tailored technical solution.",
+        "competitor": "An AI visual creation tool built for marketers, founders, and consultants to turn short prompts or outlines into polished card-based presentations, documents, and webpages."
+      },
+      {
+        "dimension": "RFP requirements review",
+        "noumi": "**Clause-level compliance and bid-risk analysis.** Parses entire RFP packages and draft contracts to flag technical gaps, deviations, and open client questions before building slides.",
+        "competitor": "Focuses on visual layout generation; relies on the user to digest RFP documents externally and supply a prepared outline before generating slides."
+      },
+      {
+        "dimension": "Complex document parsing",
+        "noumi": "**Deep technical parsing across multi-file deal packs.** Preserves multi-column PDFs, scanned specifications, tables, Excel formulas, and page-level source citations with verification checks.",
+        "competitor": "Accepts pasted text, outlines, or imported files to generate visual layouts quickly, without auditing dense technical specifications or cross-checking multi-file inconsistencies."
+      },
+      {
+        "dimension": "Knowledge & memory",
+        "noumi": "**Living project knowledge base plus editable memory.** Connects hundreds of customer and vendor files per opportunity and remembers your exact caveat labels and review preferences.",
+        "competitor": "Operates primarily per deck or prompt session with custom brand themes on paid plans, without a persistent deal workspace or structured project memory across long bids."
+      },
+      {
+        "dimension": "Professional Skills",
+        "noumi": "**Built-in presales workflows across the deal cycle.** Covers requirement matrices, contract reviews, battlecards, ROI calculators, timed evaluation talk tracks, and swimlane diagrams.",
+        "competitor": "Provides fast card layouts, multi-model text and image generation, theme switching, and one-click web publishing focused on visual storytelling speed."
+      },
+      {
+        "dimension": "Deliverables",
+        "noumi": "**Native, template-faithful Office files and diagrams.** Generates editable Word proposals, Excel models with live formulas, native PowerPoint decks with notes, diagrams, and HTML briefs.",
+        "competitor": "Excels at web-native responsive cards, memos, and lightweight sites. Exporting to `.pptx` or PDF often introduces font substitutions, flattened gradients, or box alignment cleanup."
+      },
+      {
+        "dimension": "The complete deal",
+        "noumi": "**Keeps proposals, models, and decks synchronized.** Every number, scope limit, and assumption in your customer deck traces directly back to your ROI workbook and RFP response.",
+        "competitor": "Handles the presentation layer once the story is defined, leaving requirement analysis, pricing workbooks, contracts, and follow-up action plans in separate tools."
+      },
+      {
+        "dimension": "Getting started & pricing",
+        "noumi": "**Try Noumi free on a complete presales deal.** One workspace uniting file parsing, spreadsheets, technical proposals, and customer decks.",
+        "competitor": "Credit-based freemium model: Free ($0, 400 one-time credits, watermarked exports), Plus (~$9 to $12/mo annual), Pro (~$18 to $25/mo annual), and Ultra/Business ($90 to $100+/mo)."
+      }
+    ],
+    "logo": "/compare-pages/assets/brands/gamma.svg",
+    "faqs": [
+      {
+        "question": "When should I start a customer presentation in Gamma or Noumi?",
+        "answer": "Start in Gamma when you have a storyline and want to explore layouts or publish a presentation online. Start in Noumi when you still need to work out what you can promise the buyer. Use the RFP, product evidence and proposed scope to draft a solution deck you can take into review."
+      },
+      {
+        "question": "Can I send the customer a PowerPoint file from either product?",
+        "answer": "Yes. Gamma supports PowerPoint export as well as sharing a presentation online. Noumi can create an editable PowerPoint from the deal materials and your supplied presentation template. For a customer handoff, check the exported deck in the software your buyer will use."
+      },
+      {
+        "question": "What if my ROI slide needs a workbook behind it?",
+        "answer": "Gamma can present a chart or table and export it as part of the deck. In Noumi, ask for an [Excel ROI model](/use-cases?case=9) with editable inputs and formulas, then use its reviewed figures in the presentation. A finance reviewer can change an assumption in the workbook and see how the estimate changes."
+      },
+      {
+        "question": "Which tool suits a proposal that the buyer wants to read online?",
+        "answer": "Gamma can publish a presentation or document as a web page and offers viewing analytics. Noumi is useful when the buyer has specified a Word proposal, PowerPoint deck or Excel response matrix and expects to review and edit those files."
+      },
+      {
+        "question": "How should we compare the decks in a sales rehearsal?",
+        "answer": "Give both tools the same approved brief and ask for a deck with speaker notes. Have the same presenter use each deck to explain the solution, trace one product claim to its source and answer the same buyer objection. Note where they have to leave the deck to find an answer."
+      }
+    ]
+  },
+  {
+    "slug": "noumi-vs-beautiful-ai",
+    "competitor": "Beautiful.ai",
+    "lead": "Beautiful.ai is built for **brand-consistent slides powered by Smart Slide templates**. Noumi is built for **solution consultants**, handling RFP analysis, compliance matrices, ROI modeling, and editable PowerPoint solution decks grounded in deal files.",
+    "sectionTitle": "Build the technical substance behind the deck.",
+    "sectionDescription": "Compare a smart-template presentation maker with a complete presales workspace from RFP to customer deck.",
+    "rows": [
+      {
+        "dimension": "Built for",
+        "noumi": "**Full-cycle technical solutioning and delivery.** Built for solution consultants turning raw customer requirements and vendor docs into verified proposals, models, and decks.",
+        "competitor": "A cloud presentation platform designed for business professionals and teams who want clean, brand-compliant slides without manual layout alignment."
+      },
+      {
+        "dimension": "RFP requirements review",
+        "noumi": "**Clause-by-clause RFP and contract risk analysis.** Maps every requirement against product evidence, flagging technical deviations, bid holds, and clarification questions upfront.",
+        "competitor": "Dedicated strictly to slide authoring; teams analyze procurement documents, compliance requirements, and technical gaps externally before creating presentations."
+      },
+      {
+        "dimension": "Complex document parsing",
+        "noumi": "**Parses dense PDFs, tables, and Excel specs natively.** Keeps multi-column layouts, formulas, and page-level citations connected across entire customer and vendor document sets.",
+        "competitor": "Takes short text prompts via DesignerBot or manually entered bullet points and chart inputs, without ingesting or auditing large technical document packages."
+      },
+      {
+        "dimension": "Knowledge & memory",
+        "noumi": "**Deal-scoped Libraries, Projects, and working memory.** Organizes all opportunity files together and carries your review rules, estimate labels, and confirmed caveats across artifacts.",
+        "competitor": "Stores shared corporate themes, logos, and reusable slide libraries on Team plans, without a technical knowledge base or deal-level context memory."
+      },
+      {
+        "dimension": "Professional Skills",
+        "noumi": "**Built-in presales skills across every deal stage.** Runs workflows for customer research, compliance matrices, contract checks, battlecards, ROI workbooks, evaluation agendas, and process maps.",
+        "competitor": "Provides 300+ constraint-based Smart Slide layouts and DesignerBot for rapid slide structuring, text rewrites, and automatic visual rebalancing."
+      },
+      {
+        "dimension": "Deliverables",
+        "noumi": "**Editable Word, Excel, PowerPoint, and diagrams.** Produces native Word proposals, Excel models with live formulas, PowerPoint decks with talk tracks, diagrams, and HTML one-pagers.",
+        "competitor": "Focused strictly on visual slide decks. Exporting to `.pptx` translates web-rendered Smart Slides into approximations where fonts shift and charts or elements can flatten into static images."
+      },
+      {
+        "dimension": "The complete deal",
+        "noumi": "**Connects analysis, numbers, and narrative in one place.** Ensures every claim and figure on your evaluation slides matches your signed-off RFP response, ROI workbook, and action plan.",
+        "competitor": "Solves slide visual polish at the final presentation stage, operating strictly online in a browser without connecting to upstream technical analysis or downstream deal handoffs."
+      },
+      {
+        "dimension": "Getting started & pricing",
+        "noumi": "**Try Noumi free on a live presales opportunity.** Transparent individual and team access spanning discovery, analysis, and final client delivery.",
+        "competitor": "No permanent free plan (time-limited trial only); Pro is ~$12 to $14.50/mo billed annually (~$45 single-month), Team is ~$40/user/mo billed annually, plus custom Enterprise plans."
+      }
+    ],
+    "logo": "/compare-pages/assets/brands/beautiful-ai.png",
+    "faqs": [
+      {
+        "question": "When should a sales team use Beautiful.ai instead of starting a deck in Noumi?",
+        "answer": "Beautiful.ai is a good choice when the message is settled and you want to refine how each slide looks. Noumi is useful earlier in a technical sale, when the team still needs to reconcile the buyer's checklist with its capabilities and decide what belongs in the presentation."
+      },
+      {
+        "question": "Can we reuse approved slides and company templates?",
+        "answer": "Beautiful.ai's team library supports locked shared slides and editable slide templates. In Noumi, provide your presentation template along with the approved product material and the customer's priorities. Ask for a solution deck in that format and review any wording specific to the deal."
+      },
+      {
+        "question": "Can reviewers edit either presentation in PowerPoint?",
+        "answer": "Yes. Beautiful.ai offers editable PowerPoint export on eligible plans, including presentation notes. Noumi can deliver an editable PowerPoint deck and speaker notes for a customer evaluation. Open a sample file and try changing a slide, its notes and a chart label in your team's version of PowerPoint."
+      },
+      {
+        "question": "Which tool helps when a slide looks right but the claim is still uncertain?",
+        "answer": "Beautiful.ai's Slide AI can refine a slide's wording or layout and reference a supplied file. In Noumi, check the underlying requirement against product documentation before revising the slide. If a condition still needs confirmation, qualify the claim in both the presentation and the written response."
+      },
+      {
+        "question": "How would I prepare the team for a technical demo as well as the slides?",
+        "answer": "Use Beautiful.ai to shape the visual sequence, such as a timeline or a side-by-side comparison. In Noumi, use the buyer's evaluation criteria to prepare [a timed agenda](/use-cases?case=8), a talk track and the evidence the presenter should show for each demo step."
+      }
+    ]
+  }
+]

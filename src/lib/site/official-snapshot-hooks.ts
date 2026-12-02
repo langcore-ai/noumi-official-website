@@ -60,7 +60,8 @@ function scheduleOfficialSnapshotDirtyMarker(source: string, reason: string): vo
  * @returns Payload afterChange hook
  */
 function createOfficialSnapshotCollectionChangeHook(source: string): CollectionAfterChangeHook {
-  return ({ doc, operation, previousDoc }) => {
+  return ({ doc, operation, previousDoc, context }) => {
+    if (context.skipOfficialSnapshot) return doc
     if (shouldMarkOfficialSnapshotDirty(doc, previousDoc)) {
       scheduleOfficialSnapshotDirtyMarker(source, `collection-${operation}`)
     }

@@ -72,6 +72,7 @@ export interface Config {
     media: Media;
     'blog-posts': BlogPost;
     'feature-pages': FeaturePage;
+    'compare-pages': ComparePage;
     'use-case-pages': UseCasePage;
     'faq-items': FaqItem;
     'friendly-links': FriendlyLink;
@@ -90,6 +91,7 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     'blog-posts': BlogPostsSelect<false> | BlogPostsSelect<true>;
     'feature-pages': FeaturePagesSelect<false> | FeaturePagesSelect<true>;
+    'compare-pages': ComparePagesSelect<false> | ComparePagesSelect<true>;
     'use-case-pages': UseCasePagesSelect<false> | UseCasePagesSelect<true>;
     'faq-items': FaqItemsSelect<false> | FaqItemsSelect<true>;
     'friendly-links': FriendlyLinksSelect<false> | FriendlyLinksSelect<true>;
@@ -578,6 +580,42 @@ export interface FeaturePage {
      */
     image?: (number | null) | Media;
   };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * 编辑首屏、八维对比表和页面底部的英文常见问题。
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "compare-pages".
+ */
+export interface ComparePage {
+  id: number;
+  /**
+   * 页面路径为 /compare/{slug}。修改路径时需同步导航及重定向。
+   */
+  slug: string;
+  competitor: string;
+  lead: string;
+  sectionTitle: string;
+  sectionDescription: string;
+  rows: {
+    dimension: string;
+    noumi: string;
+    competitor: string;
+    id?: string | null;
+  }[];
+  faqs?:
+    | {
+        question: string;
+        answer: string;
+        id?: string | null;
+      }[]
+    | null;
+  logo?: string | null;
+  title?: string | null;
+  description?: string | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -1098,6 +1136,10 @@ export interface PayloadLockedDocument {
         value: number | FeaturePage;
       } | null)
     | ({
+        relationTo: 'compare-pages';
+        value: number | ComparePage;
+      } | null)
+    | ({
         relationTo: 'use-case-pages';
         value: number | UseCasePage;
       } | null)
@@ -1438,6 +1480,38 @@ export interface FeaturePagesSelect<T extends boolean = true> {
         description?: T;
         image?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "compare-pages_select".
+ */
+export interface ComparePagesSelect<T extends boolean = true> {
+  slug?: T;
+  competitor?: T;
+  lead?: T;
+  sectionTitle?: T;
+  sectionDescription?: T;
+  rows?:
+    | T
+    | {
+        dimension?: T;
+        noumi?: T;
+        competitor?: T;
+        id?: T;
+      };
+  faqs?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
+  logo?: T;
+  title?: T;
+  description?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -3118,6 +3192,10 @@ export interface TaskSchedulePublish {
       | ({
           relationTo: 'feature-pages';
           value: number | FeaturePage;
+        } | null)
+      | ({
+          relationTo: 'compare-pages';
+          value: number | ComparePage;
         } | null)
       | ({
           relationTo: 'use-case-pages';

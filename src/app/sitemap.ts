@@ -6,6 +6,7 @@ import {
   getOfficialUseCaseNavItems,
 } from '@/lib/site/official-cms'
 import { OFFICIAL_SITE_URL } from '@/lib/site/official-site'
+import { getPublishedComparisonPaths } from '@/lib/site/compare-cms'
 import { buildPreferredAbsoluteUrl } from '@/lib/site/url'
 
 /** sitemap 依赖运行时 CMS 数据 */
@@ -16,10 +17,11 @@ export const dynamic = 'force-dynamic'
  * @returns sitemap 条目
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [blogPosts, features, useCases] = await Promise.all([
+  const [blogPosts, features, useCases, comparisons] = await Promise.all([
     getOfficialBlogPosts(),
     getOfficialFeatureNavItems({ includeFallback: false }),
     getOfficialUseCaseNavItems(),
+    getPublishedComparisonPaths(),
   ])
 
   return [
@@ -27,7 +29,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/about',
     '/blog',
     '/compare',
-    '/compare/noumi-vs-chatgpt',
+    ...comparisons,
     '/contact',
     '/faqs',
     '/features',

@@ -6,7 +6,15 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   if (!rows.length) {
     await payload.updateGlobal({
       slug: 'about-page',
-      data: { ...seed, _status: 'published' },
+      data: {
+        story: seed.story,
+        people: seed.people,
+        photos: seed.photos.map((photo) => ({
+          ...photo,
+          placement: photo.placement === 'hero' ? 'hero' : 'life',
+        })),
+        _status: 'published',
+      },
       context: { skipOfficialSnapshot: true },
       req,
     })

@@ -45,7 +45,7 @@ const nextConfig: NextConfig = {
     webpackConfig.module.rules.push({
       test: /(?:[/\\]assets[/\\]fonts[/\\]fonts|blog-shared|use-cases[/\\]gallery)\.css$/,
       enforce: 'pre',
-      use: [require.resolve('./tooling/inline-latin-fonts.cjs')],
+      use: [require.resolve('./tooling/inline-latin-fonts.mjs')],
     })
     webpackConfig.resolve.extensionAlias = {
       '.cjs': ['.cts', '.cjs'],

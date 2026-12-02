@@ -1,8 +1,8 @@
-const { readFileSync } = require('node:fs')
-const { join } = require('node:path')
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 
 // Embed only the six Latin faces used on English routes. Other unicode ranges stay on demand.
-module.exports = function inlineLatinFonts(source) {
+export default function inlineLatinFonts(source) {
   const css = source.replace(
     /url\(['"]?(\/assets\/(?:se-use-cases\/assets\/)?fonts\/(?:font-(?:1|8|109|210)|newsreader-latin(?:-italic)?)\.woff2)['"]?\)/g,
     (_, asset) => {

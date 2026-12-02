@@ -7,11 +7,7 @@ export function bindMap(root) {
     const directory = root.querySelector('.fit-directory');
     let family = 'all';
     const points = Array.from(atlas.querySelectorAll('[data-fit-product]'));
-    const directoryLinks = root.querySelectorAll('[data-directory-fit]');
-    const dialog = atlas.querySelector('[data-fit-dialog]');
-    const entries = Array.from(dialog.querySelectorAll('[data-fit-entry]'));
     const status = atlas.querySelector('[data-fit-status]');
-    let opener;
 
     function filterMap() {
       const query = search.value.trim().toLowerCase();
@@ -45,31 +41,5 @@ export function bindMap(root) {
       search.focus();
     });
     filterMap();
-
-    for (const link of [...points, ...directoryLinks]) {
-      if (typeof dialog.showModal !== 'function') continue;
-      link.setAttribute('aria-haspopup', 'dialog');
-      link.addEventListener('click', event => {
-        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        opener = link;
-        const id = link.dataset.fitProduct || link.dataset.directoryFit;
-        for (const entry of entries) entry.hidden = entry.dataset.fitEntry !== id;
-        dialog.setAttribute('aria-labelledby', 'fit-heading-' + id);
-        dialog.showModal();
-      });
-    }
-
-    dialog.querySelector('[data-fit-close]').addEventListener('click', () => dialog.close());
-    dialog.addEventListener('click', event => {
-      if (event.target.closest('a[href^="#"]')) dialog.close();
-      if (event.target !== dialog) return;
-      const rect = dialog.getBoundingClientRect();
-      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
-    });
-    dialog.addEventListener('close', () => {
-      const focusNeedsRestoring = document.activeElement === document.body || dialog.contains(document.activeElement);
-      if (!dialog.open && focusNeedsRestoring && !opener?.hidden) opener?.focus({preventScroll: true});
-    });
   }
 }

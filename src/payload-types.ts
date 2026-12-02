@@ -72,6 +72,7 @@ export interface Config {
     media: Media;
     'blog-posts': BlogPost;
     'feature-pages': FeaturePage;
+    'compare-pages': ComparePage;
     'use-case-pages': UseCasePage;
     'faq-items': FaqItem;
     'friendly-links': FriendlyLink;
@@ -90,6 +91,7 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     'blog-posts': BlogPostsSelect<false> | BlogPostsSelect<true>;
     'feature-pages': FeaturePagesSelect<false> | FeaturePagesSelect<true>;
+    'compare-pages': ComparePagesSelect<false> | ComparePagesSelect<true>;
     'use-case-pages': UseCasePagesSelect<false> | UseCasePagesSelect<true>;
     'faq-items': FaqItemsSelect<false> | FaqItemsSelect<true>;
     'friendly-links': FriendlyLinksSelect<false> | FriendlyLinksSelect<true>;
@@ -578,6 +580,42 @@ export interface FeaturePage {
      */
     image?: (number | null) | Media;
   };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * 编辑首屏、八维对比表和页面底部的英文常见问题。
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "compare-pages".
+ */
+export interface ComparePage {
+  id: number;
+  /**
+   * 页面路径为 /compare/{slug}。修改路径时需同步导航及重定向。
+   */
+  slug: string;
+  competitor: string;
+  lead: string;
+  sectionTitle: string;
+  sectionDescription: string;
+  rows: {
+    dimension: string;
+    noumi: string;
+    competitor: string;
+    id?: string | null;
+  }[];
+  faqs?:
+    | {
+        question: string;
+        answer: string;
+        id?: string | null;
+      }[]
+    | null;
+  logo?: string | null;
+  title?: string | null;
+  description?: string | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -1098,6 +1136,10 @@ export interface PayloadLockedDocument {
         value: number | FeaturePage;
       } | null)
     | ({
+        relationTo: 'compare-pages';
+        value: number | ComparePage;
+      } | null)
+    | ({
         relationTo: 'use-case-pages';
         value: number | UseCasePage;
       } | null)
@@ -1438,6 +1480,38 @@ export interface FeaturePagesSelect<T extends boolean = true> {
         description?: T;
         image?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "compare-pages_select".
+ */
+export interface ComparePagesSelect<T extends boolean = true> {
+  slug?: T;
+  competitor?: T;
+  lead?: T;
+  sectionTitle?: T;
+  sectionDescription?: T;
+  rows?:
+    | T
+    | {
+        dimension?: T;
+        noumi?: T;
+        competitor?: T;
+        id?: T;
+      };
+  faqs?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
+  logo?: T;
+  title?: T;
+  description?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -2072,8 +2146,58 @@ export interface UseCasesPage {
  */
 export interface AboutPage {
   id: number;
+  story?: {
+    eyebrow?: string | null;
+    title?: string | null;
+    intro?: string | null;
+    whyLabel?: string | null;
+    whyTitle?: string | null;
+    /**
+     * 每组第一行填写小标题，换一行填写正文。组与组之间空一行。
+     */
+    whyBody?: string | null;
+    deskSrc?: string | null;
+    deskAlt?: string | null;
+    teamLabel?: string | null;
+    teamTitle?: string | null;
+    teamBody?: string | null;
+    cultureBody?: string | null;
+    inviteTitle?: string | null;
+    inviteBody?: string | null;
+    email?: string | null;
+    company?: string | null;
+    securityLabel?: string | null;
+    securityHref?: string | null;
+    peopleLabel?: string | null;
+    trustTitle?: string | null;
+    audience?: string | null;
+  };
   /**
-   * 控制 About 页面人物介绍卡片；未填写的字段前台保持为空。
+   * 所有照片集中在首屏，前十张使用错落照片墙布局。图片地址可填写媒体库文件 URL。
+   */
+  photos?:
+    | {
+        src: string;
+        alt: string;
+        placement: 'hero' | 'life';
+        focus?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * 填写头像的前四位成员展示在团队区，其他成员保留作存档。
+   */
+  people?:
+    | {
+        name: string;
+        role?: string | null;
+        href?: string | null;
+        portraitSrc?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * 历史成员存档；新版前台使用上方 People 字段。
    */
   teamMembers?:
     | {
@@ -2732,6 +2856,49 @@ export interface UseCasesPageSelect<T extends boolean = true> {
  * via the `definition` "about-page_select".
  */
 export interface AboutPageSelect<T extends boolean = true> {
+  story?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        intro?: T;
+        whyLabel?: T;
+        whyTitle?: T;
+        whyBody?: T;
+        deskSrc?: T;
+        deskAlt?: T;
+        teamLabel?: T;
+        teamTitle?: T;
+        teamBody?: T;
+        cultureBody?: T;
+        inviteTitle?: T;
+        inviteBody?: T;
+        email?: T;
+        company?: T;
+        securityLabel?: T;
+        securityHref?: T;
+        peopleLabel?: T;
+        trustTitle?: T;
+        audience?: T;
+      };
+  photos?:
+    | T
+    | {
+        src?: T;
+        alt?: T;
+        placement?: T;
+        focus?: T;
+        id?: T;
+      };
+  people?:
+    | T
+    | {
+        name?: T;
+        role?: T;
+        href?: T;
+        portraitSrc?: T;
+        id?: T;
+      };
   teamMembers?:
     | T
     | {
@@ -3118,6 +3285,10 @@ export interface TaskSchedulePublish {
       | ({
           relationTo: 'feature-pages';
           value: number | FeaturePage;
+        } | null)
+      | ({
+          relationTo: 'compare-pages';
+          value: number | ComparePage;
         } | null)
       | ({
           relationTo: 'use-case-pages';

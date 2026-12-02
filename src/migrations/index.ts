@@ -1,3 +1,10 @@
+import * as backfillAbout from './20261202_170000_backfill_about'
+import * as aboutLeaderPortraits from './20261201_170000_about_leader_portraits'
+import * as aboutNarrative from './20261201_150000_about_narrative'
+import * as aboutStory from './20261201_120000_about_story'
+import * as notebookFaqs from './20261202_180000_notebooklm_faqs'
+import * as compareFaqs from './20261202_130000_compare_faqs'
+import * as comparePages from './20261201_190000_compare_pages'
 import * as compareNavigation from './20261202_160000_compare_navigation'
 import * as seoStructured from './20261016_102000_seo_structured_data'
 import * as seoRoutes from './20261016_101000_seed_seo_routes'
@@ -98,4 +105,11 @@ export const migrations = [
   { up: seoRoutes.up, down: seoRoutes.down, name: '20261016_101000_seed_seo_routes' },
   { up: seoStructured.up, down: seoStructured.down, name: '20261016_102000_seo_structured_data' },
   { up: compareNavigation.up, down: compareNavigation.down, name: '20261202_160000_compare_navigation' },
+  { up: comparePages.up, down: comparePages.down, name: '20261201_190000_compare_pages' },
+  { up: compareFaqs.up, down: compareFaqs.down, name: '20261202_130000_compare_faqs' },
+  { up: aboutStory.up, down: aboutStory.down, name: '20261201_120000_about_story' },
+  { up: aboutNarrative.up, down: aboutNarrative.down, name: '20261201_150000_about_narrative' },
+  { up: aboutLeaderPortraits.up, down: aboutLeaderPortraits.down, name: '20261201_170000_about_leader_portraits' },
+  { up: backfillAbout.up, down: backfillAbout.down, name: '20261202_170000_backfill_about' },
+  { up: notebookFaqs.up, down: notebookFaqs.down, name: '20261202_180000_notebooklm_faqs' },
 ]

@@ -20,6 +20,7 @@ import {
   writeOfficialSnapshotManifest,
 } from '@/lib/site/official-snapshot-store'
 import { getSitePayloadClient } from '@/lib/site/payload-client'
+import { getPublishedComparisonPaths } from '@/lib/site/compare-cms'
 import { normalizeSiteHref } from '@/lib/site/url'
 import type {
   AboutPage,
@@ -209,6 +210,9 @@ export type OfficialAboutFaqItem = {
  * About 页面视图。
  */
 export type OfficialAboutPageView = {
+  story?: AboutPage['story']
+  photos?: AboutPage['photos']
+  people?: AboutPage['people']
   /** 团队成员卡片 */
   teamMembers: OfficialAboutTeamMember[]
   /** FAQ 角标 */
@@ -1709,6 +1713,9 @@ async function readOfficialAboutPage(
   const typedPage = page as AboutPage
 
   return {
+    story: typedPage.story,
+    photos: typedPage.photos,
+    people: typedPage.people,
     teamMembers: (typedPage.teamMembers ?? [])
       .map((member, index) => mapAboutTeamMember(member, index))
       .filter(isPresent),
@@ -2677,6 +2684,8 @@ export async function refreshOfficialSiteSnapshots(
   const snapshotEntries: Array<{ data: unknown; key: string }> = []
   const routes = [
     ...Object.values(prototypeRoutes),
+    '/compare',
+    ...(await getPublishedComparisonPaths()),
     '/',
     '/about',
     '/blog',

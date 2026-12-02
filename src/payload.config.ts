@@ -24,6 +24,7 @@ import { Users } from './collections/Users'
 import { Media } from './collections/Media'
 import { BlogPosts } from './collections/BlogPosts'
 import { FeaturePages } from './collections/FeaturePages'
+import { ComparePages } from './collections/ComparePages'
 import { FriendlyLinks } from './collections/FriendlyLinks'
 import { UseCasePages } from './collections/UseCasePages'
 import { FaqItems } from './collections/FaqItems'
@@ -392,6 +393,7 @@ export default buildConfig({
     withOfficialSnapshotCollectionHooks(Media),
     withOfficialSnapshotCollectionHooks(BlogPosts),
     withOfficialSnapshotCollectionHooks(FeaturePages),
+    withOfficialSnapshotCollectionHooks(ComparePages),
     withOfficialSnapshotCollectionHooks(UseCasePages),
     withOfficialSnapshotCollectionHooks(FaqItems),
     withOfficialSnapshotCollectionHooks(FriendlyLinks),

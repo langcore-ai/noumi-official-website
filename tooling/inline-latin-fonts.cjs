@@ -4,7 +4,7 @@ const { join } = require('node:path')
 // Embed only the six Latin faces used on English routes. Other unicode ranges stay on demand.
 module.exports = function inlineLatinFonts(source) {
   return source.replace(
-    /url\(['"]?(\/assets\/fonts\/(?:font-(?:1|8|109|210)|newsreader-latin(?:-italic)?)\.woff2)['"]?\)/g,
+    /url\(['"]?(\/assets\/(?:se-use-cases\/assets\/)?fonts\/(?:font-(?:1|8|109|210)|newsreader-latin(?:-italic)?)\.woff2)['"]?\)/g,
     (_, asset) => {
       const filename = join(this.rootContext, 'public', asset)
       this.addDependency(filename)

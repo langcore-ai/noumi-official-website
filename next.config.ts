@@ -43,7 +43,7 @@ const nextConfig: NextConfig = {
   ],
   webpack: (webpackConfig: any) => {
     webpackConfig.module.rules.push({
-      test: /(?:[/\\]assets[/\\]fonts[/\\]fonts|blog-shared)\.css$/,
+      test: /(?:[/\\]assets[/\\]fonts[/\\]fonts|blog-shared|use-cases[/\\]gallery)\.css$/,
       enforce: 'pre',
       use: [require.resolve('./tooling/inline-latin-fonts.cjs')],
     })

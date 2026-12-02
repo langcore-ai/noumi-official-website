@@ -10,6 +10,7 @@ import { OfficialGlobalEffects } from '@/components/site/official/OfficialGlobal
 import { OfficialPersistentChrome } from '@/components/site/official/OfficialPersistentChrome'
 import { buildOfficialGoogleTagBootstrapScript } from '@/lib/site/analytics'
 
+import '../../../public/assets/fonts/fonts.css'
 import './official-base.css'
 import './official-home.css'
 import './prototype-parity.css'
@@ -48,20 +49,6 @@ function buildGtmLoaderScript(): string {
   else window.addEventListener('load', inject, { once: true });
 })();`.trim()
 }
-
-/**
- * 非阻塞加载 `/assets/fonts/fonts.css`（纯 @font-face 表）。
- * 用 `print` 优先级插入再切回 `all`，让样式表不进入首屏渲染的关键路径；
- * 字体本身仍是 `font-display: swap`，切换时不会出现不可见文本。
- */
-const FONT_STYLESHEET_LOADER = `(function(){
-  var link = document.createElement('link');
-  link.rel = 'stylesheet';
-  link.href = '/assets/fonts/fonts.css';
-  link.media = 'print';
-  link.onload = function(){ link.media = 'all'; };
-  document.head.appendChild(link);
-})();`
 
 /**
  * 生成前台默认 metadata
@@ -118,12 +105,6 @@ export default async function FrontendLayout(props: { children: ReactNode }) {
             />
           </>
         )}
-        {/* 字体表是纯 @font-face：以 print 优先级插入后切回 all，避免阻塞首屏绘制。 */}
-        <Script
-          id="noumi-official-font-loader"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{ __html: FONT_STYLESHEET_LOADER }}
-        />
         <OfficialAnalyticsProvider statisticsEnabled={!isTestEnvironment}>
           {!isDraft && <OfficialReplayController />}
           {content}

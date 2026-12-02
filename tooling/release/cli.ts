@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
+import { verifyPublishedContent } from './verify-content.mjs'
 import * as clack from '@clack/prompts'
 
 import { capture, getWranglerTargets, probe, repositoryRoot, run, writeJson } from '../infra/shared'
@@ -171,7 +172,21 @@ async function verify(): Promise<void> {
       },
     )
     if (!response.ok) throw new Error(`Snapshot 刷新失败: HTTP ${response.status}`)
-    clack.log.success('Snapshot 刷新已触发')
+    const refreshed = (await response.json()) as { ok?: boolean; result?: { routes?: string[] } }
+    if (!refreshed.ok || !Array.isArray(refreshed.result?.routes)) {
+      throw new Error('Snapshot refresh did not return a route manifest')
+    }
+    // Allow the edge copy to catch up; persistent differences fail the release.
+    for (let attempt = 1; ; attempt++) {
+      try {
+        await verifyPublishedContent('https://noumi.ai', refreshed.result.routes)
+        break
+      } catch (error) {
+        if (attempt === 4) throw error
+        await new Promise((resolve) => setTimeout(resolve, 5000))
+      }
+    }
+    clack.log.success('已核对 R2 快照、Payload 内容与公开页面')
   } else if (!options.dryRun) {
     clack.log.warn('未设置 OFFICIAL_SNAPSHOT_REFRESH_TOKEN，跳过主动刷新')
   }
@@ -187,6 +202,11 @@ async function main(): Promise<void> {
   report.kind = kind
   const git = checkGit()
   Object.assign(report, git)
+  if (kind !== 'verify' && !options.dryRun && !process.env.OFFICIAL_SNAPSHOT_REFRESH_TOKEN) {
+    throw new Error(
+      'Set OFFICIAL_SNAPSHOT_REFRESH_TOKEN before deploying so published content can be verified.',
+    )
+  }
   checkEnvironment()
 
   if (kind !== 'verify') runChecks()

@@ -23,6 +23,8 @@ const DEFAULT_OFFICIAL_SNAPSHOT_R2_PREFIX = 'official-site-snapshots'
 const OFFICIAL_HTML_SNAPSHOT_BYPASS_HEADER = 'x-official-snapshot-bypass'
 /** HTML 快照命中响应头。 */
 const OFFICIAL_HTML_SNAPSHOT_HEADER = 'x-official-snapshot'
+/** HTML 快照自定义元数据中的内容版本字段。 */
+const OFFICIAL_HTML_SNAPSHOT_REVISION_METADATA = 'revision'
 /** 不应按页面 HTML 快照处理的路径前缀。Compare 页使用当前构建的客户端脚本。 */
 const HTML_SNAPSHOT_EXCLUDED_PREFIXES = [
   '/api',
@@ -63,14 +65,20 @@ const OFFICIAL_HTML_EDGE_CACHE_SECONDS = 300
 const OFFICIAL_HTML_SNAPSHOT_CACHE_CONTROL = `public, max-age=60, s-maxage=${OFFICIAL_HTML_EDGE_CACHE_SECONDS}, stale-while-revalidate=86400`
 
 /**
- * 生成 HTML 边缘缓存 key；只按 pathname 归一，query 已在读取前排除。
+ * 生成 HTML 边缘缓存 key。
+ * 内容版本进入 key：刷新后自然落到新 key，不依赖 dirty marker 的清除时机。
  * @param request 当前请求
+ * @param revision 当前内容版本
  * @returns 缓存 key 请求
  */
-function createOfficialHtmlEdgeCacheKey(request: Request): Request {
+function createOfficialHtmlEdgeCacheKey(request: Request, revision: null | string): Request {
   const url = new URL(request.url)
 
-  return new Request(new URL(url.pathname, url.origin).toString(), { method: 'GET' })
+  if (revision) {
+    url.searchParams.set('__official_snapshot_revision', revision)
+  }
+
+  return new Request(url.toString(), { method: 'GET' })
 }
 
 /**
@@ -108,14 +116,14 @@ function getOfficialHtmlEdgeCache(): Cache | null {
 /**
  * 读取边缘缓存的 HTML 快照；仍未失效时不再重复读 R2 快照与静态资源校验。
  * @param request 当前请求
- * @param env Worker 环境变量
+ * @param versionPromise 请求开始时读取的快照版本
  * @returns 命中时返回响应，否则返回 null
  */
 async function readOfficialHtmlEdgeCache(
   request: Request,
-  env: SnapshotWorkerEnv,
+  versionPromise: null | Promise<OfficialSnapshotVersion>,
 ): Promise<Response | null> {
-  if (request.method !== 'GET' || !canReadOfficialHtmlSnapshot(request)) {
+  if (request.method !== 'GET' || !canReadOfficialHtmlSnapshot(request) || !versionPromise) {
     return null
   }
 
@@ -125,7 +133,8 @@ async function readOfficialHtmlEdgeCache(
     return null
   }
 
-  const cacheKey = createOfficialHtmlEdgeCacheKey(request)
+  const version = await versionPromise
+  const cacheKey = createOfficialHtmlEdgeCacheKey(request, version.revision)
   const cached = await cache.match(cacheKey)
 
   if (!cached) {
@@ -133,7 +142,7 @@ async function readOfficialHtmlEdgeCache(
   }
 
   // 发布后 dirty marker 立即出现：清掉本 colo 的缓存，避免继续返回旧页面。
-  if (await hasOfficialSnapshotDirtyMarker(env)) {
+  if (version.dirty) {
     await cache.delete(cacheKey)
 
     return null
@@ -175,6 +184,64 @@ function getOfficialSnapshotPrefix(env: SnapshotWorkerEnv): string {
   const prefix = (env as { OFFICIAL_SNAPSHOT_R2_PREFIX?: string }).OFFICIAL_SNAPSHOT_R2_PREFIX
 
   return (prefix?.trim() || DEFAULT_OFFICIAL_SNAPSHOT_R2_PREFIX).replace(/^\/+|\/+$/g, '')
+}
+
+/** HTML 快照当前可用的内容版本。 */
+type OfficialSnapshotVersion = {
+  /** 是否存在未完成的内容变更；dirty 时所有 HTML 快照都不可用。 */
+  dirty: boolean
+  /** 当前 CMS 内容版本；null 表示 R2 里还没有可用版本信息。 */
+  revision: string | null
+}
+
+/**
+ * 读取当前快照内容版本。
+ * 部署后的首轮可能还没有 revision.json，此时回退到 manifest 的生成时间，
+ * 让旧 HTML 快照立即失效，而不是继续显示更换前的图片。
+ * @param env Worker 环境变量
+ * @returns 内容版本；快照系统不可用时返回 null
+ */
+async function readOfficialSnapshotRevision(env: SnapshotWorkerEnv): Promise<null | string> {
+  const prefix = getOfficialSnapshotPrefix(env)
+  const revisionObject = await env.R2.get(`${prefix}/revision.json`)
+
+  if (revisionObject) {
+    try {
+      const data: unknown = await revisionObject.json()
+
+      if (data && typeof data === 'object' && 'revision' in data) {
+        const revision = data.revision
+
+        if (typeof revision === 'string' && revision) {
+          return revision
+        }
+      }
+    } catch {
+      // 回退到 manifest
+    }
+  }
+
+  const manifestObject = await env.R2.get(`${prefix}/manifest.json`)
+
+  if (!manifestObject) {
+    return null
+  }
+
+  try {
+    const data: unknown = await manifestObject.json()
+
+    if (data && typeof data === 'object' && 'generatedAt' in data) {
+      const generatedAt = data.generatedAt
+
+      if (typeof generatedAt === 'string' && generatedAt) {
+        return generatedAt
+      }
+    }
+
+    return null
+  } catch {
+    return null
+  }
 }
 
 /**
@@ -376,23 +443,32 @@ async function hasOfficialSnapshotDirtyMarker(env: SnapshotWorkerEnv): Promise<b
  * 读取 R2 HTML 页面快照。
  * @param request 当前请求
  * @param env Worker 环境变量
+ * @param versionPromise 请求开始时读取的快照版本
  * @returns 命中时返回响应，否则返回 null
  */
 async function readOfficialHtmlSnapshot(
   request: Request,
   env: SnapshotWorkerEnv,
+  versionPromise: null | Promise<OfficialSnapshotVersion>,
 ): Promise<Response | null> {
-  if (!canReadOfficialHtmlSnapshot(request)) {
+  if (!canReadOfficialHtmlSnapshot(request) || !versionPromise) {
     return null
   }
 
-  // dirty marker 与快照正文并行读取，避免两次串行 RTT。
-  const [dirty, object] = await Promise.all([
-    hasOfficialSnapshotDirtyMarker(env),
-    env.R2.get(createOfficialHtmlSnapshotKey(env, new URL(request.url).pathname)),
-  ])
+  const snapshotKey = createOfficialHtmlSnapshotKey(env, new URL(request.url).pathname)
+  // dirty/revision 与快照正文并行读取，避免串行 RTT。
+  const [version, object] = await Promise.all([versionPromise, env.R2.get(snapshotKey)])
 
-  if (dirty || !object) {
+  if (version.dirty || !object) {
+    return null
+  }
+
+  // 内容已变化但 HTML 仍是上一版：删掉让本次请求走实时渲染并回填新快照。
+  const storedRevision = object.customMetadata?.[OFFICIAL_HTML_SNAPSHOT_REVISION_METADATA]
+
+  if (version.revision && storedRevision !== version.revision) {
+    await env.R2.delete(snapshotKey)
+
     return null
   }
 
@@ -420,13 +496,20 @@ async function readOfficialHtmlSnapshot(
  * @param env Worker 环境变量
  * @param pathname 页面路径
  * @param response OpenNext 响应
+ * @param revision 渲染该页面时使用的内容版本
  */
 async function writeOfficialHtmlSnapshot(
   env: SnapshotWorkerEnv,
   pathname: string,
   response: Response,
+  revision: null | string,
 ): Promise<void> {
-  if (!canWriteOfficialHtmlSnapshot(response) || (await hasOfficialSnapshotDirtyMarker(env))) {
+  // 没有内容版本时不写：否则无法判断这份 HTML 是否仍与 CMS 一致。
+  if (!revision || !canWriteOfficialHtmlSnapshot(response)) {
+    return
+  }
+
+  if (await hasOfficialSnapshotDirtyMarker(env)) {
     return
   }
 
@@ -437,6 +520,7 @@ async function writeOfficialHtmlSnapshot(
     customMetadata: {
       generatedAt: new Date().toISOString(),
       pathname,
+      [OFFICIAL_HTML_SNAPSHOT_REVISION_METADATA]: revision,
     },
     httpMetadata: {
       contentType: 'text/html; charset=utf-8',
@@ -450,12 +534,14 @@ async function writeOfficialHtmlSnapshot(
  * @param response OpenNext 响应
  * @param env Worker 环境变量
  * @param ctx Worker 执行上下文
+ * @param revision 渲染该响应前读取的内容版本
  */
 function scheduleOfficialHtmlSnapshotBackfill(
   request: Request,
   response: Response,
   env: SnapshotWorkerEnv,
   ctx: ExecutionContext,
+  revision: null | string,
 ): void {
   const url = new URL(request.url)
 
@@ -468,7 +554,8 @@ function scheduleOfficialHtmlSnapshotBackfill(
     return
   }
 
-  ctx.waitUntil(writeOfficialHtmlSnapshot(env, url.pathname, response.clone()))
+  // 记录渲染开始前的版本：若渲染期间内容又变了，这份 HTML 会自动判旧。
+  ctx.waitUntil(writeOfficialHtmlSnapshot(env, url.pathname, response.clone(), revision))
 }
 
 /**
@@ -476,15 +563,17 @@ function scheduleOfficialHtmlSnapshotBackfill(
  * @param route 页面路径
  * @param env Worker 环境变量
  * @param ctx Worker 执行上下文
+ * @param revision 本次刷新产生的内容版本
  */
 async function renderOfficialHtmlSnapshotRoute(
   route: string,
   env: SnapshotWorkerEnv,
   ctx: ExecutionContext,
+  revision: null | string,
 ): Promise<void> {
   const url = new URL(route, getSnapshotRefreshOrigin(env))
 
-  if (!isOfficialHtmlSnapshotPath(url.pathname)) {
+  if (!isOfficialHtmlSnapshotPath(url.pathname) || !revision) {
     return
   }
 
@@ -500,7 +589,7 @@ async function renderOfficialHtmlSnapshotRoute(
     ctx,
   )
 
-  await writeOfficialHtmlSnapshot(env, url.pathname, response)
+  await writeOfficialHtmlSnapshot(env, url.pathname, response, revision)
 }
 
 /**
@@ -537,9 +626,11 @@ async function populateOfficialHtmlSnapshotsFromRefreshResponse(
   ctx: ExecutionContext,
 ): Promise<void> {
   const routes = await readSnapshotRoutesFromRefreshResponse(response)
+  const revision = await readOfficialSnapshotRevision(env)
 
+  // 后台重建只负责预热；未覆盖到的路由在下次访问时按 revision 自动失效重渲染。
   for (const route of Array.from(new Set(routes))) {
-    await renderOfficialHtmlSnapshotRoute(route, env, ctx)
+    await renderOfficialHtmlSnapshotRoute(route, env, ctx, revision)
   }
 }
 
@@ -651,6 +742,19 @@ const handler = {
     request = new Request(request, { headers })
     if (env.NOUMI_DISABLE_SNAPSHOTS === 'true') return openNextWorker.fetch(request, env, ctx)
 
+    // 快照版本与托管重定向并行读取；重定向仍然优先于缓存命中。
+    const snapshotVersionPromise: null | Promise<OfficialSnapshotVersion> =
+      canReadOfficialHtmlSnapshot(request)
+        ? Promise.all([hasOfficialSnapshotDirtyMarker(env), readOfficialSnapshotRevision(env)])
+            .then(([dirty, revision]): OfficialSnapshotVersion => ({ dirty, revision }))
+            .catch((error): OfficialSnapshotVersion => {
+              // R2 读取失败时按 dirty 处理：宁可实时渲染，也不要返回无法校验的旧 HTML。
+              console.error('[official-snapshot] failed to read snapshot version', error)
+
+              return { dirty: true, revision: null }
+            })
+        : null
+
     // 边缘缓存与托管重定向并行查询：重定向仍然优先于缓存命中，
     // 这样新增规则能立即生效，而不必等本 colo 的 60s/300s 缓存过期。
     const shouldResolveManagedRedirect =
@@ -658,7 +762,7 @@ const handler = {
       !/^\/(api|admin|_next|assets|cdn-cgi)(\/|$)/.test(url.pathname)
 
     const [edgeCachedResponse, redirectRule] = await Promise.all([
-      readOfficialHtmlEdgeCache(request, env),
+      readOfficialHtmlEdgeCache(request, snapshotVersionPromise),
       shouldResolveManagedRedirect
         ? resolveManagedRedirect(url.pathname, lookupManagedRedirectRule(env)).catch(
             (error): null => {
@@ -680,13 +784,20 @@ const handler = {
       return edgeCachedResponse
     }
 
-    const snapshotResponse = await readOfficialHtmlSnapshot(request, env)
+    const snapshotResponse = await readOfficialHtmlSnapshot(request, env, snapshotVersionPromise)
+    // 版本在实时渲染前已经读取；用它标记回填的 HTML，渲染期间内容变化会让该快照自动失效。
+    const snapshotVersion = snapshotVersionPromise ? await snapshotVersionPromise : null
 
     if (snapshotResponse) {
       const cache = getOfficialHtmlEdgeCache()
 
       if (cache && request.method === 'GET') {
-        ctx.waitUntil(cache.put(createOfficialHtmlEdgeCacheKey(request), snapshotResponse.clone()))
+        ctx.waitUntil(
+          cache.put(
+            createOfficialHtmlEdgeCacheKey(request, snapshotVersion?.revision ?? null),
+            snapshotResponse.clone(),
+          ),
+        )
       }
 
       return snapshotResponse
@@ -694,7 +805,13 @@ const handler = {
 
     const response = await openNextWorker.fetch(request, env, ctx)
 
-    scheduleOfficialHtmlSnapshotBackfill(request, response, env, ctx)
+    scheduleOfficialHtmlSnapshotBackfill(
+      request,
+      response,
+      env,
+      ctx,
+      snapshotVersion?.revision ?? null,
+    )
 
     if (isOfficialSnapshotRefreshApiRequest(request) && response.ok) {
       ctx.waitUntil(populateOfficialHtmlSnapshotsFromRefreshResponse(response.clone(), env, ctx))

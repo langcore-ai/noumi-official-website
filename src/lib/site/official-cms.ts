@@ -18,6 +18,7 @@ import {
   tryWriteOfficialSnapshot,
   writeOfficialSnapshot,
   writeOfficialSnapshotManifest,
+  writeOfficialSnapshotRevision,
 } from '@/lib/site/official-snapshot-store'
 import { getSitePayloadClient } from '@/lib/site/payload-client'
 import { getPublishedComparisonPaths } from '@/lib/site/compare-cms'
@@ -1925,10 +1926,6 @@ async function readOfficialFeaturePage(
   }
 }
 
-const readPublishedOfficialFeaturePage = cachePublishedCmsRead('feature-page', (slug: string) =>
-  readOfficialFeaturePage(slug, PUBLISHED_CMS_READ_OPTIONS),
-)
-
 /**
  * 获取单个 Feature 子页
  * @param slug 页面 slug
@@ -1941,7 +1938,8 @@ export async function getOfficialFeaturePage(
     () => readOfficialFeaturePage(slug, DRAFT_CMS_READ_OPTIONS),
     () =>
       readPublishedSnapshotOrSource(OFFICIAL_SNAPSHOT_KEYS.featurePage(slug), () =>
-        readPublishedOfficialFeaturePage(slug),
+        // 不缓存 null：未发布 slug 的负结果会让刚发布的子页持续 404。
+        readOfficialFeaturePage(slug, PUBLISHED_CMS_READ_OPTIONS),
       ),
   )
 }
@@ -2147,10 +2145,6 @@ async function readOfficialUseCasePage(
   }
 }
 
-const readPublishedOfficialUseCasePage = cachePublishedCmsRead('use-case-page', (slug: string) =>
-  readOfficialUseCasePage(slug, PUBLISHED_CMS_READ_OPTIONS),
-)
-
 /**
  * 获取单个 use case 页面
  * @param slug 页面 slug
@@ -2163,7 +2157,8 @@ export async function getOfficialUseCasePage(
     () => readOfficialUseCasePage(slug, DRAFT_CMS_READ_OPTIONS),
     () =>
       readPublishedSnapshotOrSource(OFFICIAL_SNAPSHOT_KEYS.casePage(slug), () =>
-        readPublishedOfficialUseCasePage(slug),
+        // 不缓存 null：未发布 slug 的负结果会让刚发布的子页持续 404。
+        readOfficialUseCasePage(slug, PUBLISHED_CMS_READ_OPTIONS),
       ),
   )
 }
@@ -2271,54 +2266,38 @@ export async function getOfficialBlogPosts(): Promise<OfficialBlogPostSummary[]>
 }
 
 /**
- * 获取 blog 详情
- * @param slug 文章 slug
- * @param readOptions Payload 读取参数
+ * 映射文章显式配置的关联文章。
+ * @param post 原始文档
+ * @returns 关联文章摘要
+ */
+function mapBlogRelatedPosts(post: BlogPost): OfficialBlogPostSummary[] {
+  return (post.relatedPosts ?? [])
+    .map((item) => (item && typeof item === 'object' ? mapBlogPostSummary(item as BlogPost) : null))
+    .filter((item): item is OfficialBlogPostSummary => Boolean(item))
+}
+
+/**
+ * 映射 blog 详情。
+ * @param post 原始文档
+ * @param relatedPosts 显式关联文章
+ * @param fallbackPool 未配置关联文章时的候选池
  * @returns 文章详情
  */
-async function readOfficialBlogPost(
-  slug: string,
-  readOptions: OfficialCmsReadOptions,
-): Promise<null | OfficialBlogPostView> {
-  const payload = await getPayloadClient()
-  const { docs } = await payload.find({
-    collection: 'blog-posts',
-    depth: 1,
-    limit: 1,
-    pagination: false,
-    where: {
-      slug: {
-        equals: slug,
-      },
-    },
-    ...readOptions,
-  })
-  const post = docs[0]
-
-  if (!post) {
-    return null
-  }
-
+function mapBlogPostView(
+  post: BlogPost,
+  relatedPosts: OfficialBlogPostSummary[],
+  fallbackPool: OfficialBlogPostSummary[],
+): null | OfficialBlogPostView {
   const summary = mapBlogPostSummary(post)
 
   if (!summary) {
     return null
   }
 
-  const relatedPosts = (post.relatedPosts ?? [])
-    .map((item) => (item && typeof item === 'object' ? mapBlogPostSummary(item as BlogPost) : null))
-    .filter((item): item is OfficialBlogPostSummary => Boolean(item))
-
-  const fallbackRelatedPosts =
+  const resolvedRelatedPosts =
     relatedPosts.length > 0
       ? relatedPosts
-      : (
-          await (readOptions === PUBLISHED_CMS_READ_OPTIONS
-            ? readPublishedOfficialBlogPosts()
-            : readOfficialBlogPosts(readOptions))
-        )
-          .filter((item) => item.slug !== slug)
-          .slice(0, 1)
+      : fallbackPool.filter((item) => item.slug !== summary.slug).slice(0, 1)
 
   return {
     ...summary,
@@ -2349,13 +2328,76 @@ async function readOfficialBlogPost(
         return { id: item?.id ?? `faq-${index}`, question, answerMarkdown }
       })
       .filter((item): item is OfficialBlogFaqItem => Boolean(item)),
-    relatedPosts: fallbackRelatedPosts,
+    relatedPosts: resolvedRelatedPosts,
   }
 }
 
-const readPublishedOfficialBlogPost = cachePublishedCmsRead('blog-post', (slug: string) =>
-  readOfficialBlogPost(slug, PUBLISHED_CMS_READ_OPTIONS),
-)
+/**
+ * 获取 blog 详情
+ * @param slug 文章 slug
+ * @param readOptions Payload 读取参数
+ * @returns 文章详情
+ */
+async function readOfficialBlogPost(
+  slug: string,
+  readOptions: OfficialCmsReadOptions,
+): Promise<null | OfficialBlogPostView> {
+  const payload = await getPayloadClient()
+  const { docs } = await payload.find({
+    collection: 'blog-posts',
+    depth: 1,
+    limit: 1,
+    pagination: false,
+    where: {
+      slug: {
+        equals: slug,
+      },
+    },
+    ...readOptions,
+  })
+  const post = docs[0]
+
+  if (!post) {
+    return null
+  }
+
+  const relatedPosts = mapBlogRelatedPosts(post)
+  const fallbackPool =
+    relatedPosts.length > 0
+      ? []
+      : readOptions === PUBLISHED_CMS_READ_OPTIONS
+        ? await readPublishedOfficialBlogPosts()
+        : await readOfficialBlogPosts(readOptions)
+
+  return mapBlogPostView(post, relatedPosts, fallbackPool)
+}
+
+/**
+ * 全量读取 blog 详情。
+ * 快照刷新用它替代逐篇查询，避免 100+ 次 D1 往返把刷新拖过 Worker 后台时限。
+ * @param readOptions Payload 读取参数
+ * @returns 文章详情列表
+ */
+async function readOfficialBlogPostViews(
+  readOptions: OfficialCmsReadOptions,
+): Promise<OfficialBlogPostView[]> {
+  const payload = await getPayloadClient()
+  const { docs } = await payload.find({
+    collection: 'blog-posts',
+    depth: 1,
+    limit: 1000,
+    pagination: false,
+    sort: '-publishedAt',
+    ...readOptions,
+  })
+  const summaries = docs
+    .map((post) => mapBlogPostSummary(post))
+    .filter((item): item is OfficialBlogPostSummary => Boolean(item))
+
+  return docs
+    .map((post) => mapBlogPostView(post, mapBlogRelatedPosts(post), summaries))
+    .filter((item): item is OfficialBlogPostView => Boolean(item))
+}
 
 /**
  * 获取 blog 详情
@@ -2367,7 +2409,9 @@ export async function getOfficialBlogPost(slug: string): Promise<null | Official
     () => readOfficialBlogPost(slug, DRAFT_CMS_READ_OPTIONS),
     () =>
       readPublishedSnapshotOrSource(OFFICIAL_SNAPSHOT_KEYS.blogPost(slug), () =>
-        readPublishedOfficialBlogPost(slug),
+        // 详情读取不再套 unstable_cache：未发布 slug 的 null 结果曾被缓存 5 分钟，
+        // 导致刚发布/刚改名的文章继续 404。发布态缓存由 R2 JSON 快照承担。
+        readOfficialBlogPost(slug, PUBLISHED_CMS_READ_OPTIONS),
       ),
   )
 }
@@ -2669,6 +2713,23 @@ function normalizeSnapshotRoutes(routes: string[]): string[] {
 }
 
 /**
+ * 计算快照内容版本。
+ * 仅基于内容而不是生成时间：内容未变化时，已有 HTML 快照仍然有效。
+ * @param entries 待写入的业务快照
+ * @returns SHA-256 十六进制版本
+ */
+async function createOfficialSnapshotRevision(
+  entries: Array<{ data: unknown; key: string }>,
+): Promise<string> {
+  const digest = await crypto.subtle.digest(
+    'SHA-256',
+    new TextEncoder().encode(JSON.stringify(entries)),
+  )
+
+  return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('')
+}
+
+/**
  * 从 Payload 生成全站 R2 JSON 快照。
  * 该函数是唯一需要批量读取 Payload/D1 的公开内容刷新入口。
  *
@@ -2716,6 +2777,7 @@ export async function refreshOfficialSiteSnapshots(
     strictFeatureNavItems,
     useCaseNavItems,
     blogPosts,
+    blogPostViews,
     friendlyLinks,
     faqPage,
     faqCategories,
@@ -2729,6 +2791,7 @@ export async function refreshOfficialSiteSnapshots(
     readOfficialFeatureNavItems({ includeFallback: false }, PUBLISHED_CMS_READ_OPTIONS),
     readOfficialUseCaseNavItems(PUBLISHED_CMS_READ_OPTIONS),
     readOfficialBlogPosts(PUBLISHED_CMS_READ_OPTIONS),
+    readOfficialBlogPostViews(PUBLISHED_CMS_READ_OPTIONS),
     readOfficialFriendlyLinks(PUBLISHED_CMS_READ_OPTIONS),
     readOfficialFaqPage(PUBLISHED_CMS_READ_OPTIONS),
     readOfficialFaqCategories(PUBLISHED_CMS_READ_OPTIONS),
@@ -2777,19 +2840,14 @@ export async function refreshOfficialSiteSnapshots(
     addSnapshot(OFFICIAL_SNAPSHOT_KEYS.casePage(page.slug), page)
   }
 
-  for (const item of blogPosts) {
-    const post = await readOfficialBlogPost(item.slug, PUBLISHED_CMS_READ_OPTIONS)
-
-    if (!post) {
-      continue
-    }
-
+  for (const post of blogPostViews) {
     routes.push(`/blog/${post.slug}`)
     addSnapshot(OFFICIAL_SNAPSHOT_KEYS.blogPost(post.slug), post)
   }
 
   const keys = snapshotEntries.map((entry) => entry.key)
   const nextKeySet = new Set(keys)
+  const revision = await createOfficialSnapshotRevision(snapshotEntries)
 
   await Promise.all(
     snapshotEntries.map((entry) => writeOfficialSnapshot(entry.key, entry.data, generatedAt)),
@@ -2818,6 +2876,8 @@ export async function refreshOfficialSiteSnapshots(
   }
 
   await writeOfficialSnapshotManifest(manifest)
+  // revision 与 manifest 必须在清除 dirty 前落盘：HTML 快照读取会用旧 revision 判定失效。
+  await writeOfficialSnapshotRevision(revision)
   await clearOfficialSnapshotDirty()
 
   return {

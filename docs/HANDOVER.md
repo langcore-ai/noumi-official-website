@@ -478,12 +478,13 @@ official-site-snapshots/
 ├── data/<business-key>.json       CMS JSON view model
 ├── html/<route>/index.html        公开页面 HTML
 ├── manifest.json                  当前 JSON keys、routes、数量与时间
+├── revision.json                  CMS 内容版本（HTML 快照一致性校验）
 ├── dirty.json                     内容变更标记
 ├── settings.json                  Admin 保存的 refreshSeconds
 └── refresh-lock.json              5 分钟刷新锁
 ```
 
-首页 HTML key 为 `official-site-snapshots/html/index/index.html`。
+首页 HTML key 为 `official-site-snapshots/html/index/index.html`。HTML 快照的 R2 custom metadata 记录写入时的 `revision`；读取时与 `revision.json` 不一致就删除并按当前内容重渲染，因此未及时重建的详情页不会继续显示旧图片或旧正文。
 
 同一个 bucket 还包含：
 
@@ -502,10 +503,11 @@ Snapshot/ViewModel 中的 `caseNavItems`、`casePage`、`casesPage` 都是 Use C
 
 1. Payload hook 写 `dirty.json`。
 2. Hook 在后台调用内部 refresh API。
-3. Refresh API 从 Payload 构建全部 JSON view model。
+3. Refresh API 从 Payload 构建全部 JSON view model；Blog 详情用一次批量查询，避免每篇一次 D1 往返。
 4. 写新 JSON、删除 manifest 中已不存在的旧 JSON key。
-5. 写新 manifest，清除 dirty。
-6. Worker 根据 API 返回的 routes 逐路由渲染 HTML 快照。
+5. 写新 manifest 与内容哈希 `revision.json`，清除 dirty。
+6. Worker 根据 API 返回的 routes 逐路由预渲染 HTML 快照，并写入当前 revision。
+7. 未在后台时限内重建的路由，首次访问时按 revision 判定旧 HTML 并重渲染回填。
 
 ### 12.3 定时刷新
 
@@ -548,9 +550,9 @@ curl -sS -X POST \
 ### 12.5 已知一致性边界
 
 - Refresh lock 是 R2 “先读后写”，不是原子锁，也没有 owner 校验。
-- JSON manifest/dirty 清理早于所有 HTML 路由重建完成，短时间内可能新旧 HTML 混用。
-- 删除动态内容会清理旧 JSON detail key，但没有自动删除对应旧 HTML key。
-- 单路由 HTML 重建异常可能影响后续路由回填。
+- 发布后的后台刷新受 Worker 后台时限约束；刷新超时会保留 dirty，Cron 会在后续轮次重试。JSON 刷新耗时已通过批量读取 Blog 详情压到更低。
+- 删除动态内容会清理旧 JSON detail key，但没有自动删除对应旧 HTML key；旧 HTML 通过 revision 判定失效后不会再被返回。
+- 单路由 HTML 预渲染异常只影响预热，访问时仍会按 revision 重渲染。
 - Worker 的 R2 dirty/read 错误没有全部统一降级，R2 故障可能阻断正常 OpenNext fallback。
 - HTML 快照会检查最多四个 `_next/static` CSS/JS 资产；资产不存在时跳过旧 HTML，减少 deploy 后旧 chunk 失效。
 

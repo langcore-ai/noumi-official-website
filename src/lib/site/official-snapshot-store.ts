@@ -364,6 +364,40 @@ export async function writeOfficialSnapshotManifest(
 }
 
 /**
+ * 读取快照内容版本。
+ * HTML 快照只有在写入时记录的内容版本与当前版本一致时才可复用。
+ * @returns 内容版本；不存在时返回 null
+ */
+export async function readOfficialSnapshotRevision(): Promise<null | string> {
+  const runtime = await getOfficialSnapshotRuntime()
+
+  if (!runtime) {
+    return null
+  }
+
+  const revision = await readJsonObject<{ revision?: unknown }>(
+    runtime.bucket,
+    toMetaObjectKey(runtime, 'revision'),
+  )
+
+  return typeof revision?.revision === 'string' && revision.revision ? revision.revision : null
+}
+
+/**
+ * 写入快照内容版本。
+ * @param revision 内容版本
+ */
+export async function writeOfficialSnapshotRevision(revision: string): Promise<void> {
+  const runtime = await getOfficialSnapshotRuntime()
+
+  if (!runtime) {
+    throw new Error('Official snapshot R2 runtime is unavailable.')
+  }
+
+  await writeJsonObject(runtime.bucket, toMetaObjectKey(runtime, 'revision'), { revision })
+}
+
+/**
  * 读取快照刷新设置。
  * @returns 刷新设置；未配置时返回 null
  */

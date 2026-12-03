@@ -50,21 +50,29 @@ function createMemoryCache(): MemoryCache {
 }
 
 /** 构造只带 D1 空查询与 R2 的 env。 */
-function createEnv(r2Get: (key: string) => Promise<unknown>): Env {
+function createEnv(
+  r2Get: (key: string) => Promise<unknown>,
+  r2Delete: (key: string) => Promise<void> = async () => undefined,
+): Env {
   return {
     D1: { prepare: () => ({ bind: () => ({ first: async (): Promise<null> => null }) }) },
-    R2: { get: r2Get },
+    R2: { delete: vi.fn(r2Delete), get: r2Get },
   } as unknown as Env
 }
 
 const SNAPSHOT_HTML = '<!doctype html><html><body>Cached snapshot</body></html>'
+const SNAPSHOT_REVISION = 'rev-1'
 
-/** 让 R2 只返回页面快照，dirty marker 不存在。 */
+/** 让 R2 返回当前版本的内容版本与页面快照，dirty marker 不存在。 */
 function r2WithSnapshot() {
   return vi.fn(async (key: string) => {
     if (key.endsWith('/dirty.json')) return null
+    if (key.endsWith('/revision.json')) {
+      return { json: async () => ({ revision: SNAPSHOT_REVISION }) }
+    }
     if (key.includes('/html/')) {
       return {
+        customMetadata: { revision: SNAPSHOT_REVISION },
         httpMetadata: { contentType: 'text/html; charset=utf-8' },
         text: async () => SNAPSHOT_HTML,
       }
@@ -98,7 +106,9 @@ describe('HTML snapshot edge cache', () => {
 
     expect(await response.text()).toContain('Cached snapshot')
     expect(memoryCache.put).toHaveBeenCalledTimes(1)
-    expect([...memoryCache.entries.keys()]).toEqual(['https://noumi.ai/about'])
+    expect([...memoryCache.entries.keys()]).toEqual([
+      `https://noumi.ai/about?__official_snapshot_revision=${SNAPSHOT_REVISION}`,
+    ])
   })
 
   it('serves the second request from cache without reading the R2 snapshot', async () => {
@@ -116,10 +126,37 @@ describe('HTML snapshot edge cache', () => {
 
     expect(await response.text()).toContain('Cached snapshot')
     expect(response.headers.get('x-official-snapshot')).toBe('hit')
-    expect(r2Get.mock.calls.map(([key]) => String(key))).toEqual([
+    expect(r2Get.mock.calls.map(([key]) => String(key)).sort()).toEqual([
       'official-site-snapshots/dirty.json',
+      'official-site-snapshots/revision.json',
     ])
     expect(openNext.fetch).not.toHaveBeenCalled()
+  })
+
+  it('drops a snapshot written under an older content revision', async () => {
+    openNext.fetch.mockResolvedValueOnce(new Response('Fresh SSR'))
+    const r2Get = vi.fn(async (key: string) => {
+      if (key.endsWith('/dirty.json')) return null
+      if (key.endsWith('/revision.json')) return { json: async () => ({ revision: 'rev-2' }) }
+      if (key.includes('/html/')) {
+        return {
+          customMetadata: { revision: 'rev-1' },
+          httpMetadata: { contentType: 'text/html; charset=utf-8' },
+          text: async () => SNAPSHOT_HTML,
+        }
+      }
+      return null
+    })
+    const r2Delete = vi.fn(async () => undefined)
+    const response = await worker.fetch(
+      new Request('https://noumi.ai/about'),
+      createEnv(r2Get, r2Delete),
+      createContext().ctx,
+    )
+
+    expect(await response.text()).toBe('Fresh SSR')
+    expect(r2Delete).toHaveBeenCalledWith('official-site-snapshots/html/about/index.html')
+    expect(memoryCache.put).not.toHaveBeenCalled()
   })
 
   it('drops the cached entry when the snapshot is marked dirty', async () => {
@@ -128,9 +165,13 @@ describe('HTML snapshot edge cache', () => {
     await Promise.all(tasks)
 
     openNext.fetch.mockResolvedValueOnce(new Response('Fresh SSR'))
-    const r2Get = vi.fn(async (key: string) =>
-      key.endsWith('/dirty.json') ? { text: async () => '{}' } : null,
-    )
+    const r2Get = vi.fn(async (key: string) => {
+      if (key.endsWith('/dirty.json')) return { text: async () => '{}' }
+      if (key.endsWith('/revision.json')) {
+        return { json: async () => ({ revision: SNAPSHOT_REVISION }) }
+      }
+      return null
+    })
     const response = await worker.fetch(
       new Request('https://noumi.ai/about'),
       createEnv(r2Get),

@@ -23,7 +23,9 @@ export function CompareContent({ html, isDetail }: { html: string; isDetail: boo
       id="main"
       ref={ref}
       className={isDetail ? 'ed-page' : 'ed-page ed-overview'}
-      dangerouslySetInnerHTML={{ __html: html }}
+      dangerouslySetInnerHTML={{
+        __html: html.replace(/<img\b(?![^>]*\bloading=)/g, '<img loading="lazy" decoding="async"'),
+      }}
     />
   )
 }

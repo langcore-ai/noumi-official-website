@@ -2,7 +2,9 @@ import { createManagedMetadata, getManagedJsonLd } from '@/lib/site/managed-sett
 import Link from 'next/link'
 
 import { StructuredData } from '@/components/site/StructuredData'
+import { BlogCoverVideo } from '@/components/site/blog/BlogCoverVideo'
 import { getOfficialBlogPosts } from '@/lib/site/official-cms'
+import { getVideoCover } from '@/lib/site/media-optimizations'
 import { BLOG_PAGE_JSON_LD, OFFICIAL_JSON_LD_PAGE_META } from '@/lib/site/json-ld'
 
 import { BlogTabs, blogCategorySlug } from './BlogTabs'
@@ -51,6 +53,7 @@ export default async function BlogIndexPage({
                 const isFeatured = post.slug === featuredSlug
                 const meta = [post.tags[0], post.publishedAt].filter(Boolean).join(' · ')
                 const excerpt = post.excerpt || post.lead
+                const coverVideo = getVideoCover(post.coverImage?.url)
 
                 return (
                   <li
@@ -60,13 +63,26 @@ export default async function BlogIndexPage({
                     key={post.slug}
                   >
                     <Link className="blog-entry-link" href={`/blog/${post.slug}`} prefetch={false}>
-                      {post.coverImage?.url ? (
+                      {coverVideo ? (
+                        <div className="blog-entry-media">
+                          <BlogCoverVideo
+                            src={coverVideo.mp4}
+                            poster={coverVideo.poster}
+                            width={coverVideo.width}
+                            height={coverVideo.height}
+                            label={post.coverImage?.alt || post.title}
+                          />
+                        </div>
+                      ) : post.coverImage?.url ? (
                         <div className="blog-entry-media">
                           <img
                             alt=""
                             fetchPriority={isFeatured ? 'high' : undefined}
                             loading={isFeatured ? 'eager' : 'lazy'}
+                            decoding="async"
                             src={post.coverImage.url}
+                            width={post.coverImage.width ?? undefined}
+                            height={post.coverImage.height ?? undefined}
                           />
                         </div>
                       ) : null}

@@ -84,13 +84,16 @@ describe('static asset cache headers', () => {
     expect(effectiveCacheControl('/assets/homepage/hero-static.NEWHASH.webp')).toBe(
       'public,max-age=31536000,immutable',
     )
+    expect(effectiveCacheControl('/assets/intro-video/noumi-se-film-1080.65434461d1.mp4')).toBe(
+      'public,max-age=31536000,immutable',
+    )
   })
 
   it('keeps a single Cache-Control on stable-name assets so the first max-age wins', () => {
     for (const pathname of [
       '/assets/fonts/font-0.woff2',
       '/assets/usecases-gallery/assets/cases/bpmn-lead-governance.png',
-      '/assets/intro-video/noumi-se-film-1080p.mp4',
+      '/assets/about/life/team.webp',
       '/assets/about/member-1.jpeg',
     ]) {
       const value = effectiveCacheControl(pathname)

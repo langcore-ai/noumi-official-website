@@ -251,6 +251,8 @@ export function OfficialHomeFooter({ menu }: { menu?: MenuSetting | null } = {})
               src={HOME_ASSETS.logo}
               width={30}
               height={30}
+              loading="lazy"
+              decoding="async"
             />
             <span className="brand__wordmark">Noumi.ai</span>
           </Link>
@@ -291,6 +293,8 @@ export function OfficialHomeFooter({ menu }: { menu?: MenuSetting | null } = {})
                   alt=""
                   width={16}
                   height={16}
+                  loading="lazy"
+                  decoding="async"
                 />
               </a>
             ))}

@@ -3,9 +3,15 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import content from './use-cases/content.json'
 import { initializeCaseLayout } from './use-cases/controller'
+import { LazyFilm } from './LazyFilm'
 import './use-cases/gallery.css'
 
 const cases = content.cases
+const withLazyImages = (html: string) =>
+  html
+    .replace(/<img\b(?![^>]*\bloading=)/g, '<img loading="lazy" decoding="async"')
+    // Reviewed preview screenshots ship as WebP siblings; avoid fetching the PNG twice.
+    .replace(/(src="\/assets\/se-use-cases\/assets\/previews\/[^"]+)\.(png|jpe?g)"/g, '$1.webp"')
 const caseFromLocation = () => {
   const id = Number(new URLSearchParams(window.location.search).get('case'))
   return cases.some((item) => item.id === id) ? id : 1
@@ -98,7 +104,7 @@ export function OfficialUseCasesGallery() {
   return (
     <div className="se-gallery" ref={gallery}>
       <div className="showcase-shell">
-        <div dangerouslySetInnerHTML={{ __html: content.header }} />
+        <div dangerouslySetInnerHTML={{ __html: withLazyImages(content.header) }} />
         <div className="showcase-stage" ref={stage}>
           <nav aria-label="Use cases" className="showcase-sidebar" ref={sidebar}>
             {cases.map((item) => (
@@ -132,22 +138,17 @@ export function OfficialUseCasesGallery() {
             ref={root}
             data-case={selected}
             aria-label={`Case ${selected}: ${entry.title}`}
-            dangerouslySetInnerHTML={{ __html: entry.html }}
+            dangerouslySetInnerHTML={{ __html: withLazyImages(entry.html) }}
           />
         </div>
         <section className="showcase-video" aria-labelledby="use-cases-video-title">
           <h2 id="use-cases-video-title">
             See how Noumi empowers your work across the sales cycle.
           </h2>
-          <video
-            aria-labelledby="use-cases-video-title"
-            controls
-            playsInline
-            preload="none"
-            poster="/assets/intro-video/noumi-se-film-poster-requirements.webp"
-          >
-            <source src="/assets/intro-video/noumi-se-film-1080p.mp4" type="video/mp4" />
-          </video>
+          <LazyFilm
+            ariaLabel="See how Noumi empowers your work across the sales cycle"
+            sizes="(max-width: 900px) calc(100vw - 40px), 920px"
+          />
         </section>
       </div>
     </div>

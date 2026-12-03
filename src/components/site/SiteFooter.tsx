@@ -31,6 +31,8 @@ export function SiteFooter(props: {
               height="40"
               src={OFFICIAL_LOGO_INVERTED}
               width="40"
+              loading="lazy"
+              decoding="async"
             />
             {siteNameText ? <span className="site-brand__wordmark">{siteNameText}</span> : null}
           </Link>

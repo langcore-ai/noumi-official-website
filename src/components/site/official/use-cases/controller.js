@@ -26,6 +26,21 @@ export function initializeCaseLayout(root, data) {
       },
     ]
   const basename = (output) => output.path.split('/').pop()
+  // Reviewed previews ship as WebP siblings; fall back to the original PNG/JPG.
+  const optimizedSrc = (src) => (src ? src.replace(/\.(png|jpe?g)(?=$|\?)/i, '.webp') : src)
+  const setImageSource = (image, src) => {
+    if (!src) return
+    const webp = optimizedSrc(src)
+    if (webp === src) {
+      image.src = src
+      return
+    }
+    image.onerror = () => {
+      image.onerror = null
+      image.src = src
+    }
+    image.src = webp
+  }
   const figures = () => [...rail.querySelectorAll('.preview-page')]
   const position = (i) => figures()[i].offsetLeft - figures()[0].offsetLeft
   const nearest = () =>
@@ -53,7 +68,7 @@ export function initializeCaseLayout(root, data) {
   function showModalPage(i) {
     modalPage = i
     const page = modalPages[i]
-    modalImage.src = page.full_src || page.src
+    setImageSource(modalImage, page.full_src || page.src)
     modalImage.alt = `PAGE ${page.page} · ${page.caption}`
     root.querySelector('#se-modal-caption').textContent = modalImage.alt
     modalPrev.hidden = modalNext.hidden = modalPages.length === 1
@@ -128,7 +143,7 @@ export function initializeCaseLayout(root, data) {
       mediaFrame = requestAnimationFrame(() => {
         if (disposed) return
         rail.querySelectorAll('img[data-preview-src]').forEach((image) => {
-          image.src = image.dataset.previewSrc
+          setImageSource(image, image.dataset.previewSrc)
           delete image.dataset.previewSrc
         })
       })

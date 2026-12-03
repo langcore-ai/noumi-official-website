@@ -1,0 +1,68 @@
+.lazy-film {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: inherit;
+  background:
+    radial-gradient(120% 140% at 18% 30%, #6c5ce7 0%, transparent 55%),
+    radial-gradient(120% 140% at 82% 70%, #2f80ed 0%, transparent 55%),
+    linear-gradient(135deg, #7b5cf0 0%, #3a7bf0 60%, #2fb5d6 100%);
+}
+
+.lazy-film > video {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #161715;
+}
+
+.lazy-film__poster {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lazy-film__placeholder {
+  position: absolute;
+  inset: 0;
+}
+
+.lazy-film__play {
+  position: absolute;
+  z-index: 3;
+  inset: 50% auto auto 50%;
+  display: grid;
+  place-items: center;
+  width: clamp(56px, 7vw, 80px);
+  aspect-ratio: 1;
+  border: 1px solid rgb(255 255 255 / 55%);
+  border-radius: 50%;
+  background: rgb(24 26 29 / 85%);
+  color: white;
+  cursor: pointer;
+  translate: -50% -50%;
+}
+
+.lazy-film__play::before {
+  content: '';
+  margin-inline-start: 4px;
+  border-block: 10px solid transparent;
+  border-inline-start: 16px solid currentColor;
+}
+
+.lazy-film__play:hover {
+  background: #181a1d;
+}
+
+.lazy-film__play:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}

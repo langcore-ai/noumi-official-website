@@ -35,3 +35,17 @@
 /assets/homepage/*
   ! Cache-Control
   Cache-Control: public,max-age=31536000,immutable
+
+# Generated AVIF/WebP variants, transcoded films, and blog cover loops are
+# content-addressed; never revalidate them.
+/assets/responsive/*
+  ! Cache-Control
+  Cache-Control: public,max-age=31536000,immutable
+
+/assets/intro-video/*
+  ! Cache-Control
+  Cache-Control: public,max-age=31536000,immutable
+
+/assets/blog/*
+  ! Cache-Control
+  Cache-Control: public,max-age=31536000,immutable

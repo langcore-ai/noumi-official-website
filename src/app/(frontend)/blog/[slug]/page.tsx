@@ -5,7 +5,9 @@ import { notFound } from 'next/navigation'
 
 import { OfficialContentSections } from '@/components/site/official/OfficialContentSections'
 import { OfficialRawHtml } from '@/components/site/official/OfficialRawHtml'
+import { BlogCoverVideo } from '@/components/site/blog/BlogCoverVideo'
 import { getOfficialBlogPost } from '@/lib/site/official-cms'
+import { getVideoCover } from '@/lib/site/media-optimizations'
 import { renderMarkdownToHtml } from '@/lib/site/markdown'
 
 import '../blog-shared.css'
@@ -69,6 +71,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   const meta = [post.tags[0], post.author, post.publishedAt, post.readingTime].filter(Boolean)
   const lead = post.lead || post.excerpt
+  const coverVideo = getVideoCover(post.coverImage?.url)
 
   return (
     <main className="noumi-blog blog-article">
@@ -82,7 +85,17 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           {meta.length > 0 ? <p className="blog-meta">{meta.join(' · ')}</p> : null}
         </header>
 
-        {post.coverImage?.url ? (
+        {coverVideo ? (
+          <figure className="blog-article-cover">
+            <BlogCoverVideo
+              src={coverVideo.mp4}
+              poster={coverVideo.poster}
+              width={coverVideo.width}
+              height={coverVideo.height}
+              label={post.coverImage?.alt || `${post.title} cover`}
+            />
+          </figure>
+        ) : post.coverImage?.url ? (
           <figure className="blog-article-cover">
             <img
               alt={post.coverImage.alt || `${post.title} cover`}
@@ -90,6 +103,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               src={post.coverImage.url}
               width={post.coverImage.width ?? undefined}
               height={post.coverImage.height ?? undefined}
+              decoding="async"
             />
           </figure>
         ) : null}

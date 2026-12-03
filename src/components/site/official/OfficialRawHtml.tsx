@@ -424,6 +424,11 @@ export function OfficialRawHtml(props: { html: string }) {
     }
   }, [prepared.scripts, router])
 
+  const markup = prepared.markup.replace(
+    /<img\b(?![^>]*\bloading=)/g,
+    '<img loading="lazy" decoding="async"',
+  )
+
   return (
     <>
       {prepared.structuredDataScripts.map((script, index) => (
@@ -435,7 +440,7 @@ export function OfficialRawHtml(props: { html: string }) {
       ))}
       <main
         className={RAW_HTML_CONTAINER_CLASS}
-        dangerouslySetInnerHTML={{ __html: prepared.markup }}
+        dangerouslySetInnerHTML={{ __html: markup }}
         ref={containerRef}
       />
     </>

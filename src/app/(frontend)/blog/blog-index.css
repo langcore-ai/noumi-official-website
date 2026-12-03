@@ -75,7 +75,8 @@
   background: var(--blog-surface);
 }
 
-.blog-entry-media img {
+.blog-entry-media img,
+.blog-entry-media video {
   display: block;
   width: 100%;
   height: 100%;
@@ -143,7 +144,8 @@
   border-radius: clamp(12px, 2vw, 24px);
 }
 
-.blog-catalog[data-filtered='false'] .blog-entry[data-featured] .blog-entry-media img {
+.blog-catalog[data-filtered='false'] .blog-entry[data-featured] .blog-entry-media img,
+.blog-catalog[data-filtered='false'] .blog-entry[data-featured] .blog-entry-media video {
   object-fit: contain;
 }
 

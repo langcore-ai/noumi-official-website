@@ -6,8 +6,10 @@ export type VideoCover = {
 }
 
 /**
- * CMS GIF covers that were transcoded to short muted MP4 loops.
- * Regenerate with tooling/media/optimize-video-covers.sh when a new GIF is uploaded.
+ * CMS GIF covers transcoded to short muted MP4 loops.
+ * Regenerate offline with ffmpeg, then update this map and the poster:
+ * ffmpeg -i demo.gif -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p -an
+ *   -movflags +faststart demo.mp4
  */
 export const VIDEO_COVER_BY_URL: Record<string, VideoCover> = {
   '/api/media/file/noumi-telegram-integration-telegram-demo.gif': {

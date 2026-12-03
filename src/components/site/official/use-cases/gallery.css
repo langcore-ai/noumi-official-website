@@ -2144,11 +2144,6 @@ body:has(.se-gallery dialog:modal) {
   text-wrap: balance;
 }
 
-.se-gallery .showcase-video video {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: contain;
+.se-gallery .showcase-video .lazy-film {
   border-radius: clamp(12px, 2vw, 20px);
-  background: #161715;
 }

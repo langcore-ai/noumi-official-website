@@ -1,4 +1,5 @@
 import { OFFICIAL_LOGO, OFFICIAL_SITE_URL } from '@/lib/site/official-site'
+import { INTRO_VIDEO_DESKTOP_PATH, INTRO_VIDEO_POSTER_PATH } from '@/lib/site/intro-video'
 
 /** 结构化数据可序列化对象。 */
 export type JsonLdObject = Record<string, unknown>
@@ -175,8 +176,8 @@ export const HOME_INTRO_VIDEO_JSON_LD = {
   description:
     'Meet Noumi: a secure AI workspace for Business & Solutions professionals. It helps you turn requirements into a more compelling solution, with less rework and fewer gaps.',
   uploadDate: '2026-10-19',
-  thumbnailUrl: `${OFFICIAL_SITE_URL}/assets/intro-video/noumi-se-film-poster-requirements.webp`,
-  contentUrl: `${OFFICIAL_SITE_URL}/assets/intro-video/noumi-se-film-1080p.mp4`,
+  thumbnailUrl: `${OFFICIAL_SITE_URL}${INTRO_VIDEO_POSTER_PATH}`,
+  contentUrl: `${OFFICIAL_SITE_URL}${INTRO_VIDEO_DESKTOP_PATH}`,
   duration: 'PT2M13S',
   publisher: {
     '@type': 'Organization',

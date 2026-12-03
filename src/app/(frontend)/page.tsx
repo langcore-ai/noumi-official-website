@@ -8,6 +8,8 @@ import { OfficialSecurityVisual } from '@/components/site/official/OfficialSecur
 import { HomeUseCasesGallery } from '@/components/site/official/home-usecases/HomeUseCasesGallery'
 import { StructuredData } from '@/components/site/StructuredData'
 import { HOME_ASSETS } from '@/lib/site/homepage-assets'
+import { INTRO_VIDEO_POSTER_PATH } from '@/lib/site/intro-video'
+import { getResponsiveImage } from '@/lib/site/responsive-images'
 import { HOME_INTRO_VIDEO_JSON_LD, HOME_JSON_LD } from '@/lib/site/json-ld'
 import {
   OFFICIAL_PRODUCT_AUTH_TARGET_PATH,
@@ -153,6 +155,6 @@ export function generateMetadata() {
     title: 'Personal AI workspace built for Business & Solutions professionals | Noumi.ai',
     description:
       'Noumi works like a real colleague — understanding context, managing tasks, and delivering results without constant prompting.',
-    image: '/assets/intro-video/noumi-se-film-poster-requirements.webp',
+    image: getResponsiveImage(INTRO_VIDEO_POSTER_PATH)?.fallback ?? INTRO_VIDEO_POSTER_PATH,
   })
 }

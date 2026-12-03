@@ -1,0 +1,212 @@
+{
+  "/assets/about/life/team.webp": {
+    "width": 1600,
+    "height": 1200,
+    "avif": "/assets/responsive/da53e8f3b2-240.avif 240w, /assets/responsive/87b2abf368-480.avif 480w, /assets/responsive/60011744e5-720.avif 720w, /assets/responsive/61ecc22693-1200.avif 1200w",
+    "webp": "/assets/responsive/da53e8f3b2-240.webp 240w, /assets/responsive/87b2abf368-480.webp 480w, /assets/responsive/60011744e5-720.webp 720w, /assets/responsive/61ecc22693-1200.webp 1200w",
+    "fallback": "/assets/responsive/61ecc22693-1200.webp"
+  },
+  "/assets/about/life/textures.webp": {
+    "width": 900,
+    "height": 1200,
+    "avif": "/assets/responsive/b990d8a222-240.avif 240w, /assets/responsive/19b37a7333-480.avif 480w, /assets/responsive/debb0f679e-720.avif 720w",
+    "webp": "/assets/responsive/b990d8a222-240.webp 240w, /assets/responsive/19b37a7333-480.webp 480w, /assets/responsive/debb0f679e-720.webp 720w",
+    "fallback": "/assets/responsive/debb0f679e-720.webp"
+  },
+  "/assets/about/life/office.webp": {
+    "width": 900,
+    "height": 1200,
+    "avif": "/assets/responsive/8dfc68f2ff-240.avif 240w, /assets/responsive/cc88e99713-480.avif 480w, /assets/responsive/eb82e730f8-720.avif 720w",
+    "webp": "/assets/responsive/8dfc68f2ff-240.webp 240w, /assets/responsive/cc88e99713-480.webp 480w, /assets/responsive/eb82e730f8-720.webp 720w",
+    "fallback": "/assets/responsive/eb82e730f8-720.webp"
+  },
+  "/assets/about/life/birthday.webp": {
+    "width": 900,
+    "height": 1200,
+    "avif": "/assets/responsive/df94f409d7-240.avif 240w, /assets/responsive/0427ee3a5b-480.avif 480w, /assets/responsive/0a1e426da0-720.avif 720w",
+    "webp": "/assets/responsive/df94f409d7-240.webp 240w, /assets/responsive/0427ee3a5b-480.webp 480w, /assets/responsive/0a1e426da0-720.webp 720w",
+    "fallback": "/assets/responsive/0a1e426da0-720.webp"
+  },
+  "/assets/about/life/selfie.webp": {
+    "width": 900,
+    "height": 1200,
+    "avif": "/assets/responsive/1418ae882b-240.avif 240w, /assets/responsive/15bde9075a-480.avif 480w, /assets/responsive/505d77c0c7-720.avif 720w",
+    "webp": "/assets/responsive/1418ae882b-240.webp 240w, /assets/responsive/15bde9075a-480.webp 480w, /assets/responsive/505d77c0c7-720.webp 720w",
+    "fallback": "/assets/responsive/505d77c0c7-720.webp"
+  },
+  "/assets/about/life/office-group-selfie.webp": {
+    "width": 1200,
+    "height": 725,
+    "avif": "/assets/responsive/3babfcb304-240.avif 240w, /assets/responsive/bb571680d8-480.avif 480w, /assets/responsive/24099e1c0e-720.avif 720w, /assets/responsive/7e1befcec5-1200.avif 1200w",
+    "webp": "/assets/responsive/3babfcb304-240.webp 240w, /assets/responsive/bb571680d8-480.webp 480w, /assets/responsive/24099e1c0e-720.webp 720w, /assets/responsive/7e1befcec5-1200.webp 1200w",
+    "fallback": "/assets/responsive/7e1befcec5-1200.webp"
+  },
+  "/assets/about/life/dinner.webp": {
+    "width": 900,
+    "height": 675,
+    "avif": "/assets/responsive/7c45cc885d-240.avif 240w, /assets/responsive/2ecf3dbd32-480.avif 480w, /assets/responsive/326b364c3e-720.avif 720w",
+    "webp": "/assets/responsive/7c45cc885d-240.webp 240w, /assets/responsive/2ecf3dbd32-480.webp 480w, /assets/responsive/326b364c3e-720.webp 720w",
+    "fallback": "/assets/responsive/326b364c3e-720.webp"
+  },
+  "/assets/about/life/work.webp": {
+    "width": 900,
+    "height": 703,
+    "avif": "/assets/responsive/40a3d82aff-240.avif 240w, /assets/responsive/8752769db4-480.avif 480w, /assets/responsive/1b03c8ea8f-720.avif 720w",
+    "webp": "/assets/responsive/40a3d82aff-240.webp 240w, /assets/responsive/8752769db4-480.webp 480w, /assets/responsive/1b03c8ea8f-720.webp 720w",
+    "fallback": "/assets/responsive/1b03c8ea8f-720.webp"
+  },
+  "/assets/about/life/dog.webp": {
+    "width": 900,
+    "height": 1200,
+    "avif": "/assets/responsive/fc87d8e20d-240.avif 240w, /assets/responsive/17c6d0b258-480.avif 480w, /assets/responsive/6e4b68e283-720.avif 720w",
+    "webp": "/assets/responsive/fc87d8e20d-240.webp 240w, /assets/responsive/17c6d0b258-480.webp 480w, /assets/responsive/6e4b68e283-720.webp 720w",
+    "fallback": "/assets/responsive/6e4b68e283-720.webp"
+  },
+  "/assets/about/life/grey-cat.webp": {
+    "width": 900,
+    "height": 1129,
+    "avif": "/assets/responsive/f173649e6a-240.avif 240w, /assets/responsive/d8e2d7edff-480.avif 480w, /assets/responsive/6782e7bd75-720.avif 720w",
+    "webp": "/assets/responsive/f173649e6a-240.webp 240w, /assets/responsive/d8e2d7edff-480.webp 480w, /assets/responsive/6782e7bd75-720.webp 720w",
+    "fallback": "/assets/responsive/6782e7bd75-720.webp"
+  },
+  "/assets/about/life/orange-cat.webp": {
+    "width": 900,
+    "height": 984,
+    "avif": "/assets/responsive/5ead29d564-240.avif 240w, /assets/responsive/e61806325d-480.avif 480w, /assets/responsive/ebb75d4dee-720.avif 720w",
+    "webp": "/assets/responsive/5ead29d564-240.webp 240w, /assets/responsive/e61806325d-480.webp 480w, /assets/responsive/ebb75d4dee-720.webp 720w",
+    "fallback": "/assets/responsive/ebb75d4dee-720.webp"
+  },
+  "/assets/about/features/accuracy.webp": {
+    "width": 1600,
+    "height": 900,
+    "avif": "/assets/responsive/5dc4d27803-480.avif 480w, /assets/responsive/cfc6b0a7a6-800.avif 800w, /assets/responsive/beef0be2c1-1200.avif 1200w",
+    "webp": "/assets/responsive/5dc4d27803-480.webp 480w, /assets/responsive/cfc6b0a7a6-800.webp 800w, /assets/responsive/beef0be2c1-1200.webp 1200w",
+    "fallback": "/assets/responsive/beef0be2c1-1200.webp"
+  },
+  "/assets/about/features/knowledge-base.webp": {
+    "width": 1600,
+    "height": 900,
+    "avif": "/assets/responsive/8378541cf3-480.avif 480w, /assets/responsive/8b33a840b7-800.avif 800w, /assets/responsive/062306e6d6-1200.avif 1200w",
+    "webp": "/assets/responsive/8378541cf3-480.webp 480w, /assets/responsive/8b33a840b7-800.webp 800w, /assets/responsive/062306e6d6-1200.webp 1200w",
+    "fallback": "/assets/responsive/062306e6d6-1200.webp"
+  },
+  "/assets/about/features/deliverables.webp": {
+    "width": 1600,
+    "height": 900,
+    "avif": "/assets/responsive/344538e2b5-480.avif 480w, /assets/responsive/67785be3be-800.avif 800w, /assets/responsive/6eba97cf92-1200.avif 1200w",
+    "webp": "/assets/responsive/344538e2b5-480.webp 480w, /assets/responsive/67785be3be-800.webp 800w, /assets/responsive/6eba97cf92-1200.webp 1200w",
+    "fallback": "/assets/responsive/6eba97cf92-1200.webp"
+  },
+  "/assets/about/features/skills.webp": {
+    "width": 1600,
+    "height": 900,
+    "avif": "/assets/responsive/b9b009ecd5-480.avif 480w, /assets/responsive/4eef37694e-800.avif 800w, /assets/responsive/b12c7c957a-1200.avif 1200w",
+    "webp": "/assets/responsive/b9b009ecd5-480.webp 480w, /assets/responsive/4eef37694e-800.webp 800w, /assets/responsive/b12c7c957a-1200.webp 1200w",
+    "fallback": "/assets/responsive/b12c7c957a-1200.webp"
+  },
+  "/assets/about/crew/abel-zhai.webp": {
+    "width": 900,
+    "height": 675,
+    "avif": "/assets/responsive/cee5520224-120.avif 120w, /assets/responsive/3ad4e4fe5f-240.avif 240w, /assets/responsive/a95ad880b9-360.avif 360w",
+    "webp": "/assets/responsive/cee5520224-120.webp 120w, /assets/responsive/3ad4e4fe5f-240.webp 240w, /assets/responsive/a95ad880b9-360.webp 360w",
+    "fallback": "/assets/responsive/a95ad880b9-360.webp"
+  },
+  "/assets/about/crew/arnold-hu.webp": {
+    "width": 900,
+    "height": 675,
+    "avif": "/assets/responsive/2d0ac16e71-120.avif 120w, /assets/responsive/3946aa0fea-240.avif 240w, /assets/responsive/0edec168a8-360.avif 360w",
+    "webp": "/assets/responsive/2d0ac16e71-120.webp 120w, /assets/responsive/3946aa0fea-240.webp 240w, /assets/responsive/0edec168a8-360.webp 360w",
+    "fallback": "/assets/responsive/0edec168a8-360.webp"
+  },
+  "/assets/about/crew/billy-chi.webp": {
+    "width": 900,
+    "height": 675,
+    "avif": "/assets/responsive/dc9d6472dd-120.avif 120w, /assets/responsive/4297722f5c-240.avif 240w, /assets/responsive/b2e899091f-360.avif 360w",
+    "webp": "/assets/responsive/dc9d6472dd-120.webp 120w, /assets/responsive/4297722f5c-240.webp 240w, /assets/responsive/b2e899091f-360.webp 360w",
+    "fallback": "/assets/responsive/b2e899091f-360.webp"
+  },
+  "/assets/about/crew/chunk-liao.webp": {
+    "width": 900,
+    "height": 675,
+    "avif": "/assets/responsive/6d95113c42-120.avif 120w, /assets/responsive/ab94295fac-240.avif 240w, /assets/responsive/ffe93a280b-360.avif 360w",
+    "webp": "/assets/responsive/6d95113c42-120.webp 120w, /assets/responsive/ab94295fac-240.webp 240w, /assets/responsive/ffe93a280b-360.webp 360w",
+    "fallback": "/assets/responsive/ffe93a280b-360.webp"
+  },
+  "/assets/about/crew/grit-zhao.webp": {
+    "width": 900,
+    "height": 675,
+    "avif": "/assets/responsive/09d3109b1f-120.avif 120w, /assets/responsive/022d5c0a96-240.avif 240w, /assets/responsive/2e73651206-360.avif 360w",
+    "webp": "/assets/responsive/09d3109b1f-120.webp 120w, /assets/responsive/022d5c0a96-240.webp 240w, /assets/responsive/2e73651206-360.webp 360w",
+    "fallback": "/assets/responsive/2e73651206-360.webp"
+  },
+  "/assets/about/crew/huiling-pan.webp": {
+    "width": 900,
+    "height": 675,
+    "avif": "/assets/responsive/cea83b99b4-120.avif 120w, /assets/responsive/1499dbff15-240.avif 240w, /assets/responsive/596c2b7cd4-360.avif 360w",
+    "webp": "/assets/responsive/cea83b99b4-120.webp 120w, /assets/responsive/1499dbff15-240.webp 240w, /assets/responsive/596c2b7cd4-360.webp 360w",
+    "fallback": "/assets/responsive/596c2b7cd4-360.webp"
+  },
+  "/assets/about/crew/kun-jiang.webp": {
+    "width": 900,
+    "height": 675,
+    "avif": "/assets/responsive/f6aa13939b-120.avif 120w, /assets/responsive/a1906385c5-240.avif 240w, /assets/responsive/dddc02c934-360.avif 360w",
+    "webp": "/assets/responsive/f6aa13939b-120.webp 120w, /assets/responsive/a1906385c5-240.webp 240w, /assets/responsive/dddc02c934-360.webp 360w",
+    "fallback": "/assets/responsive/dddc02c934-360.webp"
+  },
+  "/assets/about/crew/ruini-zhang.webp": {
+    "width": 900,
+    "height": 675,
+    "avif": "/assets/responsive/ef0d55b9ae-120.avif 120w, /assets/responsive/9da8ea1129-240.avif 240w, /assets/responsive/e28869372b-360.avif 360w",
+    "webp": "/assets/responsive/ef0d55b9ae-120.webp 120w, /assets/responsive/9da8ea1129-240.webp 240w, /assets/responsive/e28869372b-360.webp 360w",
+    "fallback": "/assets/responsive/e28869372b-360.webp"
+  },
+  "/assets/about/crew/tao-yang.webp": {
+    "width": 900,
+    "height": 675,
+    "avif": "/assets/responsive/d7d1ccc907-120.avif 120w, /assets/responsive/8ad4c8839a-240.avif 240w, /assets/responsive/b4d1555549-360.avif 360w",
+    "webp": "/assets/responsive/d7d1ccc907-120.webp 120w, /assets/responsive/8ad4c8839a-240.webp 240w, /assets/responsive/b4d1555549-360.webp 360w",
+    "fallback": "/assets/responsive/b4d1555549-360.webp"
+  },
+  "/assets/usecases-gallery/assets/cases/BApackage-BRD.jpg": {
+    "width": 1428,
+    "height": 1472,
+    "avif": "/assets/responsive/5cae8db41d-480.avif 480w, /assets/responsive/cd9d9c5352-800.avif 800w, /assets/responsive/0678d3fc6f-1200.avif 1200w",
+    "webp": "/assets/responsive/5cae8db41d-480.webp 480w, /assets/responsive/cd9d9c5352-800.webp 800w, /assets/responsive/0678d3fc6f-1200.webp 1200w",
+    "fallback": "/assets/responsive/0678d3fc6f-1200.webp"
+  },
+  "/assets/usecases-gallery/assets/cases/BApackage-Requirements-Clarification.jpg": {
+    "width": 1426,
+    "height": 1470,
+    "avif": "/assets/responsive/3a1f5d120e-480.avif 480w, /assets/responsive/98d0e1587b-800.avif 800w, /assets/responsive/80bd87edc9-1200.avif 1200w",
+    "webp": "/assets/responsive/3a1f5d120e-480.webp 480w, /assets/responsive/98d0e1587b-800.webp 800w, /assets/responsive/80bd87edc9-1200.webp 1200w",
+    "fallback": "/assets/responsive/80bd87edc9-1200.webp"
+  },
+  "/assets/usecases-gallery/assets/cases/BApackage-FRD.jpg": {
+    "width": 1428,
+    "height": 1462,
+    "avif": "/assets/responsive/89dd4e3ee1-480.avif 480w, /assets/responsive/eb64763410-800.avif 800w, /assets/responsive/c8a0b17af4-1200.avif 1200w",
+    "webp": "/assets/responsive/89dd4e3ee1-480.webp 480w, /assets/responsive/eb64763410-800.webp 800w, /assets/responsive/c8a0b17af4-1200.webp 1200w",
+    "fallback": "/assets/responsive/c8a0b17af4-1200.webp"
+  },
+  "/assets/usecases-gallery/assets/files/current-process.jpg": {
+    "width": 1024,
+    "height": 1536,
+    "avif": "/assets/responsive/038cf456e7-240.avif 240w, /assets/responsive/715524c864-480.avif 480w, /assets/responsive/64591a77d4-800.avif 800w",
+    "webp": "/assets/responsive/038cf456e7-240.webp 240w, /assets/responsive/715524c864-480.webp 480w, /assets/responsive/64591a77d4-800.webp 800w",
+    "fallback": "/assets/responsive/64591a77d4-800.webp"
+  },
+  "/assets/se-use-cases/assets/previews/case01-case06-versions/initial-questions.png": {
+    "width": 2112,
+    "height": 876,
+    "avif": "/assets/responsive/b931eeb984-480.avif 480w, /assets/responsive/9343fa54dd-960.avif 960w, /assets/responsive/2a833bcef1-1440.avif 1440w",
+    "webp": "/assets/responsive/b931eeb984-480.webp 480w, /assets/responsive/9343fa54dd-960.webp 960w, /assets/responsive/2a833bcef1-1440.webp 1440w",
+    "fallback": "/assets/responsive/2a833bcef1-1440.webp"
+  },
+  "/assets/intro-video/noumi-se-film-poster-requirements.webp": {
+    "width": 2880,
+    "height": 1620,
+    "avif": "/assets/responsive/29db1f4a8a-480.avif 480w, /assets/responsive/6877a21135-960.avif 960w, /assets/responsive/70c3f7cd16-1440.avif 1440w, /assets/responsive/3fac9116a5-1920.avif 1920w",
+    "webp": "/assets/responsive/29db1f4a8a-480.webp 480w, /assets/responsive/6877a21135-960.webp 960w, /assets/responsive/70c3f7cd16-1440.webp 1440w, /assets/responsive/3fac9116a5-1920.webp 1920w",
+    "fallback": "/assets/responsive/3fac9116a5-1920.webp"
+  }
+}

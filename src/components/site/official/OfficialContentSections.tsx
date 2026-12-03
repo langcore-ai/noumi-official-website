@@ -30,6 +30,8 @@ export function OfficialContentSections(props: {
                   <img
                     alt={section.alt || section.title || section.caption || 'Content section image'}
                     src={section.image.url}
+                    loading="lazy"
+                    decoding="async"
                   />
                 ) : null}
                 {section.caption ? <figcaption>{section.caption}</figcaption> : null}
@@ -66,7 +68,10 @@ export function OfficialContentSections(props: {
               ) : null}
               {section.description ? <p className="reveal d1">{section.description}</p> : null}
               {section.primaryCta ? (
-                <Link className="btn-cream official-cta-button reveal d2" href={section.primaryCta.href}>
+                <Link
+                  className="btn-cream official-cta-button reveal d2"
+                  href={section.primaryCta.href}
+                >
                   {section.primaryCta.label}
                 </Link>
               ) : null}
@@ -81,7 +86,9 @@ export function OfficialContentSections(props: {
           >
             {section.label ? <span className="sec-label">{section.label}</span> : null}
             {section.title ? <h2 className="official-section-title">{section.title}</h2> : null}
-            {section.description ? <p className="official-section-description">{section.description}</p> : null}
+            {section.description ? (
+              <p className="official-section-description">{section.description}</p>
+            ) : null}
             <div className={section.style === 'panel' ? 'official-richtext-panel' : undefined}>
               {section.paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>

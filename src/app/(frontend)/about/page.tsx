@@ -1,5 +1,6 @@
 import { createManagedMetadata, getManagedJsonLd } from '@/lib/site/managed-settings'
 import { getOfficialAboutPage } from '@/lib/site/official-cms'
+import { ResponsivePicture } from '@/components/site/official/ResponsivePicture'
 import { StructuredData } from '@/components/site/StructuredData'
 import { ABOUT_PAGE_JSON_LD } from '@/lib/site/json-ld'
 import type { AboutPage as AboutContent } from '@/payload-types'
@@ -77,13 +78,18 @@ function Album({ photos }: { photos: AboutContent['photos'] }) {
         className={`${styles.photo} ${slot ? styles[slot] : styles.extraPhoto}`}
         key={photo.id || photo.src}
       >
-        <img
-          src={safeURL(photo.src)}
+        <ResponsivePicture
+          src={safeURL(photo.src)!}
           alt={photo.alt}
+          sizes={
+            slot === 'teamPhoto'
+              ? '(max-width: 600px) 92vw, 380px'
+              : slot === 'selfie'
+                ? '(max-width: 600px) 30vw, 121px'
+                : '(max-width: 600px) 32vw, 180px'
+          }
           loading={[0, 1, 8].includes(index) ? 'eager' : 'lazy'}
-          fetchPriority={index === 1 ? 'high' : 'auto'}
-          width={index === 8 ? 900 : 1200}
-          height={index === 8 ? 1200 : 900}
+          fetchPriority={index === 0 ? 'high' : 'auto'}
           style={{
             objectPosition: /^\d{1,3}% \d{1,3}%$/.test(photo.focus || '')
               ? photo.focus!
@@ -135,11 +141,10 @@ export default async function AboutPage() {
                 rel="noopener noreferrer"
                 aria-label={`${label} — view full image (opens in a new tab)`}
               >
-                <img
+                <ResponsivePicture
                   src={`/assets/about/features/${file}.webp`}
                   alt={label}
-                  width={1600}
-                  height={900}
+                  sizes="(max-width: 600px) 90vw, (max-width: 900px) 45vw, 420px"
                   loading="lazy"
                 />
               </a>
@@ -186,10 +191,11 @@ export default async function AboutPage() {
           <div className={styles.teamStory}>
             <div className={styles.portraits}>
               {leaders.map((person) => (
-                <img
+                <ResponsivePicture
                   key={person.id || person.name}
-                  src={safeURL(person.portraitSrc)}
+                  src={safeURL(person.portraitSrc)!}
                   alt={person.name}
+                  sizes="120px"
                   width={120}
                   height={120}
                   loading="lazy"

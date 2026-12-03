@@ -1,16 +1,10 @@
 'use client'
 
 import Link from 'next/link'
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-  type ReactNode,
-} from 'react'
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 
 import content from './content.json'
+import { ResponsivePicture } from '../ResponsivePicture'
 import './gallery.css'
 
 const ASSET_BASE = '/assets/usecases-gallery/assets'
@@ -107,12 +101,14 @@ function linkifyLine(rawLine: string, folderRefRe: RegExp | null) {
   if (folderRefRe) {
     escaped = escaped.replace(
       folderRefRe,
-      (match) => `<span class="msg-file-ref"><span class="msg-file-ref-icon">📁</span>${match}</span>`,
+      (match) =>
+        `<span class="msg-file-ref"><span class="msg-file-ref-icon">📁</span>${match}</span>`,
     )
   }
   escaped = escaped.replace(
     FILE_REF_RE,
-    (match) => `<span class="msg-file-ref"><span class="msg-file-ref-icon">📄</span>${match}</span>`,
+    (match) =>
+      `<span class="msg-file-ref"><span class="msg-file-ref-icon">📄</span>${match}</span>`,
   )
   escaped = escaped.replace(EMAIL_RE, (match) => `<a href="mailto:${match}">${match}</a>`)
   escaped = escaped.replace(
@@ -256,9 +252,11 @@ function MediaBlock({
         }
       }}
     >
-      <img
+      <ResponsivePicture
         src={src}
         alt={alt}
+        sizes="(max-width: 780px) 80vw, 360px"
+        loading="lazy"
         onLoad={(event) => {
           const ratio = event.currentTarget.naturalWidth / event.currentTarget.naturalHeight
           setShape(ratio >= 2 ? 'wide' : ratio <= 0.5 ? 'tall' : 'done')
@@ -289,7 +287,10 @@ function MediaRow({
   const go = (delta: number) => {
     const total = list.length
     current.current = (current.current + delta + total) % total
-    row.current?.scrollTo({ left: blocks.current[current.current]?.offsetLeft ?? 0, behavior: 'smooth' })
+    row.current?.scrollTo({
+      left: blocks.current[current.current]?.offsetLeft ?? 0,
+      behavior: 'smooth',
+    })
   }
 
   const sync = () => {
@@ -402,7 +403,12 @@ function ArtifactsPanel({ item }: { item: GalleryCase }) {
                       className="ac-connector-logo ac-connector-logo-img"
                       style={{ background: icon.bg }}
                     >
-                      <img src={`${ASSET_BASE}/${icon.src}`} alt="" />
+                      <img
+                        src={`${ASSET_BASE}/${icon.src}`}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      />
                     </span>
                   ) : (
                     <span
@@ -455,7 +461,11 @@ function InputAttachments({
                 }
               }}
             >
-              {src ? <img src={src} alt={name} loading="lazy" /> : <span className="thumb-placeholder" />}
+              {src ? (
+                <img src={src} alt={name} loading="lazy" />
+              ) : (
+                <span className="thumb-placeholder" />
+              )}
               <span>{name}</span>
             </div>
           )
@@ -799,9 +809,7 @@ export function HomeUseCasesGallery() {
   useEffect(() => {
     const host = measure.current
     if (!host) return
-    const widths = Array.from(host.children).map(
-      (child) => child.getBoundingClientRect().width,
-    )
+    const widths = Array.from(host.children).map((child) => child.getBoundingClientRect().width)
     let first = 0
     let second = 0
     const split: number[] = []
@@ -863,7 +871,8 @@ export function HomeUseCasesGallery() {
   )
 
   // Alternate before measurement so the two-row shell stays stable.
-  const split = rowSplit.length === cases.length ? rowSplit : cases.map((_, index) => (index % 2) + 1)
+  const split =
+    rowSplit.length === cases.length ? rowSplit : cases.map((_, index) => (index % 2) + 1)
   const rows: ReactNode[] = [1, 2].map((row) => (
     <div className={`sidebar-row sidebar-row-${row}`} key={row}>
       {cases.map((item, index) =>
@@ -964,7 +973,7 @@ export function HomeUseCasesGallery() {
             ref={closeButton}
             onClick={closeLightbox}
           />
-          <img className="lightbox-img" src={lightbox.src} alt={lightbox.alt} />
+          <img className="lightbox-img" src={lightbox.src} alt={lightbox.alt} decoding="async" />
         </div>
       )}
     </div>

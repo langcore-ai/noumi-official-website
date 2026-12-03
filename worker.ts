@@ -3,7 +3,7 @@ import openNextWorker from './.open-next/worker.js'
 import { resolveManagedRedirect } from './src/lib/site/managed-routing'
 import { allowsHtmlSnapshot } from './src/lib/site/html-snapshot-policy'
 import { getCanonicalRedirectPath } from './src/lib/site/url'
-import { INTRO_VIDEO_PATH, serveIntroVideo } from './src/lib/site/intro-video-range'
+import { INTRO_VIDEO_PATHS, serveIntroVideo } from './src/lib/site/intro-video-range'
 import { POSTHOG_INGEST_PATH, proxyPostHogIngest } from './src/lib/site/posthog-ingest-proxy'
 
 /** 快照刷新 Worker 环境变量。 */
@@ -24,7 +24,14 @@ const OFFICIAL_HTML_SNAPSHOT_BYPASS_HEADER = 'x-official-snapshot-bypass'
 /** HTML 快照命中响应头。 */
 const OFFICIAL_HTML_SNAPSHOT_HEADER = 'x-official-snapshot'
 /** 不应按页面 HTML 快照处理的路径前缀。Compare 页使用当前构建的客户端脚本。 */
-const HTML_SNAPSHOT_EXCLUDED_PREFIXES = ['/api', '/admin', '/_next', '/assets', '/cdn-cgi', '/compare']
+const HTML_SNAPSHOT_EXCLUDED_PREFIXES = [
+  '/api',
+  '/admin',
+  '/_next',
+  '/assets',
+  '/cdn-cgi',
+  '/compare',
+]
 /** 不应按页面 HTML 快照处理的独立文件路径。 */
 const HTML_SNAPSHOT_EXCLUDED_PATHS = [
   '/apple-touch-icon.png',
@@ -625,7 +632,7 @@ const handler = {
     }
 
     if (
-      url.pathname === INTRO_VIDEO_PATH &&
+      INTRO_VIDEO_PATHS.has(url.pathname) &&
       (request.method === 'GET' || request.method === 'HEAD')
     ) {
       return serveIntroVideo(request, await env.ASSETS.fetch(request))

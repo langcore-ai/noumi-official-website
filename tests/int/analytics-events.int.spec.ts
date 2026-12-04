@@ -6,6 +6,7 @@ import {
   normalizePostHogApiHost,
   sendPostHogBatch,
 } from '@/lib/site/analytics-events.server'
+import { OFFICIAL_SITE_URL } from '@/lib/site/official-site'
 
 /**
  * 构造可观测的 fetch 实现。
@@ -170,12 +171,13 @@ describe('official server events', () => {
 
     expect(delivered).toBe(true)
     const body = JSON.parse(String(calls[0]?.init?.body))
+    const pageUrl = new URL('/invite', OFFICIAL_SITE_URL)
     expect(body.batch[0]).toMatchObject({
       distinct_id: anonymousId,
       event: 'official_invite_request_submitted',
       properties: {
-        $current_url: 'https://noumi.ai/invite',
-        $host: 'noumi.ai',
+        $current_url: pageUrl.href,
+        $host: pageUrl.host,
         $ip: '203.0.113.9',
         $process_person_profile: true,
         $pathname: '/invite',

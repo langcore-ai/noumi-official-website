@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import content from './use-cases/content.json'
 import { initializeCaseLayout } from './use-cases/controller'
 import { LazyFilm } from './LazyFilm'
+import { OfficialDeliveryHeadline } from './OfficialDeliveryHeadline'
 import './use-cases/gallery.css'
 
 const cases = content.cases
@@ -24,7 +25,8 @@ export function OfficialUseCasesGallery() {
   const sidebar = useRef<HTMLElement>(null)
   const gallery = useRef<HTMLDivElement>(null)
   const stage = useRef<HTMLDivElement>(null)
-  const entry = cases[selected - 1]
+  const selectedIndex = cases.findIndex((item) => item.id === selected)
+  const entry = cases[selectedIndex]
 
   useLayoutEffect(() => {
     if (!root.current) return
@@ -104,17 +106,21 @@ export function OfficialUseCasesGallery() {
   return (
     <div className="se-gallery" ref={gallery}>
       <div className="showcase-shell">
-        <div dangerouslySetInnerHTML={{ __html: withLazyImages(content.header) }} />
+        <header className="showcase-header">
+          <div className="showcase-header-inner">
+            <OfficialDeliveryHeadline as="h1" id="se-heroTitle" />
+          </div>
+        </header>
         <div className="showcase-stage" ref={stage}>
           <nav aria-label="Use cases" className="showcase-sidebar" ref={sidebar}>
-            {cases.map((item) => (
+            {cases.map((item, index) => (
               <button
                 key={item.id}
                 type="button"
                 className="showcase-case-link"
                 data-case={item.id}
                 aria-current={item.id === selected ? 'page' : undefined}
-                aria-label={`Case ${item.id}: ${item.title}`}
+                aria-label={`Case ${index + 1}: ${item.title}`}
                 // Layout/scroll can fire pointerenter without the mouse moving.
                 // Only actual pointer motion should preview a different case.
                 onPointerMove={(event) => {
@@ -127,7 +133,7 @@ export function OfficialUseCasesGallery() {
                 onClick={() => choose(item.id)}
               >
                 <span className="case-number" aria-hidden="true">
-                  {item.id}
+                  {index + 1}
                 </span>
                 <span className="case-title">{item.title}</span>
               </button>
@@ -137,9 +143,20 @@ export function OfficialUseCasesGallery() {
             id="se-case-view"
             ref={root}
             data-case={selected}
-            aria-label={`Case ${selected}: ${entry.title}`}
+            aria-label={`Case ${selectedIndex + 1}: ${entry.title}`}
             dangerouslySetInnerHTML={{ __html: withLazyImages(entry.html) }}
           />
+        </div>
+        <div className="showcase-actions">
+          <a
+            className="hero-cta noumi-modern-cta"
+            href="https://www.noumi.ai/auth"
+            id="se-heroCta"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            Deliver with Noumi
+          </a>
         </div>
         <section className="showcase-video" aria-labelledby="use-cases-video-title">
           <h2 id="use-cases-video-title">

@@ -52,9 +52,9 @@ export default async function HomePage() {
                   </span>
                 </h1>
                 <p className="redesign-hero__copy">
-                  The trustworthy AI teammate for presales &amp;
+                  The trustworthy AI teammate for
                   <br />
-                  solution consultants.
+                  presales &amp; solution consultants.
                 </p>
                 <HomeCTA placement="hero" />
               </div>
@@ -122,18 +122,35 @@ export default async function HomePage() {
                   Only you and the person you shared with can have access to them, and no one else,
                   not even Noumi.
                 </p>
-                <Link className="security-learn-more" href="/security">
-                  <span>Learn more</span>
-                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
-                    <path
-                      d="m9 5 7 7-7 7"
-                      stroke="currentColor"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </Link>
+                <div className="security-assurance">
+                  <img
+                    alt=""
+                    className="security-assurance__shield"
+                    decoding="async"
+                    height={60}
+                    loading="lazy"
+                    src="/assets/homepage/security-compliance-shield.webp"
+                    width={60}
+                  />
+                  <div>
+                    <div className="security-assurance__label">
+                      <span>SOC 2 Type II</span>{' '}
+                      <span className="security-assurance__status">compliant</span>
+                    </div>
+                    <Link className="security-learn-more" href="/security">
+                      <span>Learn more</span>
+                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                        <path
+                          d="m9 5 7 7-7 7"
+                          stroke="currentColor"
+                          strokeWidth="2.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </Link>
+                  </div>
+                </div>
               </div>
               <OfficialSecurityVisual />
             </article>

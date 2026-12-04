@@ -608,6 +608,39 @@ body a.noumi-modern-cta:hover {
   --noumi-heading-size: clamp(28px, 4vw, 44px);
   --noumi-heading-weight: 600;
   --noumi-heading-tracking: -0.01em;
+  --noumi-showcase-shadow: 0 16px 40px #3b3f4310;
+  --noumi-video-shadow:
+    0 6px 16px rgb(37 42 55 / 19%),
+    0 28px 56px -8px rgb(37 42 55 / 28%);
+}
+
+.official-delivery-headline {
+  margin: 0;
+  color: #3b3f43;
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(22px, 2.7vw, 32px);
+  font-weight: 600;
+  letter-spacing: var(--noumi-heading-tracking);
+  line-height: 1.35;
+  text-align: center;
+}
+
+.delivery-headline-accent {
+  color: #2448e7;
+  font-size: calc(1em + 2px);
+}
+
+@media (min-width: 601px) {
+  .delivery-headline-line {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 600px) {
+  .official-delivery-headline {
+    font-size: 26px;
+    text-align: left;
+  }
 }
 
 /* Bridge the gap so moving from the trigger into its panel keeps it open. */

@@ -1,5 +1,4 @@
 {
-  "header": "<header aria-label=\"Noumi showcase\" class=\"showcase-header\"><div class=\"showcase-header-inner\"><div class=\"hero\">\n<h1 class=\"hero-title\" id=\"se-heroTitle\">What you can deliver with Noumi<span aria-hidden=\"true\" class=\"nx-ma\"><svg class=\"nx-eyes\" fill=\"none\" viewBox=\"0 0 50 40\"><g class=\"blink\"><ellipse cx=\"17.5\" cy=\"21\" fill=\"#fff\" rx=\"9\" ry=\"12.5\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"3\" transform=\"rotate(-9 17.5 21)\"></ellipse><ellipse cx=\"33.5\" cy=\"19.5\" fill=\"#fff\" rx=\"9.5\" ry=\"13\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"3\" transform=\"rotate(7 33.5 19.5)\"></ellipse><circle class=\"pu\" cx=\"19.5\" cy=\"15.5\" fill=\"currentColor\" r=\"3.7\"></circle><circle class=\"pu\" cx=\"36\" cy=\"14\" fill=\"currentColor\" r=\"3.9\"></circle><circle class=\"hl\" cx=\"16.2\" cy=\"19.5\" fill=\"#fff\" r=\"1.25\"></circle><circle class=\"hl\" cx=\"32.1\" cy=\"18\" fill=\"#fff\" r=\"1.3\"></circle></g></svg></span></h1>\n<a class=\"hero-cta noumi-modern-cta\" href=\"https://www.noumi.ai/auth\" id=\"se-heroCta\" rel=\"noopener noreferrer\" target=\"_blank\"><span id=\"se-heroCtaLabel\">Deliver with Noumi</span></a>\n</div></div></header>",
   "cases": [
     {
       "id": 1,
@@ -173,6 +172,217 @@
         "prompt_highlights": [
           "Excel requirements matrix",
           "Word list of questions"
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "title": "Solution Proposal",
+      "html": "<div class=\"page\"><article class=\"showcase\"><div class=\"conversation\"><div class=\"user-label\">User</div><div class=\"prompt\"><p>Based on the RFP, customer Q&amp;A and our product materials, <mark class=\"deliverable-mark\">put together a complete technical proposal for AsterVale</mark>. Use our existing Word template, include the necessary <mark class=\"deliverable-mark\">architecture diagrams and technical tables</mark>, and double-check everything against the customer requirements before finalizing. Make sure it's <mark class=\"deliverable-mark\">ready to send to the client</mark>.</p></div><div class=\"agent\"><h2>Noumi</h2><div class=\"completion-reply\"><details class=\"completion-status\"><summary><span aria-hidden=\"true\">✓</span> Completed in ~24m 40s <span aria-hidden=\"true\" class=\"completion-chevron\"></span></summary><div class=\"completion-detail\">Estimated time for this example. 9 source files selected · 3 deliverables shown. Previews below are rendered from the supplied files.</div></details> <p>Drafted the full response across <b>77 requirements</b> and all <b>56 Checklist IDs</b>, keeping disclosed gaps and contract deviations visible. Close the open approvals across all three files before release.</p></div></div></div><div class=\"draft-outputs selector\"><div class=\"output-choices output-count-3\"><div class=\"output-card\"><button aria-pressed=\"true\" class=\"output-file\" data-choose=\"0\" title=\"AsterVale_RFP_Response_v1.1_Controlled_Draft.docx\"><img alt=\"WORD\" class=\"file-icon\" height=\"20\" src=\"/assets/se-use-cases/assets/icons/word.svg\" width=\"20\" loading=\"lazy\" decoding=\"async\"><span><strong>AsterVale_RFP_Response_v1.1_Controlled_Draft.docx</strong><small title=\"Controlled Word response · six required chapters, evidence and disclosed deviations\"><span>Controlled Word response · six required chapters, evidence and disclosed deviations</span></small></span></button><a aria-label=\"Download AsterVale_RFP_Response_v1.1_Controlled_Draft.docx\" class=\"output-download\" download=\"\" href=\"/assets/se-use-cases/files/AsterVale_RFP_Response_v1.1_Controlled_Draft.docx\" title=\"Download AsterVale_RFP_Response_v1.1_Controlled_Draft.docx\"><svg aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" viewBox=\"0 0 24 24\"><path d=\"M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5\"></path></svg></a></div><div class=\"output-card\"><button aria-pressed=\"false\" class=\"output-file\" data-choose=\"1\" title=\"AsterVale_Specifications_Checklist_Response_v1.1.xlsx\"><img alt=\"EXCEL\" class=\"file-icon\" height=\"20\" src=\"/assets/se-use-cases/assets/icons/excel.svg\" width=\"20\" loading=\"lazy\" decoding=\"async\"><span><strong>AsterVale_Specifications_Checklist_Response_v1.1.xlsx</strong><small title=\"Customer Checklist response · original IDs, supplier explanations and response references\"><span>Customer Checklist response · original IDs, supplier explanations and response references</span></small></span></button><a aria-label=\"Download AsterVale_Specifications_Checklist_Response_v1.1.xlsx\" class=\"output-download\" download=\"\" href=\"/assets/se-use-cases/files/AsterVale_Specifications_Checklist_Response_v1.1.xlsx\" title=\"Download AsterVale_Specifications_Checklist_Response_v1.1.xlsx\"><svg aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" viewBox=\"0 0 24 24\"><path d=\"M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5\"></path></svg></a></div><div class=\"output-card\"><button aria-pressed=\"false\" class=\"output-file\" data-choose=\"2\" title=\"AsterVale_Requirements_Matrix_Case06_Response_v1.1.xlsx\"><img alt=\"EXCEL\" class=\"file-icon\" height=\"20\" src=\"/assets/se-use-cases/assets/icons/excel.svg\" width=\"20\" loading=\"lazy\" decoding=\"async\"><span><strong>AsterVale_Requirements_Matrix_Case06_Response_v1.1.xlsx</strong><small title=\"Response update v1.1 · 77 requirements, draft references and open actions\"><span>Response update v1.1 · 77 requirements, draft references and open actions</span></small></span></button><a aria-label=\"Download AsterVale_Requirements_Matrix_Case06_Response_v1.1.xlsx\" class=\"output-download\" download=\"\" href=\"/assets/se-use-cases/files/AsterVale_Requirements_Matrix_Case06_Response_v1.1.xlsx\" title=\"Download AsterVale_Requirements_Matrix_Case06_Response_v1.1.xlsx\"><svg aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" viewBox=\"0 0 24 24\"><path d=\"M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5\"></path></svg></a></div></div><div class=\"preview-carousel\"><div aria-label=\"Output page previews\" class=\"preview-rail\" id=\"se-preview-rail\" role=\"region\" tabindex=\"0\"><figure class=\"preview-page\"><button aria-label=\"Enlarge page 16\" class=\"page-image\" style=\"--page-ratio:0.7727272727272727\" type=\"button\"><img alt=\"PAGE 16 · Secure on-premises network topology\" height=\"4224\" src=\"/assets/se-use-cases/assets/previews/pages/astervale-solution-proposal-page-16.jpg\" width=\"3264\" loading=\"lazy\" decoding=\"async\"></button><figcaption class=\"page-caption\"><span>PAGE 16 · </span><strong>Secure on-premises network topology</strong></figcaption></figure><figure class=\"preview-page\"><button aria-label=\"Enlarge page 19\" class=\"page-image\" style=\"--page-ratio:0.7725321888412017\" type=\"button\"><img alt=\"PAGE 19 · Support &amp; pricing table\" height=\"2330\" src=\"/assets/se-use-cases/assets/previews/pages/astervale_rfp_response_v1-1_controlled_draft-page-19.png\" width=\"1800\" loading=\"lazy\" decoding=\"async\"></button><figcaption class=\"page-caption\"><span>PAGE 19 · </span><strong>Support &amp; pricing table</strong></figcaption></figure></div><button aria-label=\"Previous preview page\" class=\"rail-arrow rail-previous\" disabled=\"\" id=\"se-rail-previous\" type=\"button\"><svg aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" viewBox=\"0 0 24 24\"><path d=\"m14 6-6 6 6 6\"></path></svg></button><button aria-label=\"Next preview page\" class=\"rail-arrow rail-next\" id=\"se-rail-next\" type=\"button\"><svg aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" viewBox=\"0 0 24 24\"><path d=\"m10 6 6 6-6 6\"></path></svg></button></div></div></article></div><dialog aria-labelledby=\"se-modal-title\" id=\"se-preview-dialog\"><div class=\"modal-head\"><div class=\"modal-heading\"><strong id=\"se-modal-title\"></strong><span id=\"se-modal-caption\"></span></div><div class=\"modal-controls\"><button aria-label=\"Previous enlarged page\" id=\"se-modal-previous\" type=\"button\"><svg aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" viewBox=\"0 0 24 24\"><path d=\"m14 6-6 6 6 6\"></path></svg></button><button aria-label=\"Next enlarged page\" id=\"se-modal-next\" type=\"button\"><svg aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" viewBox=\"0 0 24 24\"><path d=\"m10 6 6 6-6 6\"></path></svg></button><button aria-label=\"Close preview\" id=\"se-close-preview\" type=\"button\">×</button></div></div><div class=\"modal-body\"><img alt=\"\" id=\"se-modal-image\"></div><a download=\"\" id=\"se-modal-original\">Download original file</a></dialog>",
+      "data": {
+        "id": 6,
+        "title": "Solution Proposal",
+        "prompt": "Based on the RFP, customer Q&A and our product materials, put together a complete technical proposal for AsterVale. Use our existing Word template, include the necessary architecture diagrams and technical tables, and double-check everything against the customer requirements before finalizing. Make sure it's ready to send to the client.",
+        "inputs": [
+          "AsterVale_RFP.docx",
+          "AsterVale_Specifications_Checklist.xlsx",
+          "AsterVale_Official_QA.pdf",
+          "AsterVale_Requirements_Matrix_Case01_Initial.xlsx",
+          "AsterVale_Clause_Review.xlsx",
+          "AsterVale_Go_No_Go_Recommendation.docx",
+          "Noumi_Product_Capabilities.md",
+          "Noumi_Security_and_Data_Handling.md",
+          "AsterVale_Quote.xlsx"
+        ],
+        "outputs": [
+          {
+            "path": "AsterVale_RFP_Response_v1.1_Controlled_Draft.docx",
+            "preview": "AsterVale_RFP_Response_v1.1_Controlled_Draft.png",
+            "caption": "Security and data handling, including the secure on-premises network topology.",
+            "status": "DRAFT",
+            "page": 16,
+            "sha256": "807cbe201aec1c79e3b335f45c942694bbbb92cbfaba9f8ab28c7e1942b92186",
+            "download": "/assets/se-use-cases/files/AsterVale_RFP_Response_v1.1_Controlled_Draft.docx",
+            "preview_url": "/assets/se-use-cases/assets/previews/pages/astervale-solution-proposal-page-16.jpg",
+            "full_preview_url": "/assets/se-use-cases/assets/previews/pages/astervale-solution-proposal-page-16.jpg",
+            "preview_pages": [
+              {
+                "src": "/assets/se-use-cases/assets/previews/pages/astervale-solution-proposal-page-16.jpg",
+                "page": 16,
+                "caption": "Secure on-premises network topology",
+                "width": 3264,
+                "height": 4224,
+                "provided_sha256": "3061436b300d2bcf07aca1145b77d17ec25ac5367b37c45c142f183dec2817ca"
+              },
+              {
+                "src": "/assets/se-use-cases/assets/previews/pages/astervale_rfp_response_v1-1_controlled_draft-page-19.png",
+                "page": 19,
+                "caption": "Support & pricing table",
+                "source_page": 19,
+                "source_sha256": "807cbe201aec1c79e3b335f45c942694bbbb92cbfaba9f8ab28c7e1942b92186",
+                "width": 1800,
+                "height": 2330
+              }
+            ],
+            "purpose": "Controlled Word response · six required chapters, evidence and disclosed deviations"
+          },
+          {
+            "path": "AsterVale_Specifications_Checklist_Response_v1.1.xlsx",
+            "preview": "AsterVale_Specifications_Checklist_Response_v1.1.png",
+            "caption": "Requirements sheet: original customer identifiers, supplier status and response references; preview row heights expanded for readability.",
+            "status": "DRAFT",
+            "sheet": "Requirements",
+            "range": "A1:J9",
+            "sha256": "d10cb03c025cbe96f5d3b7bf9d6b269340207640a9750ed7ef580c306e0b361d",
+            "download": "/assets/se-use-cases/files/AsterVale_Specifications_Checklist_Response_v1.1.xlsx",
+            "preview_url": "/assets/se-use-cases/assets/previews/pages/user-selected-06.png",
+            "full_preview_url": "/assets/se-use-cases/assets/previews/pages/user-selected-06.png",
+            "preview_pages": [
+              {
+                "src": "/assets/se-use-cases/assets/previews/pages/user-selected-06.png",
+                "width": 2816,
+                "height": 1280,
+                "provided_image": "/var/folders/j0/fw7gh3ps1mv84lzj7kbl9pcc0000gn/T/codex-clipboard-71acac30-7b59-4680-8101-da7e6cd7a64c.png",
+                "provided_sha256": "d4684748a4e0d932efdb9d5a87ab08f063af53e64348643dbf997455f6d724f6",
+                "page": 1,
+                "caption": "Requirements & supplier responses"
+              },
+              {
+                "src": "/assets/se-use-cases/assets/previews/pages/user-selected-07.png",
+                "width": 2280,
+                "height": 1384,
+                "provided_image": "/var/folders/j0/fw7gh3ps1mv84lzj7kbl9pcc0000gn/T/codex-clipboard-cd4ed073-44bb-4051-9e25-a5941ba7711d.png",
+                "provided_sha256": "f0a183edc721116f00ed9d9f0369de7eb98d7ab086780a4fb07e0a96b8ab5254",
+                "page": 2,
+                "caption": "Supplier response instructions"
+              }
+            ],
+            "purpose": "Customer Checklist response · original IDs, supplier explanations and response references"
+          },
+          {
+            "path": "AsterVale_Requirements_Matrix_Case06_Response_v1.1.xlsx",
+            "preview": "response-tracking.png",
+            "caption": "Draft response locations & actions (excerpt)",
+            "status": "UPDATED",
+            "sheet": "Response Tracking",
+            "range": "A1:H10",
+            "sha256": "9ba906dbf8d559d726774a4a2fbaf49076a962e22b64eaa4d4e6dfb16b55cc35",
+            "download": "/assets/se-use-cases/files/AsterVale_Requirements_Matrix_Case06_Response_v1.1.xlsx",
+            "preview_url": "/assets/se-use-cases/assets/previews/case01-case06-versions/response-tracking.png",
+            "full_preview_url": "/assets/se-use-cases/assets/previews/case01-case06-versions/response-tracking.png",
+            "preview_pages": [
+              {
+                "src": "/assets/se-use-cases/assets/previews/case01-case06-versions/response-tracking.png",
+                "full_src": "/assets/se-use-cases/assets/previews/case01-case06-versions/response-tracking.png",
+                "width": 4326,
+                "height": 558,
+                "page": 1,
+                "caption": "Draft response locations & actions (excerpt)",
+                "source_sha256": "9ba906dbf8d559d726774a4a2fbaf49076a962e22b64eaa4d4e6dfb16b55cc35",
+                "sheet": "Response Tracking",
+                "range": "A1:H10"
+              },
+              {
+                "src": "/assets/se-use-cases/assets/previews/case01-case06-versions/response-open-actions.png",
+                "full_src": "/assets/se-use-cases/assets/previews/case01-case06-versions/response-open-actions.png",
+                "width": 2112,
+                "height": 852,
+                "page": 2,
+                "caption": "Open follow-up after Q&A and response draft",
+                "source_sha256": "9ba906dbf8d559d726774a4a2fbaf49076a962e22b64eaa4d4e6dfb16b55cc35",
+                "sheet": "Clarifications",
+                "range": "A2:F14"
+              }
+            ],
+            "purpose": "Response update v1.1 · 77 requirements, draft references and open actions",
+            "full_preview": "response-tracking.png"
+          }
+        ],
+        "memory": null,
+        "result": "Prepared the controlled Word response, Excel Checklist and a separate response-updated requirements matrix. Review: the matrix tracks all 77 requirements, response locations and open actions; the Checklist retains all 56 customer IDs. Submission remains gated: disclosed gaps, contract deviations and pending approvals remain visible. Next: reconcile the three files, close approval items and release a submission-approved revision.",
+        "artifact_revision": "case01-initial-case06-response-update-20261009",
+        "workspace": {
+          "case": 6,
+          "root_counts": [
+            80,
+            60,
+            44,
+            136
+          ],
+          "total": 320,
+          "new_files": [
+            "AsterVale_RFP_Response_v1.1_Controlled_Draft.docx",
+            "AsterVale_Specifications_Checklist_Response_v1.1.xlsx"
+          ],
+          "selected": 9
+        },
+        "retrieval_intro": "Found 9 files aligning the RFP response with issued requirements, clarifications and scope.",
+        "retrieval_groups": [
+          {
+            "reason": "Required structure",
+            "input_indices": [
+              0
+            ]
+          },
+          {
+            "reason": "Customer requirement IDs",
+            "input_indices": [
+              1
+            ]
+          },
+          {
+            "reason": "Written clarifications",
+            "input_indices": [
+              2
+            ]
+          },
+          {
+            "reason": "Initial fit and open questions",
+            "input_indices": [
+              3
+            ]
+          },
+          {
+            "reason": "Contract deviations",
+            "input_indices": [
+              4
+            ]
+          },
+          {
+            "reason": "Conditional bid posture",
+            "input_indices": [
+              5
+            ]
+          },
+          {
+            "reason": "Product capability evidence",
+            "input_indices": [
+              6
+            ]
+          },
+          {
+            "reason": "Processing and security",
+            "input_indices": [
+              7
+            ]
+          },
+          {
+            "reason": "Issued price and scope",
+            "input_indices": [
+              8
+            ]
+          }
+        ],
+        "completion_reply": [
+          "Prepared the <b>controlled Word response</b>, <b>Excel Checklist</b> and a separate <b>response-updated requirements matrix</b>.",
+          "<b>Review:</b> the matrix tracks all 77 requirements, response locations and open actions; the Checklist retains all 56 customer IDs.",
+          "<b>Submission remains gated:</b> disclosed gaps, contract deviations and pending approvals remain visible.",
+          "<b>Next:</b> reconcile the three files, close approval items and release a submission-approved revision."
+        ],
+        "prompt_highlights": [
+          "put together a complete technical proposal for AsterVale",
+          "architecture diagrams and technical tables",
+          "ready to send to the client"
         ]
       }
     },
@@ -645,218 +855,6 @@
         ],
         "prompt_highlights": [
           "Word document"
-        ]
-      }
-    },
-    {
-      "id": 6,
-      "title": "Complete RFP response",
-      "html": "<div class=\"page\"><article class=\"showcase\"><div class=\"conversation\"><div class=\"user-label\">User</div><div class=\"prompt\"><p>Prepare AsterVale’s complete RFP response using the official Q&amp;A, confirmed bid decision, product materials and issued quote. Deliver the <mark class=\"deliverable-mark\">Word response</mark> in the required structure and a completed <mark class=\"deliverable-mark\">Excel Checklist</mark>; update our <mark class=\"deliverable-mark\">requirements matrix</mark> with response references and unresolved issues.</p></div><div class=\"agent\"><h2>Noumi</h2><div class=\"completion-reply\"><details class=\"completion-status\"><summary><span aria-hidden=\"true\">✓</span> Completed in ~24m 40s <span aria-hidden=\"true\" class=\"completion-chevron\"></span></summary><div class=\"completion-detail\">Estimated time for this example. 9 source files selected · 3 deliverables shown. Previews below are rendered from the supplied files.</div></details> <p>Drafted the full response across <b>77 requirements</b> and all <b>56 Checklist IDs</b>, keeping disclosed gaps and contract deviations visible. Close the open approvals across all three files before release.</p></div></div></div><div class=\"draft-outputs selector\"><div class=\"output-choices output-count-3\"><div class=\"output-card\"><button aria-pressed=\"true\" class=\"output-file\" data-choose=\"0\" title=\"AsterVale_RFP_Response_v1.1_Controlled_Draft.docx\"><img alt=\"WORD\" class=\"file-icon\" height=\"20\" src=\"/assets/se-use-cases/assets/icons/word.svg\" width=\"20\" loading=\"lazy\" decoding=\"async\"><span><strong>AsterVale_RFP_Response_v1.1_Controlled_Draft.docx</strong><small title=\"Controlled Word response · six required chapters, evidence and disclosed deviations\"><span>Controlled Word response · six required chapters, evidence and disclosed deviations</span></small></span></button><a aria-label=\"Download AsterVale_RFP_Response_v1.1_Controlled_Draft.docx\" class=\"output-download\" download=\"\" href=\"/assets/se-use-cases/files/AsterVale_RFP_Response_v1.1_Controlled_Draft.docx\" title=\"Download AsterVale_RFP_Response_v1.1_Controlled_Draft.docx\"><svg aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" viewBox=\"0 0 24 24\"><path d=\"M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5\"></path></svg></a></div><div class=\"output-card\"><button aria-pressed=\"false\" class=\"output-file\" data-choose=\"1\" title=\"AsterVale_Specifications_Checklist_Response_v1.1.xlsx\"><img alt=\"EXCEL\" class=\"file-icon\" height=\"20\" src=\"/assets/se-use-cases/assets/icons/excel.svg\" width=\"20\" loading=\"lazy\" decoding=\"async\"><span><strong>AsterVale_Specifications_Checklist_Response_v1.1.xlsx</strong><small title=\"Customer Checklist response · original IDs, supplier explanations and response references\"><span>Customer Checklist response · original IDs, supplier explanations and response references</span></small></span></button><a aria-label=\"Download AsterVale_Specifications_Checklist_Response_v1.1.xlsx\" class=\"output-download\" download=\"\" href=\"/assets/se-use-cases/files/AsterVale_Specifications_Checklist_Response_v1.1.xlsx\" title=\"Download AsterVale_Specifications_Checklist_Response_v1.1.xlsx\"><svg aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" viewBox=\"0 0 24 24\"><path d=\"M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5\"></path></svg></a></div><div class=\"output-card\"><button aria-pressed=\"false\" class=\"output-file\" data-choose=\"2\" title=\"AsterVale_Requirements_Matrix_Case06_Response_v1.1.xlsx\"><img alt=\"EXCEL\" class=\"file-icon\" height=\"20\" src=\"/assets/se-use-cases/assets/icons/excel.svg\" width=\"20\" loading=\"lazy\" decoding=\"async\"><span><strong>AsterVale_Requirements_Matrix_Case06_Response_v1.1.xlsx</strong><small title=\"Response update v1.1 · 77 requirements, draft references and open actions\"><span>Response update v1.1 · 77 requirements, draft references and open actions</span></small></span></button><a aria-label=\"Download AsterVale_Requirements_Matrix_Case06_Response_v1.1.xlsx\" class=\"output-download\" download=\"\" href=\"/assets/se-use-cases/files/AsterVale_Requirements_Matrix_Case06_Response_v1.1.xlsx\" title=\"Download AsterVale_Requirements_Matrix_Case06_Response_v1.1.xlsx\"><svg aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" viewBox=\"0 0 24 24\"><path d=\"M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5\"></path></svg></a></div></div><div class=\"preview-carousel\"><div aria-label=\"Output page previews\" class=\"preview-rail\" id=\"se-preview-rail\" role=\"region\" tabindex=\"0\"><figure class=\"preview-page\"><button aria-label=\"Enlarge page 15\" class=\"page-image\" style=\"--page-ratio:0.7725321888412017\" type=\"button\"><img alt=\"PAGE 15 · Connector scope &amp; data controls\" height=\"2330\" src=\"/assets/se-use-cases/assets/previews/pages/astervale_rfp_response_v1-1_controlled_draft-page-15.png\" width=\"1800\" loading=\"lazy\" decoding=\"async\"></button><figcaption class=\"page-caption\"><span>PAGE 15 · </span><strong>Connector scope &amp; data controls</strong></figcaption></figure><figure class=\"preview-page\"><button aria-label=\"Enlarge page 19\" class=\"page-image\" style=\"--page-ratio:0.7725321888412017\" type=\"button\"><img alt=\"PAGE 19 · Support &amp; pricing table\" height=\"2330\" src=\"/assets/se-use-cases/assets/previews/pages/astervale_rfp_response_v1-1_controlled_draft-page-19.png\" width=\"1800\" loading=\"lazy\" decoding=\"async\"></button><figcaption class=\"page-caption\"><span>PAGE 19 · </span><strong>Support &amp; pricing table</strong></figcaption></figure></div><button aria-label=\"Previous preview page\" class=\"rail-arrow rail-previous\" disabled=\"\" id=\"se-rail-previous\" type=\"button\"><svg aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" viewBox=\"0 0 24 24\"><path d=\"m14 6-6 6 6 6\"></path></svg></button><button aria-label=\"Next preview page\" class=\"rail-arrow rail-next\" id=\"se-rail-next\" type=\"button\"><svg aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" viewBox=\"0 0 24 24\"><path d=\"m10 6 6 6-6 6\"></path></svg></button></div></div></article></div><dialog aria-labelledby=\"se-modal-title\" id=\"se-preview-dialog\"><div class=\"modal-head\"><div class=\"modal-heading\"><strong id=\"se-modal-title\"></strong><span id=\"se-modal-caption\"></span></div><div class=\"modal-controls\"><button aria-label=\"Previous enlarged page\" id=\"se-modal-previous\" type=\"button\"><svg aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" viewBox=\"0 0 24 24\"><path d=\"m14 6-6 6 6 6\"></path></svg></button><button aria-label=\"Next enlarged page\" id=\"se-modal-next\" type=\"button\"><svg aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" viewBox=\"0 0 24 24\"><path d=\"m10 6 6 6-6 6\"></path></svg></button><button aria-label=\"Close preview\" id=\"se-close-preview\" type=\"button\">×</button></div></div><div class=\"modal-body\"><img alt=\"\" id=\"se-modal-image\"></div><a download=\"\" id=\"se-modal-original\">Download original file</a></dialog>",
-      "data": {
-        "id": 6,
-        "title": "Complete RFP response",
-        "prompt": "Prepare AsterVale’s complete RFP response using the official Q&A, confirmed bid decision, product materials and issued quote. Deliver the Word response in the required structure and a completed Excel Checklist; update our requirements matrix with response references and unresolved issues.",
-        "inputs": [
-          "AsterVale_RFP.docx",
-          "AsterVale_Specifications_Checklist.xlsx",
-          "AsterVale_Official_QA.pdf",
-          "AsterVale_Requirements_Matrix_Case01_Initial.xlsx",
-          "AsterVale_Clause_Review.xlsx",
-          "AsterVale_Go_No_Go_Recommendation.docx",
-          "Noumi_Product_Capabilities.md",
-          "Noumi_Security_and_Data_Handling.md",
-          "AsterVale_Quote.xlsx"
-        ],
-        "outputs": [
-          {
-            "path": "AsterVale_RFP_Response_v1.1_Controlled_Draft.docx",
-            "preview": "AsterVale_RFP_Response_v1.1_Controlled_Draft.png",
-            "caption": "First page: controlled response draft v1.1, approval boundary and six required chapters. Preview shows an excerpt of the first page; open for the full page.",
-            "status": "DRAFT",
-            "page": 1,
-            "sha256": "807cbe201aec1c79e3b335f45c942694bbbb92cbfaba9f8ab28c7e1942b92186",
-            "download": "/assets/se-use-cases/files/AsterVale_RFP_Response_v1.1_Controlled_Draft.docx",
-            "preview_url": "/assets/se-use-cases/assets/previews/pages/astervale_rfp_response_v1-1_controlled_draft-page-15.png",
-            "full_preview_url": "/assets/se-use-cases/assets/previews/pages/astervale_rfp_response_v1-1_controlled_draft-page-15.png",
-            "preview_pages": [
-              {
-                "src": "/assets/se-use-cases/assets/previews/pages/astervale_rfp_response_v1-1_controlled_draft-page-15.png",
-                "page": 15,
-                "caption": "Connector scope & data controls",
-                "source_page": 15,
-                "source_sha256": "807cbe201aec1c79e3b335f45c942694bbbb92cbfaba9f8ab28c7e1942b92186",
-                "width": 1800,
-                "height": 2330
-              },
-              {
-                "src": "/assets/se-use-cases/assets/previews/pages/astervale_rfp_response_v1-1_controlled_draft-page-19.png",
-                "page": 19,
-                "caption": "Support & pricing table",
-                "source_page": 19,
-                "source_sha256": "807cbe201aec1c79e3b335f45c942694bbbb92cbfaba9f8ab28c7e1942b92186",
-                "width": 1800,
-                "height": 2330
-              }
-            ],
-            "purpose": "Controlled Word response · six required chapters, evidence and disclosed deviations"
-          },
-          {
-            "path": "AsterVale_Specifications_Checklist_Response_v1.1.xlsx",
-            "preview": "AsterVale_Specifications_Checklist_Response_v1.1.png",
-            "caption": "Requirements sheet: original customer identifiers, supplier status and response references; preview row heights expanded for readability.",
-            "status": "DRAFT",
-            "sheet": "Requirements",
-            "range": "A1:J9",
-            "sha256": "d10cb03c025cbe96f5d3b7bf9d6b269340207640a9750ed7ef580c306e0b361d",
-            "download": "/assets/se-use-cases/files/AsterVale_Specifications_Checklist_Response_v1.1.xlsx",
-            "preview_url": "/assets/se-use-cases/assets/previews/pages/user-selected-06.png",
-            "full_preview_url": "/assets/se-use-cases/assets/previews/pages/user-selected-06.png",
-            "preview_pages": [
-              {
-                "src": "/assets/se-use-cases/assets/previews/pages/user-selected-06.png",
-                "width": 2816,
-                "height": 1280,
-                "provided_image": "/var/folders/j0/fw7gh3ps1mv84lzj7kbl9pcc0000gn/T/codex-clipboard-71acac30-7b59-4680-8101-da7e6cd7a64c.png",
-                "provided_sha256": "d4684748a4e0d932efdb9d5a87ab08f063af53e64348643dbf997455f6d724f6",
-                "page": 1,
-                "caption": "Requirements & supplier responses"
-              },
-              {
-                "src": "/assets/se-use-cases/assets/previews/pages/user-selected-07.png",
-                "width": 2280,
-                "height": 1384,
-                "provided_image": "/var/folders/j0/fw7gh3ps1mv84lzj7kbl9pcc0000gn/T/codex-clipboard-cd4ed073-44bb-4051-9e25-a5941ba7711d.png",
-                "provided_sha256": "f0a183edc721116f00ed9d9f0369de7eb98d7ab086780a4fb07e0a96b8ab5254",
-                "page": 2,
-                "caption": "Supplier response instructions"
-              }
-            ],
-            "purpose": "Customer Checklist response · original IDs, supplier explanations and response references"
-          },
-          {
-            "path": "AsterVale_Requirements_Matrix_Case06_Response_v1.1.xlsx",
-            "preview": "response-tracking.png",
-            "caption": "Draft response locations & actions (excerpt)",
-            "status": "UPDATED",
-            "sheet": "Response Tracking",
-            "range": "A1:H10",
-            "sha256": "9ba906dbf8d559d726774a4a2fbaf49076a962e22b64eaa4d4e6dfb16b55cc35",
-            "download": "/assets/se-use-cases/files/AsterVale_Requirements_Matrix_Case06_Response_v1.1.xlsx",
-            "preview_url": "/assets/se-use-cases/assets/previews/case01-case06-versions/response-tracking.png",
-            "full_preview_url": "/assets/se-use-cases/assets/previews/case01-case06-versions/response-tracking.png",
-            "preview_pages": [
-              {
-                "src": "/assets/se-use-cases/assets/previews/case01-case06-versions/response-tracking.png",
-                "full_src": "/assets/se-use-cases/assets/previews/case01-case06-versions/response-tracking.png",
-                "width": 4326,
-                "height": 558,
-                "page": 1,
-                "caption": "Draft response locations & actions (excerpt)",
-                "source_sha256": "9ba906dbf8d559d726774a4a2fbaf49076a962e22b64eaa4d4e6dfb16b55cc35",
-                "sheet": "Response Tracking",
-                "range": "A1:H10"
-              },
-              {
-                "src": "/assets/se-use-cases/assets/previews/case01-case06-versions/response-open-actions.png",
-                "full_src": "/assets/se-use-cases/assets/previews/case01-case06-versions/response-open-actions.png",
-                "width": 2112,
-                "height": 852,
-                "page": 2,
-                "caption": "Open follow-up after Q&A and response draft",
-                "source_sha256": "9ba906dbf8d559d726774a4a2fbaf49076a962e22b64eaa4d4e6dfb16b55cc35",
-                "sheet": "Clarifications",
-                "range": "A2:F14"
-              }
-            ],
-            "purpose": "Response update v1.1 · 77 requirements, draft references and open actions",
-            "full_preview": "response-tracking.png"
-          }
-        ],
-        "memory": null,
-        "result": "Prepared the controlled Word response, Excel Checklist and a separate response-updated requirements matrix. Review: the matrix tracks all 77 requirements, response locations and open actions; the Checklist retains all 56 customer IDs. Submission remains gated: disclosed gaps, contract deviations and pending approvals remain visible. Next: reconcile the three files, close approval items and release a submission-approved revision.",
-        "artifact_revision": "case01-initial-case06-response-update-20261009",
-        "workspace": {
-          "case": 6,
-          "root_counts": [
-            80,
-            60,
-            44,
-            136
-          ],
-          "total": 320,
-          "new_files": [
-            "AsterVale_RFP_Response_v1.1_Controlled_Draft.docx",
-            "AsterVale_Specifications_Checklist_Response_v1.1.xlsx"
-          ],
-          "selected": 9
-        },
-        "retrieval_intro": "Found 9 files aligning the RFP response with issued requirements, clarifications and scope.",
-        "retrieval_groups": [
-          {
-            "reason": "Required structure",
-            "input_indices": [
-              0
-            ]
-          },
-          {
-            "reason": "Customer requirement IDs",
-            "input_indices": [
-              1
-            ]
-          },
-          {
-            "reason": "Written clarifications",
-            "input_indices": [
-              2
-            ]
-          },
-          {
-            "reason": "Initial fit and open questions",
-            "input_indices": [
-              3
-            ]
-          },
-          {
-            "reason": "Contract deviations",
-            "input_indices": [
-              4
-            ]
-          },
-          {
-            "reason": "Conditional bid posture",
-            "input_indices": [
-              5
-            ]
-          },
-          {
-            "reason": "Product capability evidence",
-            "input_indices": [
-              6
-            ]
-          },
-          {
-            "reason": "Processing and security",
-            "input_indices": [
-              7
-            ]
-          },
-          {
-            "reason": "Issued price and scope",
-            "input_indices": [
-              8
-            ]
-          }
-        ],
-        "completion_reply": [
-          "Prepared the <b>controlled Word response</b>, <b>Excel Checklist</b> and a separate <b>response-updated requirements matrix</b>.",
-          "<b>Review:</b> the matrix tracks all 77 requirements, response locations and open actions; the Checklist retains all 56 customer IDs.",
-          "<b>Submission remains gated:</b> disclosed gaps, contract deviations and pending approvals remain visible.",
-          "<b>Next:</b> reconcile the three files, close approval items and release a submission-approved revision."
-        ],
-        "prompt_highlights": [
-          "Word response",
-          "Excel Checklist",
-          "requirements matrix"
         ]
       }
     },

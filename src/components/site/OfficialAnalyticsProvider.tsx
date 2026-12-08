@@ -164,6 +164,32 @@ function buildAttributedOutboundUrl(
 }
 
 /**
+ * 推断未显式标记的产品侧链接位置；已标记的元素优先使用自身标签。
+ *
+ * @param element 被点击的链接
+ * @returns `header`、`footer`、`cta_band` 或 `content`
+ */
+function resolveProductCtaPlacement(element: Element): string {
+  const marked = element.closest<HTMLElement>('[data-analytics-placement]')?.dataset
+    .analyticsPlacement
+  if (marked) {
+    return marked
+  }
+
+  if (element.closest('header, nav')) {
+    return 'header'
+  }
+  if (element.closest('footer')) {
+    return 'footer'
+  }
+  if (element.closest('#final-cta')) {
+    return 'cta_band'
+  }
+
+  return 'content'
+}
+
+/**
  * 提供官网分析上下文与 posthog-js 生命周期。
  *
  * 浏览器从 `/api/site/analytics/config` 拿到公开写 key，SDK 的 `api_host` 固定为
@@ -553,9 +579,20 @@ export function OfficialAnalyticsProvider(props: {
       const link =
         target.closest('a') ??
         (analyticsElement instanceof HTMLAnchorElement ? analyticsElement : null)
+      if (!link || !isProductOutbound(link.getAttribute('href') || '')) {
+        return
+      }
+
+      // 产品侧入口统一产生 CTA 事件，覆盖模板页与 CMS 输出、没有写标记的按钮。
+      if (analyticsEventName !== 'official_cta_clicked') {
+        capture('official_cta_clicked', {
+          cta_id: analyticsElement?.dataset.analyticsCtaId || undefined,
+          placement: resolveProductCtaPlacement(link),
+          target_path: new URL(link.href, window.location.origin).pathname,
+        })
+      }
+
       if (
-        !link ||
-        !isProductOutbound(link.getAttribute('href') || '') ||
         event.defaultPrevented ||
         event.metaKey ||
         event.ctrlKey ||

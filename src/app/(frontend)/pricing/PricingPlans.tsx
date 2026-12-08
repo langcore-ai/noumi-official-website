@@ -79,7 +79,14 @@ export function PricingPlans() {
               </div>
             </div>
             <div className="action-wrap">
-              <a className="cta" href="https://www.noumi.ai/auth">
+              <a
+                className="cta"
+                data-analytics-cta-id="pricing_basic_get_started"
+                data-analytics-event="official_cta_clicked"
+                data-analytics-placement="content"
+                data-analytics-target-path="/auth"
+                href="https://www.noumi.ai/auth"
+              >
                 Get started free
               </a>
             </div>
@@ -178,7 +185,14 @@ export function PricingPlans() {
               )}
             </div>
             <div className="action-wrap">
-              <a className="cta primary" href="https://www.noumi.ai/auth">
+              <a
+                className="cta primary"
+                data-analytics-cta-id="pricing_pro_get_started"
+                data-analytics-event="official_cta_clicked"
+                data-analytics-placement="content"
+                data-analytics-target-path="/auth"
+                href="https://www.noumi.ai/auth"
+              >
                 Get started{' '}
                 <svg width="17" height="17" aria-hidden="true">
                   <use href="#arrow" />
@@ -264,7 +278,14 @@ export function PricingPlans() {
               )}
             </div>
             <div className="action-wrap">
-              <a className="cta" href="https://www.noumi.ai/auth">
+              <a
+                className="cta"
+                data-analytics-cta-id="pricing_max_get_started"
+                data-analytics-event="official_cta_clicked"
+                data-analytics-placement="content"
+                data-analytics-target-path="/auth"
+                href="https://www.noumi.ai/auth"
+              >
                 Get started
               </a>
             </div>

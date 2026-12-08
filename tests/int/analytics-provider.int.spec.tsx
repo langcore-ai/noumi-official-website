@@ -210,4 +210,33 @@ it('adds attribution params with the SDK distinct id', async () => {
     'official_cta_clicked',
     expect.objectContaining({ cta_id: 'home_hero_try_free', placement: 'hero' }),
   )
+  expect(
+    sdk.capture.mock.calls.filter(([eventName]) => eventName === 'official_cta_clicked'),
+  ).toHaveLength(1)
+})
+
+it('tracks product links that have no analytics markup', async () => {
+  stubConfig(ENABLED_CONFIG)
+
+  render(
+    <OfficialAnalyticsProvider>
+      <footer>
+        <a href="https://www.noumi.ai/auth" id="plain-cta">
+          Get started
+        </a>
+      </footer>
+    </OfficialAnalyticsProvider>,
+  )
+
+  await waitFor(() => expect(sdk.init).toHaveBeenCalledTimes(1))
+  const link = document.getElementById('plain-cta') as HTMLAnchorElement
+  act(() => {
+    link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }))
+  })
+
+  expect(sdk.capture).toHaveBeenCalledWith('official_cta_clicked', {
+    placement: 'footer',
+    target_path: '/auth',
+  })
+  expect(new URL(link.href).searchParams.get('source_surface')).toBe('official')
 })

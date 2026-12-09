@@ -14,7 +14,10 @@ export type PrototypePageData = (typeof pages)['/features']
 export function getPrototypePage(route: string): PrototypePageData | undefined {
   return (pages as Record<string, PrototypePageData>)[route]
 }
-export async function prototypeMetadata(route: string) {
+export async function prototypeMetadata(
+  route: string,
+  images?: { image: string; supersededImage: string },
+) {
   const page = getPrototypePage(route)
   return page
     ? {
@@ -22,6 +25,7 @@ export async function prototypeMetadata(route: string) {
           title: page.title,
           description: page.description,
           pathname: route,
+          ...images,
         })),
         ...(page.template ||
         route.startsWith('/template-info/') ||

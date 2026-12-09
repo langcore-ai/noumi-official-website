@@ -4,6 +4,7 @@ import { ResponsivePicture } from '@/components/site/official/ResponsivePicture'
 import { StructuredData } from '@/components/site/StructuredData'
 import { ABOUT_PAGE_JSON_LD } from '@/lib/site/json-ld'
 import type { AboutPage as AboutContent } from '@/payload-types'
+import { SWEATER_DOG_PHOTO } from '@/lib/site/about-album-photos'
 import styles from './about.module.css'
 
 export async function generateMetadata() {
@@ -72,7 +73,7 @@ const photoSlots = [
 function Album({ photos }: { photos: AboutContent['photos'] }) {
   return photos?.map((photo, index) => {
     if (!safeURL(photo.src)) return null
-    const slot = photoSlots[index]
+    const slot = photo.src === SWEATER_DOG_PHOTO.src ? 'sweaterDog' : photoSlots[index]
     return (
       <figure
         className={`${styles.photo} ${slot ? styles[slot] : styles.extraPhoto}`}
@@ -83,10 +84,10 @@ function Album({ photos }: { photos: AboutContent['photos'] }) {
           alt={photo.alt}
           sizes={
             slot === 'teamPhoto'
-              ? '(max-width: 600px) 92vw, 380px'
-              : slot === 'selfie'
-                ? '(max-width: 600px) 30vw, 121px'
-                : '(max-width: 600px) 32vw, 180px'
+              ? '(max-width: 700px) 96vw, min(46vw, 590px)'
+              : slot === 'dinner'
+                ? '(max-width: 700px) 48vw, min(30vw, 375px)'
+                : '(max-width: 700px) 32vw, 215px'
           }
           loading={[0, 1, 8].includes(index) ? 'eager' : 'lazy'}
           fetchPriority={index === 0 ? 'high' : 'auto'}

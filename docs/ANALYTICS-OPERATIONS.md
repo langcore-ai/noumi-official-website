@@ -54,7 +54,7 @@ Google Cloud 项目启用 Google Analytics Data API。Google Auth Platform 中�
 回调路径固定 `/api/site/ga4/callback`：
 
 - 生产：`https://noumi.ai/api/site/ga4/callback`
-- staging：`https://preview.staging.noumi.ai/api/site/ga4/callback`
+- staging/Preview：使用构建输出中的 Preview URL，并追加 `/api/site/ga4/callback`；固定 `preview` 地址已停用。
 - 本机默认：`http://localhost:3000/api/site/ga4/callback`（实际端口变化时两端同步更新）。必须用 localhost 登录，不能使用局域网 IP。
 - 功能分支 Preview 必须配置自己的精确域名，并在 Google 客户端登记。不会从请求 Host 推导回调。
 

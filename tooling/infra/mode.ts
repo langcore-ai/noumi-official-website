@@ -132,7 +132,7 @@ async function status(): Promise<number> {
     row('运行日志', join(localInfraDir, `${target}.log`))
   }
   console.log(muted('─'.repeat(64)))
-  console.log('  云端测试  https://staging.noumi.ai（mode:staging status 检查）')
+  console.log('  云端测试  构建输出中的 Preview URL（mode:staging status 检查）')
   console.log('  mode:logs 查看日志 · mode:reload 重建 · mode:stop 停止')
   return 0
 }

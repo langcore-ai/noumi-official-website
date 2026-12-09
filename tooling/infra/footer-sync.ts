@@ -20,9 +20,10 @@ import { join } from 'node:path'
 import { z } from 'zod'
 
 import { capture, localInfraDir, repositoryRoot } from './shared'
+import { previewIdentity } from './worker-preview-config'
 import { command, danger, label, muted, success, warning } from './tui'
 
-const STAGING_ORIGIN = 'https://preview.staging.noumi.ai'
+const STAGING_ORIGIN = previewIdentity('staging').origin
 const PRODUCTION_ORIGIN = 'https://noumi.ai'
 const GLOBAL_SLUG = 'menu-settings'
 const SNAPSHOT_DIR = join(localInfraDir, 'footer-sync')

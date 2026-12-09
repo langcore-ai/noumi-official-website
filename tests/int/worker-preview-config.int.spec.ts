@@ -2,11 +2,10 @@
 import { expect, it } from 'vitest'
 import { previewConfig, previewIdentity } from '../../tooling/infra/worker-preview-config'
 
-it('reserves preview for staging and avoids branch name collisions', () => {
-  expect(previewIdentity('staging')).toEqual({
-    name: 'preview',
-    origin: 'https://preview.staging.noumi.ai',
-  })
+it('uses branch-prefixed Preview names and avoids fixed staging aliases', () => {
+  const staging = previewIdentity('staging')
+  expect(staging.name).toMatch(/^branch-staging-/)
+  expect(staging.origin).not.toContain('preview.staging.noumi.ai')
   expect(previewIdentity('feature/a').name).not.toBe(previewIdentity('feature-a').name)
   expect(previewIdentity('preview').name).not.toBe('preview')
   expect(() => previewIdentity('main')).toThrow()

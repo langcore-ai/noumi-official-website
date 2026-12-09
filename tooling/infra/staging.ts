@@ -1,6 +1,7 @@
 export {}
+import { previewIdentity } from './worker-preview-config'
 const action = process.argv[2] || 'status'
-const origin = 'https://preview.staging.noumi.ai'
+const origin = previewIdentity('staging').origin
 async function main() {
   if (!['status', 'health'].includes(action))
     throw new Error(

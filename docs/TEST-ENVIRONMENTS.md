@@ -1,6 +1,6 @@
 # 官网测试环境
 
-正式站保持 `https://noumi.ai`；云端测试站为 `https://preview.staging.noumi.ai`，后台为 `/admin`。
+正式站保持 `https://noumi.ai`；云端测试使用构建输出中的分支 Preview URL，后台追加 `/admin`。MCP 只在正式站提供。
 
 | 环境     | Worker / D1                           | R2                              | 数据位置                   |
 | -------- | ------------------------------------- | ------------------------------- | -------------------------- |
@@ -30,7 +30,7 @@ bun run mode:help
 
 ## 云端预览
 
-云端测试改为原 Worker `noumi-official-website` 下的 Preview；旧独立 staging Worker 已删除。GitHub 合入 staging 后由 Cloudflare Builds 发布，开发者无需登录 Wrangler。固定地址为 https://preview.staging.noumi.ai，后台追加 `/admin`。
+云端测试改为原 Worker `noumi-official-website` 下的分支 Preview；旧独立 staging Worker 已删除。GitHub 合入 staging 后由 Cloudflare Builds 发布，开发者无需登录 Wrangler。旧固定 `preview` 地址已停用，请使用本次构建输出中的 Preview URL，后台追加 `/admin`。
 
 配置命令、测试资源和首次验收见 [自动预览指南](CLOUDFLARE-BUILDS.md)。`bun run mode:staging status` 可只读检查健康状态。不要运行旧独立 Worker 发布流程。
 

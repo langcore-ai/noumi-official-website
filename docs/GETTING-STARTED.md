@@ -140,21 +140,21 @@ git push -u origin HEAD
 
 维护者配置并验证自动构建后：
 
-| 你做的操作                  | 云端结果                                |
-| --------------------------- | --------------------------------------- |
-| 推送自己的功能分支          | 更新该分支的独立预览，不更新固定测试站  |
-| PR 合入 staging             | 更新 `https://preview.staging.noumi.ai` |
-| 只在本地修改代码或 CMS 内容 | 不更新云端                              |
+| 你做的操作                  | 云端结果                                    |
+| --------------------------- | ------------------------------------------- |
+| 推送自己的功能分支          | 更新该分支的独立预览，不更新固定测试站      |
+| PR 合入 staging             | 更新 staging 分支的 Preview，地址见构建输出 |
+| 只在本地修改代码或 CMS 内容 | 不更新云端                                  |
 
-功能分支地址为 `https://branch-<分支简写>-<哈希>.staging.noumi.ai`，准确地址见构建输出；没有查看权限时请维护者提供。所有云端预览共用测试数据库和媒体，避免修改其他人的测试内容。若改动新增数据库迁移，功能分支预览会等待迁移先在 staging 应用，请通过 PR 与维护者协调。
+功能分支地址为 `https://branch-<分支简写>-<哈希>.staging.noumi.ai`，准确地址见构建输出；没有查看权限时请维护者提供。旧固定 `preview` 地址已停用，MCP 只在正式站提供。所有云端预览共用测试数据库和媒体，避免修改其他人的测试内容。若改动新增数据库迁移，功能分支预览会等待迁移先在 staging 应用，请通过 PR 与维护者协调。
 
 ## 7. 打开云端测试站
 
-- 官网：[https://preview.staging.noumi.ai](https://preview.staging.noumi.ai)
-- 后台：[https://preview.staging.noumi.ai/admin](https://preview.staging.noumi.ai/admin)
-- 健康与版本：[https://preview.staging.noumi.ai/api/site/health](https://preview.staging.noumi.ai/api/site/health)
+- 地址：本次 Cloudflare 构建输出中的分支 Preview URL
+- 后台：该 URL 后追加 `/admin`
+- 健康与版本：该 URL 后追加 `/api/site/health`
 
-**请使用完整地址 `preview.staging.noumi.ai`。** `staging.noumi.ai` 只是预览基础域名，直接打开它目前可能进入正式站。
+`staging.noumi.ai` 只是预览基础域名，直接打开不会进入正确的分支预览；固定 `preview` 地址已删除。
 
 **自动部署的前提：维护者已在 Cloudflare 完成 GitHub 连接，并验证首次构建成功。** 仓库已提供构建命令，但不能仅凭文档判断平台连接已启用。连接配置见 [Cloudflare Builds 指南](CLOUDFLARE-BUILDS.md)。
 

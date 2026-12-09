@@ -9,13 +9,10 @@ export function previewIdentity(branch: string) {
   if (!branch || branch === 'main' || branch === 'HEAD')
     throw new Error('Preview requires a non-main branch')
   const suffix = createHash('sha256').update(branch).digest('hex').slice(0, 8)
-  const name =
-    branch === 'staging'
-      ? 'preview'
-      : `branch-${branch
-          .toLowerCase()
-          .replace(/[^a-z0-9]+/g, '-')
-          .slice(0, 30)}-${suffix}`
+  const name = `branch-${branch
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .slice(0, 30)}-${suffix}`
   return { name, origin: `https://${name}.staging.noumi.ai` }
 }
 

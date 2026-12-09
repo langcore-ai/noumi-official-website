@@ -21,9 +21,9 @@
 
 Worker 的预览基础域名为 **`staging.noumi.ai`**，仅用于预览；生产 `noumi.ai` 不开启预览。不要删除现有 `*.noumi.ai` DNS。
 
-- `staging` 分支固定创建名为 `preview` 的 Preview，地址为 **https://preview.staging.noumi.ai**。
-- 其他非 main 分支使用 `branch-<分支简写>-<哈希>`，地址为 `https://<名称>.staging.noumi.ai`，具体看构建输出。
-- `main` 被这两个命令拒绝；其他分支即使叫 `preview` 也不会覆盖 staging 固定地址。
+- 旧的固定 `preview` / `staging` Preview 别名已删除；`https://preview.staging.noumi.ai` 不再可用。
+- 分支 Preview 地址以构建输出为准；MCP 只提供正式部署站 `https://noumi.ai/api/mcp`，不在 Preview 提供。
+- `main` 被这两个命令拒绝。
 
 自定义域名需要 `*.staging.noumi.ai` 的 DNS 和证书覆盖。多级域名可能需要额外证书能力，以控制台证书状态为准。新增域名不等于已有 Preview 或可访问应用。
 

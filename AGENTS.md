@@ -5,7 +5,7 @@
 - 先检查当前分支、工作区和任务范围，保留已有修改。默认从 staging 创建 `agent/<task>` 功能分支，完成验证后合入 staging；main 用于已验收版本。
 - 本地使用 `bun run mode:setup`、`bun run mode:start` 和 `bun run mode:reload`。这是构建后运行，非热加载；不要自行改用顶层配置连接远程 D1。
 - 云端 staging 使用原 Worker 下的 Preview，开发者推送 GitHub 触发 Builds；构建/预览命令为 `build:worker-preview` / `deploy:worker-preview`，旧 `mode:staging deploy` 已禁用；`release`、`deploy`、`deploy:app` 和 `deploy:database` 属于生产流程。Git 分支名不会自动选择 Cloudflare 环境。
-- 发布前确认任务授权和 Git 提交。staging 对应 preview.staging.noumi.ai，其他分支使用独立名称，main 禁止执行预览入口。普通开发者不需要 Wrangler 登录，应用密钥由维护者一次性写入 Preview Base。已有授权不需要重复询问。
+- 发布前确认任务授权和 Git 提交。staging 与其他分支使用构建输出中的独立 Preview，main 禁止执行预览入口。普通开发者不需要 Wrangler 登录，应用密钥由维护者一次性写入 Preview Base。已有授权不需要重复询问。
 - 不把 `.local`、`.dev.vars*`、真实密钥或管理员密码提交到 Git。不要把测试应用密钥分发给开发者；Preview 继承平台基础密钥。
 - 集合/字段修改同时提交迁移及生成类型；组件修改生成 import map。提交前执行与变更相关的检查，具体见 staging 流程。
 - SEO、重定向、菜单发布会影响页面快照；后台有字段不代表前台正在使用，需验证实际页面或 HTTP 响应。
@@ -14,10 +14,10 @@
 
 - 日常开发只需要 GitHub 权限和 Git、Node.js、Bun。`bun install --frozen-lockfile` 会安装项目内 Wrangler；无需全局安装、`wrangler login` 或向用户索取 Cloudflare Token。
 - 用户要求“更新云端预览”时，在已有提交/推送授权范围内完成检查并推送对应分支，由 Cloudflare Builds 发布。不要默认在开发者机器执行 `deploy:worker-preview`；该入口交给 CI，维护者才用它手动排障。
-- 功能分支推送更新自己的 Preview；只有 staging 推送更新固定地址 `https://preview.staging.noumi.ai`。未经合并授权，不为更新固定地址而自行合并功能分支。
+- 功能分支和 staging 推送各自更新分支 Preview，地址见构建输出；旧固定 `preview` 地址已停用。MCP 只在正式站提供。未经合并授权，不为更新固定地址而自行合并功能分支。
 - 推送后核对构建结果和目标地址 `/api/site/health`：`healthy=true`、`environment=staging`、`revision` 等于目标提交前七位。不能读取构建日志时，可读取健康接口；版本未匹配则报告“已推送，部署待确认”，不要宣称部署成功，也不要让用户通过本机登录绕过 CI。
 - 控制台一次性配置由维护者负责，见 [Cloudflare Builds](docs/CLOUDFLARE-BUILDS.md)。2026-10-16 已验证手动 Preview 发布及线上功能；Git 自动构建链路仍待控制台确认，不能将历史手动验收当成自动发布验证。
-- `staging.noumi.ai` 是 Preview 基础域名，不是验收地址；不要修改或删除现有 `*.noumi.ai` DNS。全部分支 Preview 共用测试 CMS 数据，功能分支不会应用新迁移。
+- `staging.noumi.ai` 是 Preview 基础域名，不是验收地址；不要修改或删除现有 `*.noumi.ai` DNS。全部分支 Preview 共用测试 CMS 数据，功能分支不会应用新迁移。MCP 只提供正式站 `https://noumi.ai/api/mcp`。
 
 # Payload CMS Development Rules
 

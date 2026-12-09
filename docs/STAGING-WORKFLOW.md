@@ -5,7 +5,7 @@
 ## 分支与环境
 
 - `agent/<task>`：从最新 staging 创建的功能分支，用于单项开发。
-- `staging`：集成并验证团队修改，发布到 `https://preview.staging.noumi.ai`。
+- `staging`：集成并验证团队修改，发布到构建输出中的分支 Preview；MCP 只在正式站提供。
 - `main`：接收已验收版本；合并或推送本身不代表已发布生产。
 - Git 分支与 Cloudflare 环境独立：切到 staging 不会自动切换数据库。使用 `mode:` 命令显式选择本地或测试资源。
 - 已提供 Cloudflare Builds 自动部署入口，连接方法见 [Cloudflare Builds](CLOUDFLARE-BUILDS.md)。平台连接生效后，推送 staging 将触发部署；在控制台确认构建结果，不要把推送成功等同于发布成功。
@@ -57,7 +57,7 @@ git diff --stat
 
 ## 云端预览发布
 
-维护者完成并验证 [控制台配置](CLOUDFLARE-BUILDS.md) 后，开发者将验证后的代码合入 staging，Cloudflare Builds 自动运行 `build:worker-preview` 和 `deploy:worker-preview`。不需要登录 Wrangler 或持有部署密钥。固定验收地址为 https://preview.staging.noumi.ai。
+维护者完成并验证 [控制台配置](CLOUDFLARE-BUILDS.md) 后，开发者将验证后的代码合入 staging，Cloudflare Builds 自动运行 `build:worker-preview` 和 `deploy:worker-preview`。不需要登录 Wrangler 或持有部署密钥。验收地址使用本次构建输出中的分支 Preview URL；固定 `preview` 地址已停用。
 
 其他功能分支也可产生独立 Preview 地址，名称见构建日志。所有分支共用 staging 数据库；只有 staging 发布应用迁移，其他分支存在新迁移时须先合入 staging。命名、资源和控制台设置详见 [自动预览指南](CLOUDFLARE-BUILDS.md)。
 

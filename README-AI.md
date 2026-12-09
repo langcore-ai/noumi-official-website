@@ -19,7 +19,7 @@ Start every development task with [docs/STAGING-WORKFLOW.md](docs/STAGING-WORKFL
 
 ## Preview delivery
 
-Developers need GitHub access, Git, Node.js and Bun. Installing dependencies installs project-local Wrangler; do not require global Wrangler, `wrangler login`, or personal Cloudflare tokens. Push the authorized branch and let Cloudflare Builds execute the preview commands. A feature branch updates its own Preview; staging updates `https://preview.staging.noumi.ai`. Do not merge branches without task authorization.
+Developers need GitHub access, Git, Node.js and Bun. Installing dependencies installs project-local Wrangler; do not require global Wrangler, `wrangler login`, or personal Cloudflare tokens. Push the authorized branch and let Cloudflare Builds execute the preview commands. Use the Preview URL reported in the build output; the old fixed staging alias is retired. MCP is production-only. Do not merge branches without task authorization.
 
 Verify the target health endpoint reports staging, healthy, and the expected commit revision. If logs are inaccessible and the revision does not match, report deployment as unconfirmed. As of 2026-10-16, manual deployment and runtime smoke checks passed; the Git-triggered Builds workflow still needs maintainer confirmation. See [Builds setup](docs/CLOUDFLARE-BUILDS.md).
 

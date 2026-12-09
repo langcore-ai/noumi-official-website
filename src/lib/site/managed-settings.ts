@@ -32,16 +32,21 @@ const getSeo = cache(async (path: string): Promise<SeoConfig | undefined> => {
 })
 
 export async function createManagedMetadata(
-  options: Parameters<typeof defaults>[0],
+  options: Parameters<typeof defaults>[0] & { supersededImage?: string },
 ): Promise<Metadata> {
   const seo = await getSeo(options.pathname.replace(/\/+$/, '') || '/')
   if (!seo) return defaults(options)
-  const image = typeof seo.image === 'object' ? seo.image?.url : undefined
+  const mediaUrl = typeof seo.image === 'object' ? seo.image?.url : undefined
+  const image = seo.ogImageUrl?.trim() || mediaUrl
+  const supersededImage = options.supersededImage
+  const useReplacement =
+    supersededImage &&
+    (image === supersededImage || image === new URL(supersededImage, OFFICIAL_SITE_URL).href)
   const base = defaults({
     ...options,
     title: seo.title?.trim() || options.title,
     description: seo.description?.trim() || options.description,
-    image: seo.ogImageUrl?.trim() || image || options.image,
+    image: useReplacement ? options.image : image || options.image,
   })
   const canonical = seo.canonical?.trim() || new URL(options.pathname, OFFICIAL_SITE_URL).href
   const title = seo.ogTitle?.trim() || seo.title?.trim() || options.title

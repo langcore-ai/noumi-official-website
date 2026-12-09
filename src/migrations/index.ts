@@ -1,4 +1,6 @@
 import * as backfillAbout from './20261202_170000_backfill_about'
+import * as useCasesSeo from './20261209_151000_use_cases_seo'
+import * as aboutAlbumPhotos from './20261209_150000_about_album_photos'
 import * as aboutLeaderPortraits from './20261201_170000_about_leader_portraits'
 import * as aboutNarrative from './20261201_150000_about_narrative'
 import * as aboutStory from './20261201_120000_about_story'
@@ -112,4 +114,6 @@ export const migrations = [
   { up: aboutLeaderPortraits.up, down: aboutLeaderPortraits.down, name: '20261201_170000_about_leader_portraits' },
   { up: backfillAbout.up, down: backfillAbout.down, name: '20261202_170000_backfill_about' },
   { up: notebookFaqs.up, down: notebookFaqs.down, name: '20261202_180000_notebooklm_faqs' },
+  { up: aboutAlbumPhotos.up, down: aboutAlbumPhotos.down, name: '20261209_150000_about_album_photos' },
+  { up: useCasesSeo.up, down: useCasesSeo.down, name: '20261209_151000_use_cases_seo' },
 ]

@@ -106,6 +106,29 @@ describe('published metadata and menus', () => {
     find.mockResolvedValue({ docs: [] })
     expect(await getManagedJsonLd('/about', { name: 'Default' })).toEqual({ name: 'Default' })
   })
+  it('replaces a superseded CMS share image without overriding a new image', async () => {
+    const supersededImage = '/api/media/file/Noumi-OG-UseCases-1200x630.png'
+    const options = {
+      pathname: '/use-cases',
+      title: 'Noumi.ai | Presales Use Cases',
+      description: 'Presales deliverables',
+      image: '/assets/social/og-use-cases-v2.png',
+      supersededImage,
+    }
+    find.mockResolvedValue({ docs: [{ image: { url: supersededImage } }] })
+    const replaced = await createManagedMetadata(options)
+    const versionedImage = expect.stringContaining('/assets/social/og-use-cases-v2.png')
+    expect(replaced.openGraph).toMatchObject({ images: [{ url: versionedImage }] })
+    expect(replaced.twitter).toMatchObject({
+      card: 'summary_large_image',
+      images: [versionedImage],
+    })
+
+    const newImage = 'https://example.com/new-preview.png'
+    find.mockResolvedValue({ docs: [{ image: { url: supersededImage }, ogImageUrl: newImage }] })
+    const overridden = await createManagedMetadata(options)
+    expect(overridden.openGraph).toMatchObject({ images: [{ url: newImage }] })
+  })
   it('does not activate draft or disabled navigation', async () => {
     findGlobal.mockResolvedValue({ enabled: true, _status: 'draft' })
     expect(await getMenuSettings()).toBeNull()

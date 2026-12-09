@@ -2,6 +2,8 @@
 
 官网后台的 MCP 端点，把 Payload 可管理内容以 MCP Streamable HTTP 暴露给 AI 客户端。业务操作直接调用 Payload Local API，复用现有角色、字段权限、校验、版本和快照 hooks，不复制一套 CMS。
 
+日常连接、创建 Key 和工具调用示例见 [MCP 调用指南](MCP-USAGE.md)。
+
 ## 端点
 
 | 环境 | URL                             |

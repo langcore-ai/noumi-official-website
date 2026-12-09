@@ -64,10 +64,12 @@ export type SupportedTimezones =
 export interface Config {
   auth: {
     users: UserAuthOperations;
+    'mcp-api-keys': McpApiKeyAuthOperations;
   };
   blocks: {};
   collections: {
     users: User;
+    'mcp-api-keys': McpApiKey;
     'seo-configs': SeoConfig;
     media: Media;
     'blog-posts': BlogPost;
@@ -87,6 +89,7 @@ export interface Config {
   collectionsJoins: {};
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
+    'mcp-api-keys': McpApiKeysSelect<false> | McpApiKeysSelect<true>;
     'seo-configs': SeoConfigsSelect<false> | SeoConfigsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     'blog-posts': BlogPostsSelect<false> | BlogPostsSelect<true>;
@@ -131,7 +134,7 @@ export interface Config {
   widgets: {
     collections: CollectionsWidget;
   };
-  user: User;
+  user: User | McpApiKey;
   jobs: {
     tasks: {
       schedulePublish: TaskSchedulePublish;
@@ -144,6 +147,24 @@ export interface Config {
   };
 }
 export interface UserAuthOperations {
+  forgotPassword: {
+    email: string;
+    password: string;
+  };
+  login: {
+    email: string;
+    password: string;
+  };
+  registerFirstUser: {
+    email: string;
+    password: string;
+  };
+  unlock: {
+    email: string;
+    password: string;
+  };
+}
+export interface McpApiKeyAuthOperations {
   forgotPassword: {
     email: string;
     password: string;
@@ -189,6 +210,49 @@ export interface User {
     | null;
   password?: string | null;
   collection: 'users';
+}
+/**
+ * MCP 客户端凭据。创建后启用 API Key 并复制一次；Key 的能力不能超过绑定用户的 Payload 角色。
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "mcp-api-keys".
+ */
+export interface McpApiKey {
+  id: number;
+  /**
+   * 例如：Claude Code、内容运营自动化。
+   */
+  label: string;
+  /**
+   * Key 以该用户的身份执行，并继续受其角色和字段权限限制。
+   */
+  user: number | User;
+  /**
+   * 只授予客户端实际需要的能力；发布、删除、运维建议单独签发 Key，不要默认全开。
+   */
+  scopes: ('read' | 'write' | 'publish' | 'delete' | 'media' | 'ops')[];
+  /**
+   * 关闭后现有 Key 立即失效。
+   */
+  enabled?: boolean | null;
+  /**
+   * 留空表示长期有效；到期后请求直接返回 401。
+   */
+  expiresAt?: string | null;
+  /**
+   * 最近一次成功认证时间，最多每 5 分钟刷新一次。
+   */
+  lastUsedAt?: string | null;
+  /**
+   * 可选备注，不要填写 token 本身。
+   */
+  notes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  enableAPIKey?: boolean | null;
+  apiKey?: string | null;
+  apiKeyIndex?: string | null;
+  collection: 'mcp-api-keys';
 }
 /**
  * 按公开路径配置 SEO，覆盖固定页面、原型页面及内容页。空字段沿用页面原值；发布后生效。
@@ -1120,6 +1184,10 @@ export interface PayloadLockedDocument {
         value: number | User;
       } | null)
     | ({
+        relationTo: 'mcp-api-keys';
+        value: number | McpApiKey;
+      } | null)
+    | ({
         relationTo: 'seo-configs';
         value: number | SeoConfig;
       } | null)
@@ -1156,10 +1224,15 @@ export interface PayloadLockedDocument {
         value: number | Redirect;
       } | null);
   globalSlug?: string | null;
-  user: {
-    relationTo: 'users';
-    value: number | User;
-  };
+  user:
+    | {
+        relationTo: 'users';
+        value: number | User;
+      }
+    | {
+        relationTo: 'mcp-api-keys';
+        value: number | McpApiKey;
+      };
   updatedAt: string;
   createdAt: string;
 }
@@ -1169,10 +1242,15 @@ export interface PayloadLockedDocument {
  */
 export interface PayloadPreference {
   id: number;
-  user: {
-    relationTo: 'users';
-    value: number | User;
-  };
+  user:
+    | {
+        relationTo: 'users';
+        value: number | User;
+      }
+    | {
+        relationTo: 'mcp-api-keys';
+        value: number | McpApiKey;
+      };
   key?: string | null;
   value?:
     | {
@@ -1219,6 +1297,24 @@ export interface UsersSelect<T extends boolean = true> {
         createdAt?: T;
         expiresAt?: T;
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "mcp-api-keys_select".
+ */
+export interface McpApiKeysSelect<T extends boolean = true> {
+  label?: T;
+  user?: T;
+  scopes?: T;
+  enabled?: T;
+  expiresAt?: T;
+  lastUsedAt?: T;
+  notes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  enableAPIKey?: T;
+  apiKey?: T;
+  apiKeyIndex?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

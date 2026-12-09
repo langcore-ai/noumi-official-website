@@ -1,4 +1,5 @@
 import * as backfillAbout from './20261202_170000_backfill_about'
+import * as mcpApiKeys from './20261209_173000_mcp_api_keys'
 import * as useCasesSeo from './20261209_151000_use_cases_seo'
 import * as aboutAlbumPhotos from './20261209_150000_about_album_photos'
 import * as aboutLeaderPortraits from './20261201_170000_about_leader_portraits'
@@ -116,4 +117,5 @@ export const migrations = [
   { up: notebookFaqs.up, down: notebookFaqs.down, name: '20261202_180000_notebooklm_faqs' },
   { up: aboutAlbumPhotos.up, down: aboutAlbumPhotos.down, name: '20261209_150000_about_album_photos' },
   { up: useCasesSeo.up, down: useCasesSeo.down, name: '20261209_151000_use_cases_seo' },
+  { up: mcpApiKeys.up, down: mcpApiKeys.down, name: '20261209_173000_mcp_api_keys' },
 ]

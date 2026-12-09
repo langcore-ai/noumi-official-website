@@ -21,6 +21,7 @@ import { validateRedirect } from './collections/redirectOverrides'
 import { contentCreateAccess, contentUpdateAccess } from './access/cms'
 import { contentDocumentReadAccess, PUBLIC_COLLECTION_VERSIONS } from './lib/site/publishing'
 import { Users } from './collections/Users'
+import { McpApiKeys } from './collections/McpApiKeys'
 import { Media } from './collections/Media'
 import { BlogPosts } from './collections/BlogPosts'
 import { FeaturePages } from './collections/FeaturePages'
@@ -389,6 +390,7 @@ export default buildConfig({
   },
   collections: [
     Users,
+    McpApiKeys,
     withOfficialSnapshotCollectionHooks(SeoConfigs),
     withOfficialSnapshotCollectionHooks(Media),
     withOfficialSnapshotCollectionHooks(BlogPosts),

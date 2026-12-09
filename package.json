@@ -54,6 +54,7 @@
   },
   "dependencies": {
     "@chenglou/pretext": "^0.0.5",
+    "@modelcontextprotocol/sdk": "1.32.2",
     "@opennextjs/cloudflare": "1.20.15",
     "@payloadcms/db-d1-sqlite": "^3.81.0",
     "@payloadcms/live-preview-react": "3.81.0",

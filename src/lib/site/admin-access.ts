@@ -8,6 +8,10 @@ export async function denyNonSiteAdmin(request: Request): Promise<Response | nul
   const { user } = await payload.auth({ headers: request.headers })
   const headers = { 'Cache-Control': 'private, no-store', 'Referrer-Policy': 'no-referrer' }
   if (!user) return Response.json({ error: 'unauthorized' }, { status: 401, headers })
+  // mcp-api-keys 也是 auth collection；绝不能把 Key 文档的 id 当后台用户 id 查角色。
+  if (user.collection === 'mcp-api-keys') {
+    return Response.json({ error: 'forbidden' }, { status: 403, headers })
+  }
   const current = await payload.findByID({ collection: 'users', id: user.id, depth: 0 })
   return hasAnyCmsRole(current, CMS_ADMIN_ROLES)
     ? null

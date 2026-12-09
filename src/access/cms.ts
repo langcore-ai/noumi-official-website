@@ -3,13 +3,27 @@ import type { Access, FieldAccess } from 'payload'
 import type { User } from '@/payload-types'
 
 /** CMS 后台可分配的角色列表 */
-export const CMS_USER_ROLES = ['admin', 'content-editor', 'legal-editor', 'translator', 'viewer'] as const
+export const CMS_USER_ROLES = [
+  'admin',
+  'content-editor',
+  'legal-editor',
+  'translator',
+  'viewer',
+] as const
 
 /** CMS 用户角色 */
 export type CmsUserRole = (typeof CMS_USER_ROLES)[number]
 
 /** 请求上下文里访问控制所需的最小用户结构 */
-type CmsRequestUser = ({ id?: User['id']; roles?: CmsUserRole[] | null }) | null | undefined
+type CmsRequestUser =
+  | {
+      id?: User['id']
+      roles?: CmsUserRole[] | null
+      /** Payload 认证集合；MCP Key 不是后台用户。 */
+      collection?: string
+    }
+  | null
+  | undefined
 
 /** 具备管理员能力的角色 */
 export const CMS_ADMIN_ROLES = ['admin'] as const
@@ -39,9 +53,19 @@ export function getUserRoles(user: CmsRequestUser): CmsUserRole[] {
 }
 
 /**
+ * 判断当前认证主体是否是后台用户。
+ * Payload 允许多个 auth collection；MCP API Key 不能按 Users 的自助规则读取/更新用户。
+ * @param user 当前请求用户
+ * @returns 是否为真实 CMS 用户
+ */
+export function isCmsRequestUser(user: CmsRequestUser): boolean {
+  return Boolean(user && (!user.collection || user.collection === 'users'))
+}
+
+/**
  * 判断当前用户是否具备任一目标角色
  * `admin` 默认拥有所有后台能力，不需要在每次调用时重复写入。
- * @param user 当前请求用户
+ * @param user 当前用户
  * @param roles 目标角色列表
  * @returns 是否命中任一角色
  */
@@ -78,6 +102,11 @@ export const adminOnlyAccess = createRoleAccess(CMS_ADMIN_ROLES)
  */
 export const adminOrSelfAccess: Access = ({ req: { user } }) => {
   if (!user) {
+    return false
+  }
+
+  // MCP API Key 也是 auth collection；拒绝把 Key id 当作 CMS 用户 id。
+  if (!isCmsRequestUser(user as CmsRequestUser)) {
     return false
   }
 

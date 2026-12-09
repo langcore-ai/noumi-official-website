@@ -51,6 +51,7 @@ src/payload.config.ts       Payload configuration and Cloudflare bindings
 worker.ts                   R2 HTML snapshot read/backfill/cron wrapper
 wrangler.jsonc              Worker resources, vars, cron, observability
 docs/HANDOVER.md            Complete implementation and operations guide
+docs/MCP.md                 MCP endpoint, scoped API keys, tools and client setup
 ```
 
 ## Core Flow
@@ -75,6 +76,10 @@ CMS-backed collections:
 CMS globals:
 
 - `site-settings`, `features-page`, `use-cases-page`, `about-page`, `faq-page`, `privacy-page`, `terms-page`, `menu-settings`.
+
+MCP access:
+
+- `mcp-api-keys` is an admin-only auth collection storing scoped Bearer credentials. It is not exposed as CMS content; see [docs/MCP.md](docs/MCP.md) for scopes, endpoint and client setup.
 
 Important boundaries:
 

@@ -29,6 +29,11 @@ it('rejects anonymous users and revoked admin roles before querying Cloud', asyn
   expect((await replayAdminRequest(request(), ['visits'])).status).toBe(403)
   expect(fetch).not.toHaveBeenCalled()
 })
+it('rejects MCP API keys before resolving a same-id CMS user', async () => {
+  mocks.auth.mockResolvedValueOnce({ user: { id: 1, collection: 'mcp-api-keys' } })
+  expect((await replayAdminRequest(request(), ['visits'])).status).toBe(403)
+  expect(mocks.findByID).not.toHaveBeenCalled()
+})
 it('rejects invalid pagination and filters', async () => {
   expect((await replayAdminRequest(request('?offset=-1'), ['visits'])).status).toBe(400)
   expect((await replayAdminRequest(request('?anonymousId=arbitrary'), ['visits'])).status).toBe(400)

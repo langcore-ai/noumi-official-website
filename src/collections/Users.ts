@@ -6,6 +6,7 @@ import {
   CMS_ADMIN_ROLES,
   getUserRoles,
   hasAnyCmsRole,
+  isCmsRequestUser,
 } from '@/access/cms'
 
 /**
@@ -45,6 +46,10 @@ const assignDefaultUserRoles: CollectionBeforeChangeHook = async ({ data, operat
  * @returns 是否允许创建
  */
 const createUserAccess: CollectionConfig['access']['create'] = async ({ req }) => {
+  if (!isCmsRequestUser(req.user)) {
+    return false
+  }
+
   if (hasAnyCmsRole(req.user, CMS_ADMIN_ROLES)) {
     return true
   }
@@ -90,6 +95,10 @@ export const Users: CollectionConfig = {
       ],
       access: {
         read: ({ req: { user }, doc }) => {
+          if (!isCmsRequestUser(user)) {
+            return false
+          }
+
           return hasAnyCmsRole(user, CMS_ADMIN_ROLES) || user?.id === doc?.id
         },
         create: ({ req: { user } }) => hasAnyCmsRole(user, CMS_ADMIN_ROLES),

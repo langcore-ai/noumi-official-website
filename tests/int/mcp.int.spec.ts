@@ -174,6 +174,14 @@ describe('MCP HTTP endpoint', () => {
     )
     expect(badOrigin.status).toBe(403)
 
+    const retiredStagingOrigin = await POST(
+      initializeRequest({
+        authorization: 'Bearer test-key',
+        origin: 'https://preview.staging.noumi.ai',
+      }),
+    )
+    expect(retiredStagingOrigin.status).toBe(403)
+
     expect((await GET(new Request('https://noumi.test/api/mcp'))).status).toBe(405)
     expect((await DELETE(new Request('https://noumi.test/api/mcp'))).status).toBe(405)
 

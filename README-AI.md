@@ -51,7 +51,7 @@ src/payload.config.ts       Payload configuration and Cloudflare bindings
 worker.ts                   R2 HTML snapshot read/backfill/cron wrapper
 wrangler.jsonc              Worker resources, vars, cron, observability
 docs/HANDOVER.md            Complete implementation and operations guide
-docs/MCP.md                 MCP endpoint, scoped API keys, tools and client setup
+docs/MCP.md                 Production-only MCP endpoint, scoped API keys, tools and client setup
 ```
 
 ## Core Flow

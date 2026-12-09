@@ -4,11 +4,12 @@
 
 ## 端点
 
-| 环境            | URL                                        |
-| --------------- | ------------------------------------------ |
-| 生产            | `https://noumi.ai/api/mcp`                 |
-| Staging Preview | `https://preview.staging.noumi.ai/api/mcp` |
-| 本地            | `http://localhost:3000/api/mcp`            |
+| 环境 | URL                             |
+| ---- | ------------------------------- |
+| 生产 | `https://noumi.ai/api/mcp`      |
+| 本地 | `http://localhost:3000/api/mcp` |
+
+MCP 只在正式部署站提供。旧的 Staging/Preview MCP 地址（包括 `preview.staging.noumi.ai`）已停用；不要继续分发或配置这些地址。
 
 协议：MCP Streamable HTTP，JSON-RPC 2.0。当前 SDK 支持到 `2025-11-25`；端点无状态，不签发 `Mcp-Session-Id`，`GET`/`DELETE` 返回 405，`POST` 返回 JSON。
 
@@ -90,7 +91,7 @@ Key 绑定用户继续受现有 Payload access 控制：
   "mcpServers": {
     "noumi-cms": {
       "type": "http",
-      "url": "https://preview.staging.noumi.ai/api/mcp",
+      "url": "https://noumi.ai/api/mcp",
       "headers": {
         "Authorization": "Bearer <MCP API Key>"
       }
@@ -103,7 +104,7 @@ Claude Code：
 
 ```bash
 claude mcp add --transport http noumi-cms \
-  https://preview.staging.noumi.ai/api/mcp \
+  https://noumi.ai/api/mcp \
   --header "Authorization: Bearer <MCP API Key>"
 ```
 
@@ -111,7 +112,7 @@ MCP Inspector 可连接同一 URL，并在 Header 中填 `Authorization: Bearer 
 
 ## 安全边界
 
-- 不接受 Cookie；浏览器请求带 `Origin` 时只允许 `noumi.ai`、`www.noumi.ai`、Preview 和本地回环，其他返回 403。
+- 不接受 Cookie；浏览器请求带 `Origin` 时只允许正式站点、`www` 和本地回环，其他返回 403。
 - 无状态、无 GET SSE，避免 session/长连接在 Worker 上失效。
 - 单次请求上限 4 MiB；工具结果超过 256 KiB 会提示使用 `select` 缩小范围。
 - 返回文档会移除 API Key、密码、session、reset token 等认证字段。
@@ -134,4 +135,4 @@ curl -sS http://localhost:3000/api/mcp \
   --data '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"curl","version":"1"}}}'
 ```
 
-Staging 发布后先检查 `/api/site/health` 的 `revision`，再对目标地址做一次 `initialize` 和 `tools/list`。Preview 会关闭 HTML 快照，因此快照标脏/刷新需要本地或生产路径另行验证。
+正式站发布后先检查 `/api/site/health` 的 `revision`，再对 `https://noumi.ai/api/mcp` 做一次 `initialize` 和 `tools/list`。MCP 不再提供 Staging/Preview 入口；测试请使用本地 `mode:start`，或在正式站使用独立测试 Key。

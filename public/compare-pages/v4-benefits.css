@@ -146,3 +146,12 @@
   .bv-art { aspect-ratio: 1.7; border-radius: 11px; }
 
 }
+
+.bv-copy p.ed-benchmark-summary {
+  margin-top: 0.8em;
+}
+
+.ed-benchmark-summary .ed-benchmark-review {
+  color: var(--accent, #654da5);
+  font-weight: 600;
+}

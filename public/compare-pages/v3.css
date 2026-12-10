@@ -142,3 +142,5 @@ body:has(.ed-page) .mobile-nav__summary::after{
   .ed-showcase .ed-showcase-copy h2 { text-wrap: pretty; }
   .ed-showcase .ed-showcase-copy p { margin-top: 9px; }
 }
+
+.ed-questions summary h3{font:inherit;letter-spacing:inherit;margin:0;color:inherit}

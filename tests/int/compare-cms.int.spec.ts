@@ -45,9 +45,14 @@ describe('published comparison reads', () => {
   it('renders FAQ edits and respects an empty list from Payload', async () => {
     const page = getCompareSeed('noumi-vs-sifthub')!
     const edited = { question: 'A saved question?', answer: 'A saved answer.' }
+    const catalogue = { docs: [page, getCompareSeed('noumi-vs-gong')!] }
     find.mockResolvedValueOnce({ docs: [{ ...page, faqs: [edited] }] })
-    expect((await getOfficialComparePage(page.slug))?.html).toContain(edited.answer)
+      .mockResolvedValueOnce(catalogue)
+    const updated = await getOfficialComparePage(page.slug)
+    expect(updated?.html).toContain(edited.answer)
+    expect(updated?.html).toContain('class="ed-related-card"')
     find.mockResolvedValueOnce({ docs: [{ ...page, faqs: [] }] })
+      .mockResolvedValueOnce(catalogue)
     const cleared = await getOfficialComparePage(page.slug)
     expect(cleared?.html).not.toContain('id="ed-qa"')
     expect(cleared?.schema['@graph'].some((node) => node['@type'] === 'FAQPage')).toBe(false)

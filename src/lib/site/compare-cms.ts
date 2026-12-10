@@ -51,7 +51,7 @@ const getPublishedComparisons = cache(async () => {
     depth: 0,
     select: { slug: true, competitor: true, logo: true },
   })
-  return result.docs.sort((left, right) => left.slug.localeCompare(right.slug))
+  return result.docs
 })
 
 export async function getPublishedComparisonPaths(): Promise<string[]> {

@@ -157,9 +157,10 @@ function comparisonLogo(logo: string | null | undefined) {
 
 function renderRelatedComparisons(slug: string, published: readonly ComparisonLink[]) {
   const group = comparisonGroups.find((item) => item.includes(slug))
-  const priority = group ? published.filter((page) => group.includes(page.slug)) : []
-  const currentIndex = published.findIndex((page) => page.slug === slug)
-  const remaining = [...published.slice(currentIndex + 1), ...published.slice(0, currentIndex + 1)]
+  const sorted = [...published].sort((left, right) => left.slug.localeCompare(right.slug))
+  const priority = group ? sorted.filter((page) => group.includes(page.slug)) : []
+  const currentIndex = sorted.findIndex((page) => page.slug === slug)
+  const remaining = [...sorted.slice(currentIndex + 1), ...sorted.slice(0, currentIndex + 1)]
   const related = [...new Set([...priority, ...remaining])]
     .filter((page) => page.slug !== slug)
     .slice(0, 6)

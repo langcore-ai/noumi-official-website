@@ -1,0 +1,495 @@
+{
+  "noumi-vs-chatgpt": {
+    "accuracy": {
+      "title": "Checking RFP accuracy in general-purpose AI workflows",
+      "context": "For teams using ChatGPT to review an RFP, extraction accuracy determines whether the resulting answer can become a dependable compliance matrix."
+    },
+    "evidence": {
+      "title": "From requirements analysis to an editable compliance workbook",
+      "context": "A ChatGPT-based first pass can help explore requirements. The workbook demonstrates how Noumi structures the resulting evidence and open decisions into a reviewable file."
+    },
+    "parsing": {
+      "title": "Read complex source documents before drafting",
+      "context": "When comparing ChatGPT and Noumi for technical work, test whether each tool keeps a value connected to its source table, diagram and surrounding context."
+    },
+    "outputs": {
+      "title": "From RFP analysis to client-ready files",
+      "context": "A solution consultant using ChatGPT for drafting can inspect the editable proposal, deck, spreadsheet and account brief as examples of the finished deliverables Noumi produces."
+    },
+    "change": {
+      "title": "Keep later requirement changes aligned across deliverables",
+      "context": "For an AI-assisted project, revisions must reach the proposal as well as the analysis that informed it."
+    },
+    "alt": {
+      "contract": "Excel contract deviations worksheet mapping customer clauses, supplier positions and actions for RFP review.",
+      "architecture": "System architecture slide showing the enterprise gateway, main agent and execution components.",
+      "proposal": "Page 24 of an editable Word RFP response with acceptance checks for Word, Excel and PowerPoint.",
+      "matrix": "Structured requirements matrix connecting buyer clauses, proposed capabilities, assessments and evidence.",
+      "response": "Proposal draft section 6.10 showing provisional 8-hour RTO and 24-hour RPO pending addendum verification."
+    }
+  },
+  "noumi-vs-claude": {
+    "accuracy": {
+      "title": "Measure RFP accuracy beyond long-context reasoning",
+      "context": "Claude users evaluating long project documents can compare the ability to retain individual RFP clauses and supporting evidence throughout the review."
+    },
+    "evidence": {
+      "title": "Trace contract terms into a structured workbook",
+      "context": "A long-context conversation about a contract can surface issues. Noumi's worksheet makes the buyer position, supplier position and next review step explicit."
+    },
+    "parsing": {
+      "title": "Preserve table structure and evidence in technical files",
+      "context": "When using Claude for large technical documents, examine whether the extracted structure is suitable for subsequent requirements review and professional drafting."
+    },
+    "outputs": {
+      "title": "Turn long-context analysis into professional deliverables",
+      "context": "For Claude users working on presales, these files show how source-grounded analysis can be applied across a proposal, solution deck, workbook and account brief."
+    },
+    "change": {
+      "title": "Carry revised customer requirements through the project",
+      "context": "Long-context reasoning is especially useful when a customer changes an obligation. The example shows how Noumi carries that decision into separate editable files."
+    },
+    "alt": {
+      "contract": "Contract deviations sheet showing buyer terms against Noumi's position and the proposed next step.",
+      "architecture": "Enterprise agent architecture slide with linked gateway, runtime, project and memory components.",
+      "proposal": "Bid response page 24 with file-format acceptance criteria documented in Word.",
+      "matrix": "Requirement-by-requirement Excel assessment retaining the proposed capability and source evidence.",
+      "response": "Draft proposal text making the revised 8-hour recovery time and 24-hour recovery point conditional on Addendum 01."
+    }
+  },
+  "noumi-vs-gemini": {
+    "accuracy": {
+      "title": "Check RFP extraction across multimodal sources",
+      "context": "For teams exploring Gemini's multimodal assistance, test whether source clauses survive the transition from varied document formats into a structured requirement review."
+    },
+    "evidence": {
+      "title": "Make commercial deviations reviewable in a spreadsheet",
+      "context": "When an AI-assisted review combines several source files, a workbook makes clause-level conclusions and proposed commercial actions easier to check."
+    },
+    "parsing": {
+      "title": "Extract technical relationships from slides and tables",
+      "context": "Gemini users assessing multimodal document work can inspect Noumi's handling of text in architecture slides, test records and interface tables."
+    },
+    "outputs": {
+      "title": "Deliver verifiable presales files from project knowledge",
+      "context": "When the starting material spans several documents, these examples show how Noumi assembles the results into editable customer deliverables."
+    },
+    "change": {
+      "title": "Reconcile changed inputs across the deal",
+      "context": "A new customer clarification needs to update the analysis and the final response, even when the initial work used multiple source formats."
+    },
+    "alt": {
+      "contract": "Structured Excel worksheet comparing customer contract clauses with the supplier position and next action.",
+      "architecture": "Multimodal architecture slide containing diagram labels and relationships between agent layers.",
+      "proposal": "RFP response page 24 documenting acceptance checks for three editable Office file formats.",
+      "matrix": "Requirements workbook excerpt connecting source clauses with proposed capabilities and assessment evidence.",
+      "response": "Proposal section recording the revised RTO and RPO targets and the outstanding verification condition."
+    }
+  },
+  "noumi-vs-microsoft-365-copilot": {
+    "accuracy": {
+      "title": "Check requirement accuracy before producing Office files",
+      "context": "For teams using Microsoft 365 Copilot inside everyday Office applications, evaluate how accurately a complex RFP is converted into requirements and identified gaps."
+    },
+    "evidence": {
+      "title": "Make the Excel review a source for proposal drafting",
+      "context": "Noumi's workbook provides a structured technical review that can be inspected alongside the Word response, keeping unresolved commercial terms visible."
+    },
+    "parsing": {
+      "title": "Preserve technical document evidence across file formats",
+      "context": "When using Office-based workflows, technical source material may arrive as screenshots, slides and PDFs. Review how Noumi extracts their structure before drafting."
+    },
+    "outputs": {
+      "title": "Review connected Word, Excel and PowerPoint deliverables",
+      "context": "Microsoft 365 Copilot users can inspect how Noumi's Word response, Excel workbook and presentation carry project-specific evidence into familiar editable formats."
+    },
+    "change": {
+      "title": "Align the matrix and Word proposal after a revision",
+      "context": "Across Office files, a revised requirement needs consistent wording and a traceable approval condition."
+    },
+    "alt": {
+      "contract": "Excel contract review sheet showing buyer clauses, supplier terms and the next decision.",
+      "architecture": "System architecture slide showing the gateway, agent runtime and project management relationships.",
+      "proposal": "Word response page 24 showing editable Word, Excel and PowerPoint deliverable acceptance checks.",
+      "matrix": "Excel requirements sheet with individual clauses, capability, assessment and evidence columns.",
+      "response": "Word proposal section 6.10 documenting revised recovery targets subject to Addendum 01."
+    }
+  },
+  "noumi-vs-sifthub": {
+    "accuracy": {
+      "title": "Validate discovery evidence before drafting RFP answers",
+      "context": "For teams comparing SiftHub's response and sales enablement workflows, the test illustrates the importance of mapping requirements and gaps accurately before preparing answers."
+    },
+    "evidence": {
+      "title": "Review the bid position behind the answer library",
+      "context": "A reusable response can be informed by a project-specific review of buyer terms, product fit and the next action recorded in Noumi's workbook."
+    },
+    "parsing": {
+      "title": "Parse complex specifications for source-grounded answers",
+      "context": "Before adapting an answer to a particular deal, inspect how Noumi reads the diagrams and tables that contain project-specific technical evidence."
+    },
+    "outputs": {
+      "title": "Move from sales enablement to complete technical artifacts",
+      "context": "SiftHub users can inspect the specialist files a solution consultant might need alongside an answer, including an editable deck and contract review workbook."
+    },
+    "change": {
+      "title": "Keep discovery-to-response context consistent",
+      "context": "A customer clarification needs to reach the relevant proposal and matrix as the deal moves from discovery to response."
+    },
+    "alt": {
+      "contract": "Contract deviations review for a bid, showing proposed responses to buyer terms and next steps.",
+      "architecture": "Architecture source slide detailing enterprise entry, execution, collaboration and delivery layers.",
+      "proposal": "Editable RFP response page 24 with the customer file acceptance checks.",
+      "matrix": "Requirements matrix recording deal-specific clauses, proposed capabilities and supporting assessment evidence.",
+      "response": "Proposal draft excerpt with conditional RTO and RPO commitments following a customer clarification."
+    }
+  },
+  "noumi-vs-loopio": {
+    "accuracy": {
+      "title": "Assess bid gaps before reusing RFP answers",
+      "context": "For teams using Loopio to manage approved answers, requirements extraction and gap detection are a useful way to assess the quality of the review that precedes response writing."
+    },
+    "evidence": {
+      "title": "Resolve contract deviations before finalizing the response",
+      "context": "A project-specific review makes it easier to decide which response language can be approved, which requires customer clarification and which needs a commercial decision."
+    },
+    "parsing": {
+      "title": "Read source requirements before matching responses",
+      "context": "Complex clauses may appear in tables, slides or diagrams. Noumi's parsing examples show how to preserve those details for subsequent answer preparation."
+    },
+    "outputs": {
+      "title": "Build the technical package alongside the RFP response",
+      "context": "Loopio users evaluating complementary solution work can inspect the editable response, compliance workbook, presentation and discovery brief as connected bid artifacts."
+    },
+    "change": {
+      "title": "Update the response when an RFP addendum changes a commitment",
+      "context": "Approved language needs review when the buyer revises a contractual objective. This example shows the condition carried across the relevant files."
+    },
+    "alt": {
+      "contract": "Contract Deviations tab recording buyer terms, supplier positions and proposed bid actions.",
+      "architecture": "Source architecture diagram showing technical components and connections used in document review.",
+      "proposal": "Page 24 of the full bid response documenting Word, Excel and PowerPoint acceptance requirements.",
+      "matrix": "RFP review worksheet separating customer requirements, product capability, assessment and evidence.",
+      "response": "Proposal section 6.10 showing provisional recovery commitments until Addendum 01 is verified."
+    }
+  },
+  "noumi-vs-responsive": {
+    "accuracy": {
+      "title": "Measure the accuracy of evidence behind response governance",
+      "context": "When comparing Responsive and Noumi, a useful first question is whether technical requirements and deviations are correctly captured before a response enters review."
+    },
+    "evidence": {
+      "title": "Bring project-specific deviations into the review workflow",
+      "context": "The workbook places the buyer's clause, supplier position and next decision together, helping reviewers assess the technical and commercial evidence behind an enterprise bid."
+    },
+    "parsing": {
+      "title": "Preserve complex source evidence for cross-team reviews",
+      "context": "When sales, technical and commercial teams collaborate on a response, clear source structure helps each reviewer trace the details relevant to their approval."
+    },
+    "outputs": {
+      "title": "Prepare the editable technical deliverables behind an enterprise bid",
+      "context": "Responsive users can inspect the files a specialist team might produce alongside a governed response, from implementation planning to an evidence-backed matrix."
+    },
+    "change": {
+      "title": "Propagate changed obligations across reviewed bid artifacts",
+      "context": "The addendum example highlights the importance of keeping a provisional commitment consistent across the artifacts reviewers will examine."
+    },
+    "alt": {
+      "contract": "Contract deviations workbook for review of buyer obligations, supplier positions and handling decisions.",
+      "architecture": "Enterprise architecture source slide showing named components across core execution and collaboration layers.",
+      "proposal": "Bid response page 24 containing editable deliverable acceptance checks for technical reviewers.",
+      "matrix": "Requirements worksheet documenting buyer clauses, capability assessments and supporting evidence for review.",
+      "response": "Draft response text documenting revised recovery time and recovery point targets with a verification gate."
+    }
+  },
+  "noumi-vs-qorusdocs": {
+    "accuracy": {
+      "title": "Validate RFP inputs before assembling branded proposals",
+      "context": "For QorusDocs users assembling proposals with approved templates, requirements extraction is an important step before deciding what technical content belongs in the document."
+    },
+    "evidence": {
+      "title": "Trace the contractual substance behind proposal wording",
+      "context": "The compliance workbook records the buyer terms and Noumi's suggested handling so a proposal reviewer can inspect the substance behind a polished document."
+    },
+    "parsing": {
+      "title": "Extract source structure for technical proposal sections",
+      "context": "Architecture slides, test records and interface tables can contain important proposal inputs. Noumi's parsing example shows the source relationships behind the resulting text."
+    },
+    "outputs": {
+      "title": "Combine a proposal template with editable technical deliverables",
+      "context": "For teams using QorusDocs to assemble proposal documents, these examples show how Noumi's underlying technical analysis supports the Word response, deck and workbook."
+    },
+    "change": {
+      "title": "Preserve approved templates while updating changed requirements",
+      "context": "When customer commitments change, updating the relevant matrix and proposal wording helps maintain consistency within the established document structure."
+    },
+    "alt": {
+      "contract": "Excel worksheet comparing customer contract terms, Noumi's standard position and proposed wording actions.",
+      "architecture": "Architecture diagram source slide with gateway, agent runtime and integration components.",
+      "proposal": "Page 24 of a Word proposal response describing acceptance checks for editable deliverables.",
+      "matrix": "Compliance review worksheet with buyer clauses, solution capability, assessment and supporting evidence.",
+      "response": "Word proposal excerpt showing how revised recovery commitments are qualified pending addendum review."
+    }
+  },
+  "noumi-vs-inventive-ai": {
+    "accuracy": {
+      "title": "Measure requirement and deviation extraction before answer generation",
+      "context": "For teams exploring Inventive AI's questionnaire workflows, compare the evidence gathered for each requirement and whether gaps are identified before drafting a response."
+    },
+    "evidence": {
+      "title": "Turn source-traced answers into a reviewable bid workbook",
+      "context": "A project-specific workbook brings buyer clauses, alternatives and proposed actions together so an answer can be reviewed alongside related contractual decisions."
+    },
+    "parsing": {
+      "title": "Extract technical evidence for complex questionnaires",
+      "context": "Tables, field records and diagrams may supply evidence needed for a questionnaire. Noumi's parsing walkthrough shows how that information is organized for reuse."
+    },
+    "outputs": {
+      "title": "Extend source-grounded answers into editable deal deliverables",
+      "context": "Inventive AI users evaluating the wider solution workflow can inspect the proposal, deck, matrix and discovery brief that Noumi produces from project material."
+    },
+    "change": {
+      "title": "Keep a questionnaire response and proposal aligned",
+      "context": "When a buyer changes a recovery requirement, the relevant answer, assessment and proposal wording need to reflect the same provisional condition."
+    },
+    "alt": {
+      "contract": "Contract deviations workbook linking buyer clauses with supplier positions and proposed follow-up actions.",
+      "architecture": "System architecture source diagram with labeled runtime, collaboration and integration relationships.",
+      "proposal": "Customer RFP response page 24 setting out acceptance checks for editable files.",
+      "matrix": "Requirement matrix mapping clauses to proposed capability, fit assessment and evidence.",
+      "response": "Proposal draft recording the revised recovery targets and the condition that the addendum be verified."
+    }
+  },
+  "noumi-vs-vivun": {
+    "accuracy": {
+      "title": "Check RFP analysis after technical discovery",
+      "context": "For teams using Vivun to support presales conversations, an accurate RFP review is useful when a deal moves into written requirements and technical assessment."
+    },
+    "evidence": {
+      "title": "Convert discovery questions into a structured bid review",
+      "context": "The workbook captures buyer clauses, solution positions and the next step, supporting the consultant's transition from discovery to documented bid conditions."
+    },
+    "parsing": {
+      "title": "Read technical specifications that complement live discovery",
+      "context": "Customer conversations often need to be combined with diagrams and source documents. The parsing examples illustrate how Noumi retains their technical structure."
+    },
+    "outputs": {
+      "title": "Create the technical artifacts that follow a presales call",
+      "context": "Vivun users comparing solution workflows can inspect the editable proposal, implementation plan, evidence matrix and account research brief produced for subsequent deal work."
+    },
+    "change": {
+      "title": "Carry new customer clarification into the delivery plan",
+      "context": "Once a technical commitment is revised, the matrix and proposal must reflect the same condition for downstream review."
+    },
+    "alt": {
+      "contract": "Bid conditions worksheet comparing buyer clauses, supplier terms and recommended next actions.",
+      "architecture": "Architecture slide showing enterprise gateway, agent runtime and project collaboration components.",
+      "proposal": "Customer bid response page 24 with acceptance checks for editable Word, Excel and PowerPoint files.",
+      "matrix": "Technical requirements review worksheet with capabilities, assessments and supporting evidence.",
+      "response": "Proposal draft section 6.10 showing conditional 8-hour RTO and 24-hour RPO targets."
+    }
+  },
+  "noumi-vs-gong": {
+    "accuracy": {
+      "title": "Review RFP accuracy beyond the meeting record",
+      "context": "For Gong users who capture customer conversations, the benchmark is relevant when a solution consultant turns later written requirements into a reviewable compliance assessment."
+    },
+    "evidence": {
+      "title": "Translate customer commitments into documented next actions",
+      "context": "The worksheet shows how contractual clauses, supplier positions and follow-up actions can be made explicit during technical deal review."
+    },
+    "parsing": {
+      "title": "Combine call context with technical source documents",
+      "context": "When a deal moves from a transcript to technical qualification, inspect how Noumi reads architecture slides, field test records and interface plans."
+    },
+    "outputs": {
+      "title": "Turn customer insights into complete solution deliverables",
+      "context": "Gong users can inspect how the resulting customer context can be captured in an editable technical proposal, roadmap, compliance matrix and discovery brief."
+    },
+    "change": {
+      "title": "Carry changed customer commitments into both deal artifacts",
+      "context": "A new clarification should reach the contractual proposal and the evidence matrix after a conversation or written addendum."
+    },
+    "alt": {
+      "contract": "Contract deviations worksheet showing customer clauses, supplier position and follow-up actions for deal review.",
+      "architecture": "Technical architecture source slide showing connected components of the enterprise agent system.",
+      "proposal": "Editable RFP response page 24 specifying file acceptance checks for customer handover.",
+      "matrix": "Requirements matrix documenting buyer clauses, proposed capability and evidence for technical assessment.",
+      "response": "Proposal excerpt recording the revised recovery commitments with a condition to verify the customer addendum."
+    }
+  },
+  "noumi-vs-notebooklm": {
+    "accuracy": {
+      "title": "Measure requirement extraction across grounded sources",
+      "context": "For NotebookLM users exploring source-grounded research, the benchmark tests a practical downstream task: capturing RFP requirements and technical deviations."
+    },
+    "evidence": {
+      "title": "Move source-grounded findings into an editable workbook",
+      "context": "A source review can reveal contractual issues. Noumi's worksheet makes those findings inspectable alongside the buyer terms and proposed actions."
+    },
+    "parsing": {
+      "title": "Inspect document structure beyond source Q&A",
+      "context": "Technical source understanding includes table relationships and diagram labels. The examples show how Noumi structures these details for further analysis."
+    },
+    "outputs": {
+      "title": "Turn source research into editable client files",
+      "context": "NotebookLM users can inspect the deliverables that follow source investigation, including an editable proposal, roadmap, requirements matrix and sourced account research."
+    },
+    "change": {
+      "title": "Update conclusions when the underlying evidence changes",
+      "context": "When an addendum revises a requirement, source-grounded conclusions and final files need to reflect the same new condition."
+    },
+    "alt": {
+      "contract": "Contract deviations spreadsheet displaying source clauses, supplier positions and proposed next steps.",
+      "architecture": "Source architecture slide with labeled layers, components and connections.",
+      "proposal": "Bid response page 24 capturing Word, Excel and PowerPoint acceptance checks in an editable document.",
+      "matrix": "Excel source review matrix showing requirements, capability assessments and supporting evidence.",
+      "response": "Proposal section describing revised recovery targets as conditional on validating Addendum 01."
+    }
+  },
+  "noumi-vs-youmind": {
+    "accuracy": {
+      "title": "Check RFP accuracy after collecting research material",
+      "context": "For YouMind users gathering research and references, the benchmark illustrates a more structured use of source material when preparing an enterprise bid."
+    },
+    "evidence": {
+      "title": "Organize bid evidence into a reviewable matrix",
+      "context": "A collection of sources becomes actionable when the consultant can track the buyer's clauses, supplier positions and next steps together."
+    },
+    "parsing": {
+      "title": "Extract structured technical detail from gathered files",
+      "context": "Research collections can include slides, records and screenshots. Noumi's walkthrough shows how document relationships are preserved for subsequent deal work."
+    },
+    "outputs": {
+      "title": "Turn research and references into professional presales files",
+      "context": "YouMind users comparing workflows can inspect the technical proposal, delivery roadmap, compliance matrix and account brief as examples of editable customer-facing work."
+    },
+    "change": {
+      "title": "Keep outputs current as the research context evolves",
+      "context": "A new buyer clarification may invalidate an earlier decision. The evidence matrix and proposal show how the revised position remains coordinated."
+    },
+    "alt": {
+      "contract": "Excel contract review worksheet organizing buyer terms, supplier positions and proposed actions.",
+      "architecture": "Technical architecture slide showing component labels and their logical connections.",
+      "proposal": "Page 24 of an editable bid response documenting the requested file-format acceptance checks.",
+      "matrix": "Requirements analysis workbook linking buyer clauses to proposed capabilities and evidence.",
+      "response": "Proposal draft with the latest eight-hour and 24-hour recovery targets pending addendum verification."
+    }
+  },
+  "noumi-vs-remio": {
+    "accuracy": {
+      "title": "Assess requirement extraction from retained project knowledge",
+      "context": "For remio users working with a personal knowledge hub, RFP analysis is a useful test when retrieved context needs to support a technical bid review."
+    },
+    "evidence": {
+      "title": "Turn remembered context into documented bid decisions",
+      "context": "The workbook gives project knowledge a reviewable form by connecting buyer clauses, supplier positions and proposed actions."
+    },
+    "parsing": {
+      "title": "Preserve technical structure in retrieved project material",
+      "context": "A useful knowledge workflow must retain details in architecture slides, field records and interface tables when they become input to a customer deliverable."
+    },
+    "outputs": {
+      "title": "Convert personal knowledge into client-ready presales files",
+      "context": "remio users evaluating a solution workflow can inspect how Noumi turns organized project material into an editable proposal, deck, matrix and account brief."
+    },
+    "change": {
+      "title": "Apply new information consistently across deal files",
+      "context": "When customer requirements change, the latest context must be reflected in separate deliverables that share a commitment."
+    },
+    "alt": {
+      "contract": "Contract Deviations spreadsheet bringing customer terms, supplier positions and next decisions into one review.",
+      "architecture": "Enterprise agent architecture slide showing the gateway, runtime, collaboration and memory system.",
+      "proposal": "Word RFP response page 24 recording acceptance criteria for editable deliverables.",
+      "matrix": "Project requirements matrix showing clauses, proposed capability, assessments and source evidence.",
+      "response": "Proposal section 6.10 with provisional recovery commitments and an explicit verification condition."
+    }
+  },
+  "noumi-vs-notion": {
+    "accuracy": {
+      "title": "Check the requirements evidence behind internal project docs",
+      "context": "For Notion users organizing deal knowledge in team pages and databases, the benchmark demonstrates the importance of accurate source extraction before creating a compliance review."
+    },
+    "evidence": {
+      "title": "Turn project notes into an auditable requirements workbook",
+      "context": "A collaborative source of truth can inform technical review. Noumi's workbook gives buyer clauses, proposed positions and next actions a structured form."
+    },
+    "parsing": {
+      "title": "Read the technical files behind team knowledge",
+      "context": "Architecture slides, test records and interface plans contain details that may need to be reflected in team documentation and deal artifacts."
+    },
+    "outputs": {
+      "title": "Create editable client deliverables from organized team context",
+      "context": "Notion users comparing external deliverable workflows can inspect Word, presentation and Excel examples built from technical project material."
+    },
+    "change": {
+      "title": "Keep team context and external commitments synchronized",
+      "context": "When a requirement changes, the relevant customer-facing files need to reflect the same decision as the team's working context."
+    },
+    "alt": {
+      "contract": "Contract review spreadsheet with buyer terms, Noumi's position and proposed follow-up actions.",
+      "architecture": "System architecture source slide depicting enterprise agent layers and component relationships.",
+      "proposal": "Bid response page 24 outlining editable Word, Excel and PowerPoint acceptance checks.",
+      "matrix": "Structured Excel requirement review linking buyer clauses, capabilities and assessment evidence.",
+      "response": "Customer-facing proposal draft documenting revised recovery targets pending verification of Addendum 01."
+    }
+  },
+  "noumi-vs-gamma": {
+    "accuracy": {
+      "title": "Validate technical requirements before creating solution slides",
+      "context": "For Gamma users drafting presentations from a prompt or outline, the RFP benchmark highlights the importance of reviewing requirements and gaps before structuring a technical story."
+    },
+    "evidence": {
+      "title": "Build the technical foundation behind the solution deck",
+      "context": "The compliance workbook gives a presenter evidence for fit claims and unresolved contract issues before those points are reflected in a customer presentation."
+    },
+    "parsing": {
+      "title": "Read architecture diagrams and tables before presenting them",
+      "context": "When preparing a technical deck, the details behind diagrams and data must survive source extraction. Noumi's examples show how those relationships are represented."
+    },
+    "outputs": {
+      "title": "Create a solution deck supported by proposal and workbook evidence",
+      "context": "Gamma users can inspect an editable presentation roadmap alongside the corresponding bid response, requirements matrix and account research so slide content has a technical basis."
+    },
+    "change": {
+      "title": "Maintain presentation and proposal accuracy after requirement changes",
+      "context": "A revised commitment needs to be checked in the evidence and written proposal before it becomes part of the customer-facing solution story."
+    },
+    "alt": {
+      "contract": "Contract Deviations worksheet exposing the contractual positions and next actions behind a solution deck.",
+      "architecture": "Architecture slide source diagram showing named system components and their connections.",
+      "proposal": "Page 24 of the bid response recording acceptance checks for the editable files supporting the presentation.",
+      "matrix": "Compliance matrix showing customer requirements, proposed solution capability and evidence behind the deck.",
+      "response": "Written proposal section making revised recovery commitments conditional on verification of the addendum."
+    }
+  },
+  "noumi-vs-beautiful-ai": {
+    "accuracy": {
+      "title": "Review RFP evidence before designing polished slides",
+      "context": "For Beautiful.ai users building brand-consistent presentations, the benchmark illustrates the need for accurate requirements and deviation analysis behind the slide content."
+    },
+    "evidence": {
+      "title": "Build a reviewable source for technical presentation claims",
+      "context": "The contract deviations worksheet gives consultants a structured way to verify buyer clauses and supplier positions before presenting a proposed solution."
+    },
+    "parsing": {
+      "title": "Extract source details that inform architecture and delivery slides",
+      "context": "A brand-consistent presentation still depends on accurate technical input. Noumi's examples show architecture labels, test data and interface relationships preserved for further use."
+    },
+    "outputs": {
+      "title": "Pair polished solution plans with verified supporting deliverables",
+      "context": "Beautiful.ai users can inspect the editable roadmap and interface plan alongside the Word proposal and requirements workbook that provide the supporting business and technical context."
+    },
+    "change": {
+      "title": "Keep the proposal evidence up to date before a customer presentation",
+      "context": "When a customer revises a contractual requirement, verify the matrix and written commitment before refreshing related presentation materials."
+    },
+    "alt": {
+      "contract": "Excel contract deviations sheet showing the buyer clause, supplier position and action underlying technical presentation claims.",
+      "architecture": "Source architecture slide with enterprise agent components and relationships for technical review.",
+      "proposal": "Bid response page 24 documenting acceptance checks for Word, Excel and PowerPoint output.",
+      "matrix": "Requirements worksheet showing the technical evidence and assessment behind proposed solution claims.",
+      "response": "Proposal draft documenting conditional eight-hour RTO and 24-hour RPO before final customer presentation."
+    }
+  }
+}

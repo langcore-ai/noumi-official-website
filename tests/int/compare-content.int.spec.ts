@@ -3,6 +3,7 @@ import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 import chatgpt from '@/app/(frontend)/compare/chatgpt.json'
+import proofCopy from '@/lib/site/compare-proof-copy.json'
 import { comparePageSeeds, getCompareSeed, renderComparePage } from '@/lib/site/compare-content'
 
 function documentFor(slug: string) {
@@ -39,29 +40,76 @@ describe('comparison content catalogue', () => {
       'team-wide RFP responses and sales enablement',
     )
     expect(doc.querySelectorAll('.ed-compare-table tbody tr')).toHaveLength(8)
-    expect(doc.querySelector('.ed-comparison-heading > h2')?.textContent).toBe(page.sectionTitle)
+    expect(doc.querySelector('.ed-comparison-heading > h2')?.textContent).toBe(
+      `Noumi vs ${page.competitor}: ${page.sectionTitle}`,
+    )
     expect(
       documentFor('noumi-vs-chatgpt').querySelector('.ed-compare-table tbody tr:last-child')
         ?.textContent,
     ).toContain('Built for presales value out of the box.')
   })
 
-  it('keeps the shared product demonstrations byte-identical on every page', () => {
-    const start = '<section class="bv-accuracy'
-    const end = '<section class="ed-reading ed-questions"'
-    const original = chatgpt.html.slice(chatgpt.html.indexOf(start), chatgpt.html.indexOf(end))
+  it('tailors the five proof sections to each competitor while preserving underlying evidence', () => {
+    const original = new DOMParser().parseFromString(chatgpt.html, 'text/html')
+    const sections = {
+      accuracy: '#accuracy',
+      evidence: '#evidence',
+      parsing: '#document-understanding',
+      outputs: '#sample-files',
+      change: '#deal-change',
+    } as const
+    const titles = new Set<string>()
+    const contexts = new Set<string>()
+    const attributes = (root: Element) =>
+      [...root.querySelectorAll('[src], [href]')].map((node) => [
+        node.getAttribute('src'),
+        node.getAttribute('href'),
+      ])
+
     for (const content of comparePageSeeds) {
+      const copy = proofCopy[content.slug as keyof typeof proofCopy]
+      expect(copy).toBeDefined()
       const rendered = renderComparePage(content)
-      expect(rendered.html.slice(rendered.html.indexOf(start), rendered.html.indexOf(end))).toBe(
-        original,
+      const doc = new DOMParser().parseFromString(rendered.html, 'text/html')
+      for (const key of Object.keys(sections) as (keyof typeof sections)[]) {
+        const previous = original.querySelector(sections[key])!
+        const current = doc.querySelector(sections[key])!
+        const heading = current.querySelector('h2')?.textContent
+        expect(heading).toBe(copy[key].title)
+        expect(titles.has(heading!)).toBe(false)
+        titles.add(heading!)
+        expect(current.textContent).toContain(copy[key].context)
+        expect(contexts.has(copy[key].context)).toBe(false)
+        contexts.add(copy[key].context)
+        expect(attributes(current)).toEqual(attributes(previous))
+        for (const paragraph of previous.querySelectorAll('p')) {
+          expect(current.textContent).toContain(paragraph.textContent)
+        }
+      }
+      expect(doc.querySelector('#accuracy .bv-benchmark')?.innerHTML).toBe(
+        original.querySelector('#accuracy .bv-benchmark')?.innerHTML,
+      )
+      expect(doc.querySelector('#evidence img')?.getAttribute('alt')).toBe(copy.alt.contract)
+      expect(doc.querySelector('#document-understanding img[alt]')?.getAttribute('alt')).toBe(
+        copy.alt.architecture,
+      )
+      expect(
+        doc.querySelector('#sample-files img[src$="proposal-24.webp"]')?.getAttribute('alt'),
+      ).toBe(copy.alt.proposal)
+      expect(
+        doc.querySelector('#sample-files img[src$="requirements-sheet.webp"]')?.getAttribute('alt'),
+      ).toBe(copy.alt.matrix)
+      expect(doc.querySelector('#deal-change img[src$="response.webp"]')?.getAttribute('alt')).toBe(
+        copy.alt.response,
       )
       expect(rendered.path).toBe(`/compare/${content.slug}`)
       expect(rendered.schema['@graph'][0]['@id']).toBe(`https://noumi.ai${rendered.path}`)
-      const doc = new DOMParser().parseFromString(rendered.html, 'text/html')
       if (content.competitor !== 'ChatGPT') {
         expect(doc.querySelector('.ed-questions')?.textContent).not.toContain('ChatGPT')
       }
     }
+    expect(titles.size).toBe(85)
+    expect(contexts.size).toBe(85)
   })
 
   it('uses local brand assets that exist', () => {

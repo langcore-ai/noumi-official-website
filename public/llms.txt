@@ -1,98 +1,30 @@
-# Noumi - AI Personal Assistant
+# Noumi
 
-> Autonomous AI Personal Assistant: Built to Actually Do the Work.
+> Noumi is the trustworthy AI teammate for presales and solution consultants. It helps teams turn complex requirements into client-ready deliverables they can verify and share.
 
-## About
+Noumi is designed for work across a deal, from discovery and requirements review to proposals, solution presentations and handoff. It works with project files such as RFPs, specifications and Excel workbooks. Teams can extract and break down requirements, match them to product capabilities, flag gaps for review and trace findings back to their source material.
 
-Noumi is an AI personal assistant that works like a colleague — understanding context, managing tasks, and delivering results without constant prompting.
+Common deliverables include editable Word proposals, Excel requirements and compliance matrices, ROI models, PowerPoint solution decks and architecture diagrams. Use the linked pages for current examples, product details, pricing and security information.
 
-**Website:** https://noumi.ai
-**Product Type:** AI Personal Assistant
-**Target Users:** Product Managers, Solutions Engineers, Journalists, Content Creators, Knowledge Workers
+## Product and examples
 
-## Core Features
+- [Noumi homepage](https://noumi.ai/): Product overview and positioning.
+- [Features](https://noumi.ai/features): Specialist capabilities, project context and reusable ways of working.
+- [Presales use cases](https://noumi.ai/use-cases): Examples of deliverables from discovery through sign-off, with sample outputs.
+- [All comparisons](https://noumi.ai/compare): Compare Noumi with other tools used by presales and solution consultants.
+- [Noumi vs Claude](https://noumi.ai/compare/noumi-vs-claude): Long-document reasoning, requirements review and client-ready deliverables.
+- [Noumi vs Loopio](https://noumi.ai/compare/noumi-vs-loopio): Approved answer libraries, bid gap review and technical proposal deliverables.
 
-### Persistent Memory
-Noumi remembers your work context, preferences, and project history across sessions. It builds a continuous understanding of your goals and working style.
+## Pricing, trust and support
 
-**URL:** https://noumi.ai/features/persistent-memory
+- [Pricing](https://noumi.ai/pricing): Current plans and billing information.
+- [Security and compliance](https://noumi.ai/security): Data protection, infrastructure and compliance practices.
+- [FAQ](https://noumi.ai/faqs): Common questions about Noumi.
+- [About Noumi](https://noumi.ai/about): Company, team and mission.
+- [Contact Noumi](https://noumi.ai/contact): Contact information.
 
-### Autonomous Execution
-Noumi takes initiative to complete tasks end-to-end without constant prompting. It breaks down complex requests, executes steps, and delivers finished results.
+## Optional
 
-**URL:** https://noumi.ai/features/autonomous-execution
-
-### Self-Evolving Skills
-Noumi learns from your corrections and feedback, continuously improving its performance on your specific workflows and tasks.
-
-**URL:** https://noumi.ai/features/self-evolving-skills
-
-## Use Cases
-
-### Product Manager
-PRD writing, feature planning, user research synthesis, roadmap documentation, stakeholder communication.
-
-**URL:** https://noumi.ai/use-cases/product-manager
-
-### Solutions Engineer
-Technical documentation, demo preparation, customer onboarding, proof-of-concept development, integration guides.
-
-**URL:** https://noumi.ai/use-cases/solutions-engineer
-
-### Journalist
-Interview transcription, article drafting, fact-checking, source management, editorial workflow automation.
-
-**URL:** https://noumi.ai/use-cases/journalist
-
-## Key Pages
-
-- **Homepage:** https://noumi.ai/
-- **Features:** https://noumi.ai/features
-- **Pricing:** https://noumi.ai/pricing
-- **About:** https://noumi.ai/about
-- **FAQ:** https://noumi.ai/faqs
-- **Blog:** https://noumi.ai/blog
-- **Contact:** https://noumi.ai/contact
-- **Privacy Policy:** https://noumi.ai/privacy
-- **Terms of Service:** https://noumi.ai/terms
-
-## Recent Blog Posts
-
-- **How to Use AI Proposal Generator** (2026-05-16) - https://noumi.ai/blog/how-to-use-ai-proposal-generator
-- **How to Work with AI Employee** (2026-05-15) - https://noumi.ai/blog/how-to-work-with-ai-employee
-- **How to Organize Files with AI** (2026-05-15) - https://noumi.ai/blog/how-to-organize-files-with-ai
-- **Best Long Term Memory AI Tools** (2026-05-15) - https://noumi.ai/blog/best-long-term-memory-ai-tools
-- **How to Use AI Writing Assistant** (2026-05-14) - https://noumi.ai/blog/how-to-use-ai-writing-assistant
-- **OpenAI Codex Alternatives** (2026-05-14) - https://noumi.ai/blog/openai-codex-alternatives
-- **How to Create AI Skills** (2026-05-13) - https://noumi.ai/blog/how-to-create-ai-skills
-- **Best AI Marketing Tools** (2026-05-13) - https://noumi.ai/blog/best-ai-marketing-tools
-
-## Company Information
-
-**Founded:** 2024
-**Headquarters:** China
-**Product Status:** Currently in beta/early access
-**Contact:** Available via website contact form
-
-## Privacy & Legal
-
-- **Privacy Policy:** https://noumi.ai/privacy
-- **Terms of Service:** https://noumi.ai/terms
-
-## Key Differentiators
-
-Unlike traditional AI assistants that require detailed prompting for every task, Noumi:
-- Works autonomously with minimal supervision
-- Maintains long-term memory of your projects and preferences
-- Learns and adapts to your specific workflows
-- Delivers complete, production-ready outputs rather than suggestions
-
-## Target Keywords
-
-AI personal assistant, autonomous AI assistant, AI with memory, AI colleague, AI task automation, AI workflow assistant, persistent memory AI, self-improving AI
-
----
-
-**Last Updated:** 2026-05-18
-**Format:** llms.txt v1.0
-**For AI Search Engines:** This file provides structured information about Noumi for LLM-based search engines and AI assistants.
+- [Noumi blog](https://noumi.ai/blog): Guides and product updates for presales and solution work.
+- [Privacy policy](https://noumi.ai/privacy): Privacy and data handling terms.
+- [Terms of service](https://noumi.ai/terms): Terms for using the service.

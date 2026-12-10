@@ -25,3 +25,126 @@
     margin-top: 0.12em;
   }
 }
+
+.ed-breadcrumb {
+  padding-top: clamp(16px, 2vw, 28px);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.ed-breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  list-style: none;
+}
+
+.ed-breadcrumb li + li::before {
+  content: '/';
+  margin-right: 10px;
+  color: #897f92;
+}
+
+.ed-breadcrumb a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ed-detail-intro:has(.ed-hero-actions) {
+  padding-top: clamp(22px, 3vw, 42px);
+}
+
+.ed-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.ed-hero-actions .ed-primary {
+  margin: 0;
+  border: 1px solid #c9c3ce;
+  background: transparent;
+  color: var(--ink);
+}
+
+.ed-hero-actions .ed-primary:hover {
+  border-color: var(--accent);
+  background: #f1ebf8;
+}
+
+.ed-related {
+  padding-block: clamp(36px, 5vw, 64px);
+  border-top: 1px solid #e2e2df;
+}
+
+.ed-related h2 {
+  margin: 0 0 22px;
+  font: 500 clamp(28px, 3.6vw, 46px)/1.14 var(--serif);
+  letter-spacing: -0.035em;
+}
+
+.ed-related ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  list-style: none;
+}
+
+.ed-related-card {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+  min-height: 76px;
+  padding: 14px;
+  border: 1px solid #ececea;
+  border-radius: 14px;
+  background: #f5f5f4;
+  font-size: 16px;
+  font-weight: 550;
+  color: #242424;
+}
+
+.ed-related-card:hover {
+  border-color: #cececa;
+  background: #ebebea;
+}
+
+.ed-related-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 9px;
+  background: #fff;
+  color: #666662;
+}
+
+.ed-related-icon img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.ed-related-arrow,
+.ed-related-vs {
+  color: #747470;
+}
+
+.ed-related-all {
+  display: inline-block;
+  margin-top: 20px;
+  color: #292929;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 760px) {
+  .ed-related ul {
+    grid-template-columns: 1fr;
+  }
+}

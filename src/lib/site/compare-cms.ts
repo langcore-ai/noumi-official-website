@@ -39,17 +39,21 @@ export const getOfficialComparePage = cache(async (slug: string) => {
     logo: page.logo || undefined,
     updatedAt: page.updatedAt,
   }
-  return renderComparePage(content)
+  return renderComparePage(content, await getPublishedComparisons())
 })
 
-export async function getPublishedComparisonPaths(): Promise<string[]> {
+const getPublishedComparisons = cache(async () => {
   const payload = await getSitePayloadClient()
   const result = await payload.find({
     collection: 'compare-pages',
     overrideAccess: false,
     pagination: false,
     depth: 0,
-    select: { slug: true },
+    select: { slug: true, competitor: true, logo: true },
   })
-  return result.docs.map((page) => `/compare/${page.slug}`)
+  return result.docs.sort((left, right) => left.slug.localeCompare(right.slug))
+})
+
+export async function getPublishedComparisonPaths(): Promise<string[]> {
+  return (await getPublishedComparisons()).map((page) => `/compare/${page.slug}`)
 }

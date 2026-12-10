@@ -53,6 +53,7 @@ wrangler.jsonc              Worker resources, vars, cron, observability
 docs/HANDOVER.md            Complete implementation and operations guide
 docs/MCP.md                 Production-only MCP endpoint, scoped API keys, tools and client setup
 docs/MCP-USAGE.md           MCP client quickstart, key creation and JSON-RPC examples
+docs/DOCS-MCP.md            Public read-only docs search MCP (/api/docs-mcp), separate from CMS MCP
 ```
 
 ## Core Flow

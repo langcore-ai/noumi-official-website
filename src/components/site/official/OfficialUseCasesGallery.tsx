@@ -4,7 +4,6 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import content from './use-cases/content.json'
 import { initializeCaseLayout } from './use-cases/controller'
 import { LazyFilm } from './LazyFilm'
-import { OfficialDeliveryHeadline } from './OfficialDeliveryHeadline'
 import './use-cases/gallery.css'
 
 const cases = content.cases
@@ -108,7 +107,12 @@ export function OfficialUseCasesGallery() {
       <div className="showcase-shell">
         <header className="showcase-header">
           <div className="showcase-header-inner">
-            <OfficialDeliveryHeadline as="h1" id="se-heroTitle" />
+            <h1 className="official-delivery-headline" id="se-heroTitle">
+              Use Cases for Presales and Solution Consultants
+            </h1>
+            <p className="showcase-intro">
+              From discovery to sign-off, deliver with factual accuracy and professional quality.
+            </p>
           </div>
         </header>
         <div className="showcase-stage" ref={stage}>
@@ -147,21 +151,21 @@ export function OfficialUseCasesGallery() {
             dangerouslySetInnerHTML={{ __html: withLazyImages(entry.html) }}
           />
         </div>
-        <div className="showcase-actions">
-          <a
-            className="hero-cta noumi-modern-cta"
-            href="https://www.noumi.ai/auth"
-            id="se-heroCta"
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            Deliver with Noumi
-          </a>
-        </div>
         <section className="showcase-video" aria-labelledby="use-cases-video-title">
           <h2 id="use-cases-video-title">
             See how Noumi empowers your work across the sales cycle.
           </h2>
+          <div className="showcase-actions">
+            <a
+              className="hero-cta noumi-modern-cta"
+              href="https://www.noumi.ai/auth"
+              id="se-heroCta"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              Deliver with Noumi
+            </a>
+          </div>
           <LazyFilm
             ariaLabel="See how Noumi empowers your work across the sales cycle"
             sizes="(max-width: 900px) calc(100vw - 40px), 920px"

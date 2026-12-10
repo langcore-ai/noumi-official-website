@@ -1932,7 +1932,7 @@
 }
 
 .se-gallery .showcase-actions {
-  margin-top: clamp(24px, 4vw, 48px);
+  margin: 0 0 clamp(20px, 3vw, 36px);
   text-align: center;
 }
 
@@ -2157,4 +2157,12 @@ body:has(.se-gallery dialog:modal) {
 .se-gallery .showcase-video .lazy-film {
   border-radius: clamp(12px, 2vw, 20px);
   box-shadow: var(--noumi-video-shadow);
+}
+
+.se-gallery .showcase-intro {
+  margin: 14px auto 0;
+  max-width: 740px;
+  text-align: center;
+  font-size: 18px;
+  line-height: 1.5;
 }

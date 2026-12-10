@@ -112,6 +112,7 @@ export interface Config {
   fallbackLocale: ('false' | 'none' | 'null') | false | null | ('en' | 'zh') | ('en' | 'zh')[];
   globals: {
     'site-settings': SiteSetting;
+    llms: Llm;
     'menu-settings': MenuSetting;
     'features-page': FeaturesPage;
     'use-cases-page': UseCasesPage;
@@ -122,6 +123,7 @@ export interface Config {
   };
   globalsSelect: {
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+    llms: LlmsSelect<false> | LlmsSelect<true>;
     'menu-settings': MenuSettingsSelect<false> | MenuSettingsSelect<true>;
     'features-page': FeaturesPageSelect<false> | FeaturesPageSelect<true>;
     'use-cases-page': UseCasesPageSelect<false> | UseCasesPageSelect<true>;
@@ -1184,10 +1186,6 @@ export interface PayloadLockedDocument {
         value: number | User;
       } | null)
     | ({
-        relationTo: 'mcp-api-keys';
-        value: number | McpApiKey;
-      } | null)
-    | ({
         relationTo: 'seo-configs';
         value: number | SeoConfig;
       } | null)
@@ -2038,6 +2036,26 @@ export interface SiteSetting {
   createdAt?: string | null;
 }
 /**
+ * 保存并发布后立即由 /llms.txt 与 /llms-full.txt 提供，无需重新部署。
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "llms".
+ */
+export interface Llm {
+  id: number;
+  /**
+   * llms.txt 规范文本：站点摘要 + 关键链接，供 AI 搜索与助手读取。
+   */
+  content: string;
+  /**
+   * 全文版：在 llms.txt 结构基础上补充完整正文，供需要一次读取全站内容的模型使用。
+   */
+  fullContent: string;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * 启用并发布后替换当前官网菜单。拖动条目调整顺序；支持桌面端和移动端。关闭开关保留官网默认内容。
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2794,6 +2812,18 @@ export interface SiteSettingsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "llms_select".
+ */
+export interface LlmsSelect<T extends boolean = true> {
+  content?: T;
+  fullContent?: T;
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "menu-settings_select".
  */
 export interface MenuSettingsSelect<T extends boolean = true> {
@@ -3397,6 +3427,7 @@ export interface TaskSchedulePublish {
     global?:
       | (
           | 'site-settings'
+          | 'llms'
           | 'menu-settings'
           | 'features-page'
           | 'use-cases-page'

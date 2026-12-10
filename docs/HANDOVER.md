@@ -66,7 +66,9 @@ CSS 已经从页面代码中拆出，不再以页面内联 CSS 作为主要维�
 
 ### 3.3 Public 资产
 
-`public` 根目录保存 favicon、logo、`robots`/部署约定文件和 `llms*.txt`；业务图片位于 `public/assets`：
+`public` 根目录保存 favicon、logo、`_headers` 等部署约定文件；业务图片位于 `public/assets`：
+
+`/llms.txt` 与 `/llms-full.txt` 不再放静态文件，改由 Payload 全局 `llms`（后台「设置 → llms.txt」）实时提供，路由为 `src/app/(frontend)/llms*.txt/route.ts`。
 
 ```text
 public/assets/

@@ -30,6 +30,7 @@ vi.mock('@/lib/site/official-snapshot-store', () => ({
 }))
 
 import { BlogPosts } from '@/collections/BlogPosts'
+import { LlmsTxt } from '@/globals/LlmsTxt'
 import { adminOrSelfAccess, isCmsRequestUser } from '@/access/cms'
 import { DELETE, GET, OPTIONS, POST } from '@/app/api/mcp/route'
 
@@ -269,5 +270,24 @@ describe('MCP permission mechanism', () => {
       | { data?: Record<string, unknown> }
       | undefined
     expect(updateArgs?.data).not.toHaveProperty('_status')
+  })
+
+  it('exposes the llms global so llms.txt stays editable through MCP', async () => {
+    mockKey(['read'])
+    mocks.payload.config.globals = [LlmsTxt]
+
+    const response = await POST(toolCallRequest('cms_describe', { slug: 'llms', target: 'global' }))
+    const body = (await response.json()) as {
+      result?: { content?: Array<{ text?: string }> }
+    }
+    const described = JSON.parse(body.result?.content?.[0]?.text ?? '{}') as {
+      globals?: Array<{ drafts?: boolean; operations?: string[]; slug?: string }>
+    }
+
+    expect(described.globals?.[0]).toMatchObject({
+      drafts: true,
+      operations: ['find', 'update'],
+      slug: 'llms',
+    })
   })
 })

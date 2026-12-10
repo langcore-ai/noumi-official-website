@@ -36,6 +36,7 @@ import { FaqPage } from './globals/FaqPage'
 import { FeaturesPage } from './globals/FeaturesPage'
 import { PrivacyPage } from './globals/PrivacyPage'
 import { SiteSettings } from './globals/SiteSettings'
+import { LlmsTxt } from './globals/LlmsTxt'
 import { TermsPage } from './globals/TermsPage'
 import { UseCasesPage } from './globals/UseCasesPage'
 import {
@@ -403,6 +404,7 @@ export default buildConfig({
   ],
   globals: [
     withOfficialSnapshotGlobalHooks(SiteSettings),
+    LlmsTxt,
     withOfficialSnapshotGlobalHooks(MenuSettings),
     withOfficialSnapshotGlobalHooks(FeaturesPage),
     withOfficialSnapshotGlobalHooks(UseCasesPage),

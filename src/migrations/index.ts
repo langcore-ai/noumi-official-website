@@ -1,4 +1,5 @@
 import * as backfillAbout from './20261202_170000_backfill_about'
+import * as addLlmsTxt from './20261210_100000_add_llms_txt'
 import * as mcpApiKeys from './20261209_173000_mcp_api_keys'
 import * as mcpPreferencesRelation from './20261209_195000_add_mcp_preferences_relation'
 import * as useCasesSeo from './20261209_151000_use_cases_seo'
@@ -136,4 +137,5 @@ export const migrations = [
     down: mcpPreferencesRelation.down,
     name: '20261209_195000_add_mcp_preferences_relation',
   },
+  { up: addLlmsTxt.up, down: addLlmsTxt.down, name: '20261210_100000_add_llms_txt' },
 ]

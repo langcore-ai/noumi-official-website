@@ -143,13 +143,17 @@ export function OfficialUseCasesGallery() {
               </button>
             ))}
           </nav>
-          <div
-            id="se-case-view"
-            ref={root}
-            data-case={selected}
-            aria-label={`Case ${selectedIndex + 1}: ${entry.title}`}
-            dangerouslySetInnerHTML={{ __html: withLazyImages(entry.html) }}
-          />
+          <section className="showcase-case-panel" aria-labelledby="se-case-title">
+            <h2 className="showcase-case-title" id="se-case-title">
+              {entry.title}
+            </h2>
+            <div
+              id="se-case-view"
+              ref={root}
+              data-case={selected}
+              dangerouslySetInnerHTML={{ __html: withLazyImages(entry.html) }}
+            />
+          </section>
         </div>
         <section className="showcase-video" aria-labelledby="use-cases-video-title">
           <h2 id="use-cases-video-title">

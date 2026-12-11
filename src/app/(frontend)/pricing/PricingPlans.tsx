@@ -1,9 +1,6 @@
 'use client'
 import { useState } from 'react'
-const prices = {
-  pro: { monthly: '14.99', yearly: '12.50', total: '149.99', saving: '29.89' },
-  max: { monthly: '79.99', yearly: '66.67', total: '799.99', saving: '159.89' },
-}
+import { BASIC_MONTHLY_CREDITS, PRICING_PLANS as prices } from '@/lib/site/pricing-plans'
 export function PricingPlans() {
   const [period, setPeriod] = useState<'monthly' | 'yearly'>('yearly')
   const yearly = period === 'yearly'
@@ -98,7 +95,7 @@ export function PricingPlans() {
                     <use href="#check" />
                   </svg>
                   <span>
-                    <span className="quantity">500</span> credits / month
+                    <span className="quantity">{BASIC_MONTHLY_CREDITS}</span> credits / month
                   </span>
                 </li>
                 <li>
@@ -399,7 +396,8 @@ export function PricingPlans() {
               <summary>How is the yearly price calculated?</summary>
               <p>
                 The monthly price is the yearly total divided by 12, rounded to two decimal places.
-                The full yearly amount is charged at once: $149.99 for Pro and $799.99 for Max.
+                The full yearly amount is charged at once: ${prices.pro.total} for Pro and $
+                {prices.max.total} for Max.
               </p>
             </details>
             <details>
@@ -412,8 +410,8 @@ export function PricingPlans() {
             <details>
               <summary>Can I start for free?</summary>
               <p>
-                Yes. Basic includes 500 credits per month, Basic AI models, one Light System, and 5
-                GB of file storage. No credit card is required to get started.
+                Yes. Basic includes {BASIC_MONTHLY_CREDITS} credits per month, Basic AI models, one
+                Light System, and 5 GB of file storage. No credit card is required to get started.
               </p>
             </details>
             <details>

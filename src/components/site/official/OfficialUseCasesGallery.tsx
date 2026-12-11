@@ -118,38 +118,41 @@ export function OfficialUseCasesGallery() {
         <div className="showcase-stage" ref={stage}>
           <nav aria-label="Use cases" className="showcase-sidebar" ref={sidebar}>
             {cases.map((item, index) => (
-              <button
-                key={item.id}
-                type="button"
-                className="showcase-case-link"
-                data-case={item.id}
-                aria-current={item.id === selected ? 'page' : undefined}
-                aria-label={`Case ${index + 1}: ${item.title}`}
-                // Layout/scroll can fire pointerenter without the mouse moving.
-                // Only actual pointer motion should preview a different case.
-                onPointerMove={(event) => {
-                  if (
-                    event.pointerType !== 'touch' &&
-                    matchMedia('(hover:hover) and (pointer:fine)').matches
-                  )
-                    choose(item.id)
-                }}
-                onClick={() => choose(item.id)}
-              >
-                <span className="case-number" aria-hidden="true">
-                  {index + 1}
-                </span>
-                <span className="case-title">{item.title}</span>
-              </button>
+              <h2 className="showcase-case-heading" key={item.id}>
+                <button
+                  type="button"
+                  className="showcase-case-link"
+                  data-case={item.id}
+                  aria-current={item.id === selected ? 'page' : undefined}
+                  aria-label={`Case ${index + 1}: ${item.title}`}
+                  // Layout/scroll can fire pointerenter without the mouse moving.
+                  // Only actual pointer motion should preview a different case.
+                  onPointerMove={(event) => {
+                    if (
+                      event.pointerType !== 'touch' &&
+                      matchMedia('(hover:hover) and (pointer:fine)').matches
+                    )
+                      choose(item.id)
+                  }}
+                  onClick={() => choose(item.id)}
+                >
+                  <span className="case-number" data-number={index + 1} aria-hidden="true" />
+                  <span className="case-title">{item.title}</span>
+                </button>
+              </h2>
             ))}
           </nav>
-          <div
-            id="se-case-view"
-            ref={root}
-            data-case={selected}
-            aria-label={`Case ${selectedIndex + 1}: ${entry.title}`}
-            dangerouslySetInnerHTML={{ __html: withLazyImages(entry.html) }}
-          />
+          <section className="showcase-case-panel" aria-labelledby="se-case-title">
+            <p className="showcase-case-title" id="se-case-title">
+              {entry.title}
+            </p>
+            <div
+              id="se-case-view"
+              ref={root}
+              data-case={selected}
+              dangerouslySetInnerHTML={{ __html: withLazyImages(entry.html) }}
+            />
+          </section>
         </div>
         <section className="showcase-video" aria-labelledby="use-cases-video-title">
           <h2 id="use-cases-video-title">

@@ -15,7 +15,7 @@
   --w-bold: 700;
 
   /* Color */
-  --bg-lite: #faf9f6;
+  --bg-lite: var(--noumi-paper, #faf9f6);
   --bg-secondary: #6e86a4;
   --accent: #4d72c2;
   --ink: #3b3f43;
@@ -359,6 +359,24 @@
   flex-wrap: nowrap;
   align-items: center;
   gap: 8px;
+}
+
+.home-usecases .sidebar-category:not([hidden]) {
+  display: contents;
+}
+
+.home-usecases .case-item-title {
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.home-usecases :where(button).case-item {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  font-weight: 400;
 }
 
 .home-usecases .case-item {
@@ -1466,3 +1484,10 @@
   }
 }
 
+
+.home-usecases .home-case-heading {
+  margin: 0 0 14px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+}

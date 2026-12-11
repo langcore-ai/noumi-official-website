@@ -17,6 +17,23 @@ import {
 } from '@/lib/site/official-site'
 import './homepage.css'
 
+function HomeDetailLink({ href, children }: { href: string; children: string }) {
+  return (
+    <Link className="home-detail-link" href={href}>
+      <span>{children}</span>
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+        <path
+          d="m9 5 7 7-7 7"
+          stroke="currentColor"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </Link>
+  )
+}
+
 function HomeCTA({ placement }: { placement: 'hero' | 'cta_band' }) {
   return (
     <Link
@@ -66,25 +83,28 @@ export default async function HomePage() {
           <div className="redesign-shell redesign-feature-stack">
             <article className="redesign-feature expertise-showcase" id="expertise">
               <div className="redesign-feature__copy">
-                <h3>
+                <h2>
                   Specialist-Level
                   <br />
                   Expertise
-                </h3>
+                </h2>
                 <p>
                   An AI agent with specialist skills for complex Solutions Engineering and Business
                   Analysis work.
                 </p>
+                <div className="home-detail-divider">
+                  <HomeDetailLink href="/compare">What sets Noumi apart?</HomeDetailLink>
+                </div>
               </div>
               <OfficialDeliverableShowcase />
             </article>
             <article className="redesign-feature">
               <div className="redesign-feature__copy">
-                <h3>
+                <h2>
                   Full Project
                   <br />
                   Knowledge
-                </h3>
+                </h2>
                 <p>
                   An AI agent that organizes your files, recordings, emails, and CRM into a complete
                   picture of every project, then searches your company knowledge to create
@@ -106,7 +126,7 @@ export default async function HomePage() {
             </article>
             <article className="redesign-feature security-feature" id="security">
               <div className="redesign-feature__copy">
-                <h3>
+                <h2>
                   At Noumi,
                   <br />
                   <span className="security-title-line">
@@ -114,7 +134,7 @@ export default async function HomePage() {
                   </span>
                   <br />
                   are in our DNA.
-                </h3>
+                </h2>
                 <p>
                   With end-to-end encryption in Noumi, your files and tasks are secured with an
                   isolated container.
@@ -122,7 +142,7 @@ export default async function HomePage() {
                   Only you and the person you shared with can have access to them, and no one else,
                   not even Noumi.
                 </p>
-                <div className="security-assurance">
+                <div className="security-assurance home-detail-divider">
                   <img
                     alt=""
                     className="security-assurance__shield"
@@ -137,18 +157,7 @@ export default async function HomePage() {
                       <span>SOC 2 Type II</span>{' '}
                       <span className="security-assurance__status">compliant</span>
                     </div>
-                    <Link className="security-learn-more" href="/security">
-                      <span>Learn more</span>
-                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
-                        <path
-                          d="m9 5 7 7-7 7"
-                          stroke="currentColor"
-                          strokeWidth="2.5"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    </Link>
+                    <HomeDetailLink href="/security">Learn more</HomeDetailLink>
                   </div>
                 </div>
               </div>
@@ -156,7 +165,7 @@ export default async function HomePage() {
             </article>
           </div>
         </section>
-        <section className="redesign-use-cases" id="use-cases" aria-label="Use cases">
+        <section className="redesign-use-cases" id="use-cases" aria-labelledby="home-deliverables-title">
           <div className="redesign-shell">
             <HomeUseCasesGallery />
           </div>

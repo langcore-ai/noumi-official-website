@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 
 import content from './content.json'
 import { ResponsivePicture } from '../ResponsivePicture'
@@ -678,7 +678,7 @@ export function HomeUseCasesGallery() {
   const toastTimer = useRef<number | undefined>(undefined)
   const fadeFrame = useRef(0)
   const measure = useRef<HTMLDivElement>(null)
-  const items = useRef<(HTMLDivElement | null)[]>([])
+  const items = useRef<(HTMLButtonElement | null)[][]>(CATEGORIES.map((): (HTMLButtonElement | null)[] => []))
   const closeButton = useRef<HTMLButtonElement>(null)
   const previousFocus = useRef<HTMLElement | null>(null)
 
@@ -849,7 +849,7 @@ export function HomeUseCasesGallery() {
   }, [lightbox, closeLightbox])
 
   const focusItemAt = (index: number) => {
-    items.current[index]?.focus()
+    items.current[catIndex][index]?.focus()
   }
 
   const startHover = useCallback(
@@ -870,36 +870,12 @@ export function HomeUseCasesGallery() {
     [cases, selectCase, updateUrl],
   )
 
-  // Alternate before measurement so the two-row shell stays stable.
-  const split =
-    rowSplit.length === cases.length ? rowSplit : cases.map((_, index) => (index % 2) + 1)
-  const rows: ReactNode[] = [1, 2].map((row) => (
-    <div className={`sidebar-row sidebar-row-${row}`} key={row}>
-      {cases.map((item, index) =>
-        split[index] === row ? (
-          <CaseItem
-            key={item.id}
-            item={item}
-            index={index}
-            total={cases.length}
-            active={index === caseIndex}
-            hoverMode={hoverMode}
-            itemRef={(node) => void (items.current[index] = node)}
-            onHoverStart={startHover}
-            onHoverEnd={endHover}
-            onSelect={chooseCase}
-            onFocusItem={focusItemAt}
-          />
-        ) : null,
-      )}
-    </div>
-  ))
 
   return (
     <div className="home-usecases">
       <div className="page">
         <div className="hero">
-          <h2 className="hero-title">
+          <h2 className="hero-title" id="home-deliverables-title">
             What you can deliver with Noumi
             <HeroOrb />
           </h2>
@@ -928,13 +904,44 @@ export function HomeUseCasesGallery() {
           <div className="stage-card">
             <div
               className={`sidebar${hoverMode ? '' : ' degraded'}`}
-              role="listbox"
+              role="group"
               aria-label="Use case tasks"
             >
-              {rows}
+              {CATEGORIES.map((category, categoryIndex) => {
+                const isCurrent = categoryIndex === catIndex
+                const categoryCases = category.cases
+                // Use stable initial rows, then balance the visible labels after measurement.
+                const split = isCurrent && rowSplit.length === categoryCases.length
+                  ? rowSplit
+                  : categoryCases.map((_, index) => (index % 2) + 1)
+                return (
+                  <div className="sidebar-category" hidden={!isCurrent} key={category.id}>
+                    {[1, 2].map((row) => (
+                      <div className={`sidebar-row sidebar-row-${row}`} key={row}>
+                        {categoryCases.map((item, index) => split[index] === row && (
+                          <CaseItem
+                            key={item.id}
+                            item={item}
+                            index={index}
+                            total={categoryCases.length}
+                            active={isCurrent && index === caseIndex}
+                            hoverMode={hoverMode}
+                            itemRef={(node) => void (items.current[categoryIndex][index] = node)}
+                            onHoverStart={startHover}
+                            onHoverEnd={endHover}
+                            onSelect={chooseCase}
+                            onFocusItem={focusItemAt}
+                          />
+                        ))}
+                      </div>
+                    ))}
+                  </div>
+                )
+              })}
             </div>
             <div className="content">
               <div className={`case-fade${visible ? ' in' : ''}`}>
+                <p className="home-case-heading">{t(active.title)}</p>
                 <CaseBody
                   key={`${active.id}`}
                   item={active}
@@ -997,38 +1004,36 @@ function CaseItem({
   total: number
   active: boolean
   hoverMode: boolean
-  itemRef: (node: HTMLDivElement | null) => void
+  itemRef: (node: HTMLButtonElement | null) => void
   onHoverStart: (index: number) => void
   onHoverEnd: () => void
   onSelect: (index: number) => void
   onFocusItem: (index: number) => void
 }) {
   return (
-    <div
-      className={`case-item${active ? ' active' : ''}`}
-      role="option"
-      aria-selected={active}
-      tabIndex={0}
-      data-index={index}
-      ref={itemRef}
-      onMouseEnter={() => hoverMode && onHoverStart(index)}
-      onMouseLeave={() => hoverMode && onHoverEnd()}
-      onFocus={() => onSelect(index)}
-      onKeyDown={(event) => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault()
-          onSelect(index)
-        } else if (event.key === 'ArrowDown') {
-          event.preventDefault()
-          onFocusItem(Math.min(index + 1, total - 1))
-        } else if (event.key === 'ArrowUp') {
-          event.preventDefault()
-          onFocusItem(Math.max(index - 1, 0))
-        }
-      }}
-      onClick={() => onSelect(index)}
-    >
-      <span>{t(item.title)}</span>
-    </div>
+    <h2 className="case-item-title">
+      <button
+        type="button"
+        className={`case-item${active ? ' active' : ''}`}
+        aria-pressed={active}
+        data-index={index}
+        ref={itemRef}
+        onMouseEnter={() => hoverMode && onHoverStart(index)}
+        onMouseLeave={() => hoverMode && onHoverEnd()}
+        onFocus={() => onSelect(index)}
+        onKeyDown={(event) => {
+          if (event.key === 'ArrowDown') {
+            event.preventDefault()
+            onFocusItem(Math.min(index + 1, total - 1))
+          } else if (event.key === 'ArrowUp') {
+            event.preventDefault()
+            onFocusItem(Math.max(index - 1, 0))
+          }
+        }}
+        onClick={() => onSelect(index)}
+      >
+        {t(item.title)}
+      </button>
+    </h2>
   )
 }

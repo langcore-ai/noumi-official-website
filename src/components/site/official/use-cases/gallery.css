@@ -1733,6 +1733,11 @@
 .se-gallery .showcase-sidebar::-webkit-scrollbar {
   display: none;
 }
+.se-gallery .showcase-case-heading {
+  margin: 0;
+  font: inherit;
+}
+
 .se-gallery .showcase-case-link {
   display: flex;
   width: 100%;
@@ -1774,6 +1779,10 @@
     color 0.15s,
     border-color 0.15s;
 }
+.se-gallery .case-number::before {
+  content: attr(data-number);
+}
+
 .se-gallery .case-title {
   min-width: 0;
 }
@@ -1896,8 +1905,10 @@
     overflow-y: hidden;
     scrollbar-width: none;
   }
-  .se-gallery .showcase-case-link {
+  .se-gallery .showcase-case-heading {
     flex: 0 0 210px;
+  }
+  .se-gallery .showcase-case-link {
     margin: 0;
     padding: 9px 12px;
     font-size: 11.5px;

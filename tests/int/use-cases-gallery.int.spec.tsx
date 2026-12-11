@@ -49,6 +49,11 @@ afterEach(() => {
 it('renders native case content and switches all 12 cases on hover without fetching markup', () => {
   const { container } = render(<OfficialUseCasesGallery />)
   expect(container.querySelector('iframe')).toBeNull()
+  expect(
+    [...container.querySelectorAll('h2.showcase-case-heading')].map((heading) =>
+      heading.textContent?.trim(),
+    ),
+  ).toEqual(content.cases.map((item) => item.title))
   for (const item of content.cases) {
     const link = container.querySelector(`[data-case="${item.id}"].showcase-case-link`)!
     fireEvent.pointerMove(link, { pointerType: 'mouse' })
@@ -56,7 +61,7 @@ it('renders native case content and switches all 12 cases on hover without fetch
       String(item.id),
     )
     expect(link.getAttribute('aria-current')).toBe('page')
-    expect(container.querySelector('h2#se-case-title')?.textContent).toBe(item.title)
+    expect(container.querySelector('#se-case-title')?.textContent).toBe(item.title)
     expect(container.querySelectorAll('[data-choose]')).toHaveLength(item.data.outputs.length)
     expect(container.querySelector('.workspace, .retrieval')).toBeNull()
     expect(container.querySelector('.agent > .agent-label')?.textContent).toBe('Noumi')

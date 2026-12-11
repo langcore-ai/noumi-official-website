@@ -556,7 +556,7 @@ curl -sS -X POST \
 - 删除动态内容会清理旧 JSON detail key，但没有自动删除对应旧 HTML key；旧 HTML 通过 revision 判定失效后不会再被返回。
 - 单路由 HTML 预渲染异常只影响预热，访问时仍会按 revision 重渲染。
 - Worker 的 R2 dirty/read 错误没有全部统一降级，R2 故障可能阻断正常 OpenNext fallback。
-- HTML 快照会检查最多四个 `_next/static` CSS/JS 资产；资产不存在时跳过旧 HTML，减少 deploy 后旧 chunk 失效。
+- HTML 快照会并行检查页面引用的 `_next/static` CSS/JS 资产（上限 24 个），并校验 MIME 是否为 `text/css` / `javascript`；资产缺失时删除旧快照并实时渲染，避免 deploy 后旧 chunk 返回 HTML fallback 导致 hydration 失败。
 
 ## 13. API 与外部集成
 

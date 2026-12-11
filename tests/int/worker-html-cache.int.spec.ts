@@ -62,9 +62,14 @@ function createEnv(
 
 const SNAPSHOT_HTML = '<!doctype html><html><body>Cached snapshot</body></html>'
 const SNAPSHOT_REVISION = 'rev-1'
+/** 旧构建快照：样式表排在前，失效的构建脚本排在资源校验上限之外。 */
+const STALE_SCRIPT_SNAPSHOT_HTML = `<!doctype html><html><head>${Array.from(
+  { length: 5 },
+  (_, index) => `<link rel="stylesheet" href="/_next/static/css/style-${index}.css">`,
+).join('')}<script src="/_next/static/chunks/old-main-app.js"></script></head><body>Cached snapshot</body></html>`
 
 /** 让 R2 返回当前版本的内容版本与页面快照，dirty marker 不存在。 */
-function r2WithSnapshot() {
+function r2WithSnapshot(html = SNAPSHOT_HTML) {
   return vi.fn(async (key: string) => {
     if (key.endsWith('/dirty.json')) return null
     if (key.endsWith('/revision.json')) {
@@ -74,7 +79,7 @@ function r2WithSnapshot() {
       return {
         customMetadata: { revision: SNAPSHOT_REVISION },
         httpMetadata: { contentType: 'text/html; charset=utf-8' },
-        text: async () => SNAPSHOT_HTML,
+        text: async () => html,
       }
     }
     return null
@@ -157,6 +162,34 @@ describe('HTML snapshot edge cache', () => {
     expect(await response.text()).toBe('Fresh SSR')
     expect(r2Delete).toHaveBeenCalledWith('official-site-snapshots/html/about/index.html')
     expect(memoryCache.put).not.toHaveBeenCalled()
+  })
+
+  it('drops a snapshot whose build scripts are no longer in the deployment', async () => {
+    openNext.fetch.mockResolvedValueOnce(new Response('Fresh SSR'))
+    const r2Delete = vi.fn(async () => undefined)
+    const env = {
+      ...createEnv(r2WithSnapshot(STALE_SCRIPT_SNAPSHOT_HTML), r2Delete),
+      ASSETS: {
+        fetch: vi.fn(
+          async (request: Request) =>
+            new Response(null, {
+              headers: {
+                'content-type': new URL(request.url).pathname.endsWith('.css')
+                  ? 'text/css'
+                  : 'text/html; charset=utf-8',
+              },
+            }),
+        ),
+      },
+    } as unknown as Env
+    const response = await worker.fetch(
+      new Request('https://noumi.ai/about'),
+      env,
+      createContext().ctx,
+    )
+
+    expect(await response.text()).toBe('Fresh SSR')
+    expect(r2Delete).toHaveBeenCalledWith('official-site-snapshots/html/about/index.html')
   })
 
   it('drops the cached entry when the snapshot is marked dirty', async () => {

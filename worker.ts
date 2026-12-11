@@ -50,8 +50,8 @@ const HTML_SNAPSHOT_EXCLUDED_PATHS = [
 const HTML_SNAPSHOT_FILE_PATTERN = /\/[^/?#]+\.[^/?#]+$/
 /** HTML 快照中需要校验是否仍属于当前部署资产的 Next 静态资源。 */
 const NEXT_STATIC_ASSET_PATTERN = /["'](\/_next\/static\/[^"']+\.(?:css|js)(?:\?[^"']*)?)["']/g
-/** 单次命中最多校验的静态资源数量，避免快照读取路径产生过多额外请求。 */
-const MAX_HTML_SNAPSHOT_ASSET_CHECKS = 4
+/** 单次命中最多校验的静态资源数量，避免异常 HTML 放大资源校验请求。 */
+const MAX_HTML_SNAPSHOT_ASSET_CHECKS = 24
 /**
  * 快照进入当前 colo 边缘缓存的有效期。
  * 与 `s-maxage` 一致；发布时 dirty marker 会立即清除本 colo 缓存，因此可以放心拉长。
@@ -391,6 +391,19 @@ async function isOfficialStaticAssetAvailable(
 
       return false
     }
+
+    // 缺失的构建产物会落到 HTML fallback，状态仍是 200；必须校验 MIME 才不会把旧构建的脚本当成存在。
+    const contentType = response.headers.get('content-type') || ''
+    const expectedType = assetPath.endsWith('.css') ? 'text/css' : 'javascript'
+
+    if (!contentType.includes(expectedType)) {
+      console.warn('[official-snapshot] skipped stale HTML snapshot because asset type changed', {
+        assetPath,
+        contentType,
+      })
+
+      return false
+    }
   } catch (error) {
     console.warn('[official-snapshot] skipped asset compatibility check', {
       assetPath,
@@ -476,6 +489,9 @@ async function readOfficialHtmlSnapshot(
   if (!allowsHtmlSnapshot(html)) return null
 
   if (!(await isOfficialHtmlSnapshotAssetCompatible(request, env, html))) {
+    // 删除旧构建的快照：实时渲染会回填当前构建的 HTML；没有 revision 时也能避免反复校验。
+    await env.R2.delete(snapshotKey)
+
     return null
   }
 

@@ -1,12 +1,13 @@
 import { OFFICIAL_LOGO, OFFICIAL_SITE_URL } from '@/lib/site/official-site'
 import { INTRO_VIDEO_DESKTOP_PATH, INTRO_VIDEO_POSTER_PATH } from '@/lib/site/intro-video'
+import { BASIC_MONTHLY_CREDITS, PRICING_PLANS } from '@/lib/site/pricing-plans'
 
 /** 结构化数据可序列化对象。 */
 export type JsonLdObject = Record<string, unknown>
 
 /** Noumi 产品介绍，供首页和定价页复用。 */
 const NOUMI_PRODUCT_DESCRIPTION =
-  'Noumi is your AI personal assistant that autonomously manages tasks, learns from you, and delivers results like a colleague. Boost productivity effortlessly!'
+  'Noumi is an AI workspace for presales teams and solution consultants. It helps them turn customer requirements and project knowledge into technical proposals, compliance matrices, and editable presentations.'
 
 /** 官网根地址，JSON-LD 文档要求首页保留结尾斜杠。 */
 const OFFICIAL_HOME_URL = `${OFFICIAL_SITE_URL}/`
@@ -22,26 +23,35 @@ const OFFICIAL_SOCIAL_PROFILES = [
 ] as const
 
 /** Noumi 对外售卖方案，用于 SoftwareApplication offers。 */
+const ANNUAL_BILLING = {
+  '@type': 'QuantitativeValue',
+  value: 1,
+  unitCode: 'ANN',
+} as const
+
 const NOUMI_OFFERS = [
   {
     '@type': 'Offer',
-    name: 'Starter',
-    price: '20',
+    name: 'Basic',
+    price: '0',
     priceCurrency: 'USD',
-    description:
-      '1,200 points per month, Claude Sonnet model, 1 Light System, Persistent Memory, Community support. Free for 1 month.',
+    description: `${BASIC_MONTHLY_CREDITS} credits per month.`,
   },
-  {
+  ...(['pro', 'max'] as const).map((plan) => ({
     '@type': 'Offer',
-    name: 'Pro',
-    price: '100',
+    name: PRICING_PLANS[plan].name,
+    price: PRICING_PLANS[plan].total,
     priceCurrency: 'USD',
-    description:
-      '6,000 points per month, Claude Sonnet + Opus models, 5 Light Systems, Self-Evolving Skills, Agentic task execution, Unlimited Persistent Memory.',
-  },
+    priceSpecification: {
+      '@type': 'UnitPriceSpecification',
+      price: PRICING_PLANS[plan].total,
+      priceCurrency: 'USD',
+      billingDuration: ANNUAL_BILLING,
+    },
+  })),
 ] as const
 
-/** SoftwareApplication 节点，首页 graph 与定价页独立脚本共用同一份产品语义。 */
+/** 首页与定价页共用的 SoftwareApplication 节点。 */
 const NOUMI_SOFTWARE_APPLICATION_NODE = {
   '@type': 'SoftwareApplication',
   name: 'Noumi',
@@ -55,33 +65,33 @@ const NOUMI_SOFTWARE_APPLICATION_NODE = {
 /** 文档指定的页面级 SEO 文案。 */
 export const OFFICIAL_JSON_LD_PAGE_META = {
   features: {
-    title: 'AI That Remembers, Evolves, and Executes for You | Noumi',
+    title: 'Noumi Features: Memory, Execution & Specialist Expertise',
     description:
-      "Stop re-explaining yourself. Noumi's persistent memory, self-evolving skills, and autonomous execution get more capable every single session.",
+      'Three capabilities set Noumi apart: specialist-level expertise, full project fluency, and signature-level fluency — one AI workspace for complex sales work.',
     pathname: '/features',
   },
   useCases: {
-    title: 'Discover How Noumi Fits Any Professional Workflow | Noumi',
+    title: 'Noumi Use Cases: Proposals, Matrices, Diagrams & Decks',
     description:
-      'Noumi works like a real colleague across roles — from PMs and journalists to engineers — remembering context and getting the work done faster.',
+      'See real presales deliverables built with Noumi: proposals, compliance matrices, diagrams, ROI models, and evaluation decks, from discovery to sign-off.',
     pathname: '/use-cases',
   },
   blog: {
-    title: 'AI Tips, Guides & Strategies for Working Smarter | Noumi',
+    title: 'Noumi Blog: Guides for Presales & Complex Work',
     description:
-      'Deep dives, quick wins, and product updates from Noumi — on AI productivity, autonomous execution, and building a workflow that works for you.',
+      'Practical guides on RFPs, proposals, compliance matrices, and presales deliverables, plus AI tool comparisons and workflows that keep output accurate.',
     pathname: '/blog',
   },
   pricing: {
-    title: 'Start Free for a Month, Upgrade When It Earns It | Noumi',
+    title: 'Noumi Pricing: Basic, Pro, Max & Enterprise Plans',
     description:
-      'Simple, transparent pricing for Noumi. Try Starter free for your first month, then upgrade to Pro when Noumi genuinely earns it. No surprises ever.',
+      'Compare Noumi plans side by side — Basic, Pro, Max, and Enterprise, with monthly or yearly billing. See exactly what each tier includes before you start.',
     pathname: '/pricing',
   },
   about: {
-    title: 'About Noumi — We Believe AI Should Know You Better Over Time',
+    title: 'About Noumi | An AI Teammate for Serious Work',
     description:
-      'We believe your AI should get smarter every time you use it — not reset. Learn why we built Noumi and what it means to have an AI that truly learns how you work.',
+      "We're a tight-knit team creating trustworthy AI that understands your context and sees complex requirements through to real business outcomes.",
     pathname: '/about',
   },
   contact: {
@@ -223,20 +233,20 @@ export const FEATURES_PAGE_JSON_LD = {
         {
           '@type': 'ListItem',
           position: 1,
-          name: 'Persistent Memory',
-          url: `${OFFICIAL_SITE_URL}/features/persistent-memory`,
+          name: 'Specialist Level Expertise',
+          url: `${OFFICIAL_SITE_URL}/features/specialist-level-expertise`,
         },
         {
           '@type': 'ListItem',
           position: 2,
-          name: 'Self-Evolving Skills',
-          url: `${OFFICIAL_SITE_URL}/features/self-evolving-skills`,
+          name: 'Full Project Fluency',
+          url: `${OFFICIAL_SITE_URL}/features/full-project-fluency`,
         },
         {
           '@type': 'ListItem',
           position: 3,
-          name: 'Autonomous Execution',
-          url: `${OFFICIAL_SITE_URL}/features/autonomous-execution`,
+          name: 'Signature-Level Fluency',
+          url: `${OFFICIAL_SITE_URL}/features/signature-level-fluency`,
         },
       ],
     },
@@ -250,7 +260,7 @@ export const FEATURES_FAQ_JSON_LD = {
   mainEntity: NOUMI_SHARED_FAQ_ENTITIES,
 } satisfies JsonLdObject
 
-/** Use Cases 聚合页 WebPage + BreadcrumbList + ItemList 结构化数据。 */
+/** Use Cases 聚合页 WebPage + BreadcrumbList 结构化数据。 */
 export const USE_CASES_PAGE_JSON_LD = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -274,30 +284,6 @@ export const USE_CASES_PAGE_JSON_LD = {
           position: 2,
           name: 'Use Cases',
           item: `${OFFICIAL_SITE_URL}/use-cases`,
-        },
-      ],
-    },
-    {
-      '@type': 'ItemList',
-      name: 'Noumi Use Cases',
-      itemListElement: [
-        {
-          '@type': 'ListItem',
-          position: 1,
-          name: 'Noumi for Journalists',
-          url: `${OFFICIAL_SITE_URL}/use-cases/journalist`,
-        },
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: 'Noumi for Product Managers',
-          url: `${OFFICIAL_SITE_URL}/use-cases/product-manager`,
-        },
-        {
-          '@type': 'ListItem',
-          position: 3,
-          name: 'Noumi for Solutions Engineers',
-          url: `${OFFICIAL_SITE_URL}/use-cases/solutions-engineer`,
         },
       ],
     },
@@ -341,7 +327,7 @@ export const BLOG_PAGE_JSON_LD = {
   ],
 } satisfies JsonLdObject
 
-/** Pricing 聚合页 WebPage + BreadcrumbList 结构化数据。 */
+/** Pricing 页 WebPage + BreadcrumbList + SoftwareApplication 结构化数据。 */
 export const PRICING_PAGE_JSON_LD = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -368,13 +354,8 @@ export const PRICING_PAGE_JSON_LD = {
         },
       ],
     },
+    NOUMI_SOFTWARE_APPLICATION_NODE,
   ],
-} satisfies JsonLdObject
-
-/** Pricing 页单独声明的 SoftwareApplication 结构化数据。 */
-export const PRICING_SOFTWARE_APPLICATION_JSON_LD = {
-  '@context': 'https://schema.org',
-  ...NOUMI_SOFTWARE_APPLICATION_NODE,
 } satisfies JsonLdObject
 
 /** About 页 AboutPage + BreadcrumbList 结构化数据。 */

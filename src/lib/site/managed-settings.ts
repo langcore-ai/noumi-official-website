@@ -69,5 +69,8 @@ export async function getManagedJsonLd(
   fallback?: object | null,
 ): Promise<object | null> {
   const seo = await getSeo(path)
-  return seo?.jsonLd && typeof seo.jsonLd === 'object' ? seo.jsonLd : (fallback ?? null)
+  const jsonLd = seo?.jsonLd
+  return jsonLd && typeof jsonLd === 'object' && Object.keys(jsonLd).length
+    ? jsonLd
+    : (fallback ?? null)
 }

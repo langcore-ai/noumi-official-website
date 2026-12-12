@@ -64,6 +64,9 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
     sql`CREATE INDEX IF NOT EXISTS payload_locked_documents_rels_use_case_library_entries_id_idx ON payload_locked_documents_rels(use_case_library_entries_id)`,
   )
 
+  // The expansion migration recognizes these seven original defaults to preserve editor changes.
+  // The live catalog can be reordered independently of this seed.
+  const originalCases = seed.filter((entry) => entry.cardTitle)
   for (const entry of seed) {
     const { docs } = await payload.find({
       collection: 'use-case-library-entries',
@@ -74,18 +77,19 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
       req,
     })
     if (docs.length) continue
-    const position = USECASE_EXAMPLES.findIndex(({ slug }) => slug === entry.slug)
-    const example = USECASE_EXAMPLES[position]
+    const position = originalCases.indexOf(entry)
+    const example = USECASE_EXAMPLES.find(({ slug }) => slug === entry.slug)
     await payload.create({
       collection: 'use-case-library-entries',
       data: {
         ...entry,
         slug: entry.slug as UseCaseLibraryEntry['slug'],
-        ...(example && {
-          primaryCategory: example.category as UseCaseLibraryEntry['primaryCategory'],
-          secondaryCategory: example.alsoIn?.[0] as UseCaseLibraryEntry['secondaryCategory'],
-          displayOrder: (position + 1) * 10,
-        }),
+        ...(position >= 0 &&
+          example && {
+            primaryCategory: example.category as UseCaseLibraryEntry['primaryCategory'],
+            secondaryCategory: example.alsoIn?.[0] as UseCaseLibraryEntry['secondaryCategory'],
+            displayOrder: (position + 1) * 10,
+          }),
         _status: 'published',
       },
       draft: false,

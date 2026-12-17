@@ -85,7 +85,7 @@ curl -sS https://noumi.ai/robots.txt
 使用维护者提供的只读 Service Account，密钥只放本机权限文件，绝不提交 Git：
 
 ```bash
-export GOOGLE_APPLICATION_CREDENTIALS=/path/to/service-account.json
+export GOOGLE_APPLICATION_CREDENTIALS="$PWD/.local/google-search-console-service-account.json"
 ```
 
 检查：

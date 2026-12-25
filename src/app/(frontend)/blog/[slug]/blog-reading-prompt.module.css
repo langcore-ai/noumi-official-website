@@ -1,0 +1,100 @@
+.bar {
+  position: fixed;
+  z-index: 30;
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding-inline: 4px;
+  border: 1px solid #e8e3df;
+  border-radius: 12px;
+  background: rgb(250 249 247 / 92%);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 2px 8px #1e1b320e;
+  font: 400 16px/1.25 var(--ff-body, system-ui, sans-serif);
+}
+
+.bar[hidden] {
+  display: none;
+}
+
+.bar > input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  height: 44px;
+  padding-inline: 8px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #1e1b32;
+  font: 400 13px/1.25 var(--ff-body, system-ui, sans-serif);
+}
+
+.bar > input:not(:focus) {
+  text-overflow: clip;
+}
+
+.bar button {
+  flex: none;
+  min-height: 44px;
+  padding-inline: 8px;
+  border: 0;
+  border-radius: 10px;
+  background: #eeebf3;
+  color: #403754;
+  font: 600 13px/1.2 var(--ff-body, system-ui, sans-serif);
+  cursor: pointer;
+}
+
+.bar button:is(:hover, :focus-visible) {
+  background: #403754;
+  color: #fff;
+}
+
+.bar :is(input, textarea, button, a):focus-visible {
+  outline: 2px solid #5148e5;
+  outline-offset: 1px;
+}
+
+@media (max-width: 360px) {
+  .bar {
+    gap: 2px;
+  }
+
+  .bar > input {
+    padding-inline: 5px;
+    font-size: 12px;
+  }
+
+  .bar button {
+    padding-inline: 5px;
+    font-size: 12px;
+  }
+}
+
+.manual {
+  position: absolute;
+  inset: auto 0 calc(100% + 6px);
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #fff;
+  color: #1e1b32;
+  font-size: 14px;
+}
+
+.manual p {
+  margin: 0 0 8px;
+}
+
+.manual a {
+  text-decoration: underline;
+}
+
+.manual textarea {
+  width: 100%;
+  min-height: 96px;
+  font: inherit;
+}

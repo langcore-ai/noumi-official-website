@@ -1,6 +1,7 @@
 import type { ProductUpdate } from '@/payload-types'
 import { OFFICIAL_OG_IMAGE, OFFICIAL_LOGO } from '@/lib/site/official-site'
 import { buildPreferredAbsoluteUrl, PREFERRED_SITE_URL } from '@/lib/site/url'
+import { SITE_ENTITIES } from './json-ld'
 import { updatePath } from './update-fields'
 import { parseUpdateExtras } from './update-extras'
 
@@ -51,6 +52,7 @@ export function updateGraph(
     name: 'Noumi',
     url: home,
     logo: absolute(OFFICIAL_LOGO),
+    sameAs: SITE_ENTITIES.find((entity) => entity['@type'] === 'Organization')?.sameAs,
   }
   const site = {
     '@type': 'WebSite',

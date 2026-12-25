@@ -99,6 +99,88 @@ Slide 8 of the AsterVale sales presentation shows two first-year projections bas
 
 If the scope or quote changes, update the PowerPoint and compare the speaker notes with the revised figures. Export a fresh PDF from the approved deck so the buyer sees the same numbers you presented.`,
   }],
+  ["meeting-follow-up-action-plan", {
+    title: "Client Meeting Follow-Up Email with Action Items | Noumi",
+    description: "See how an AsterVale meeting recap becomes an unsent follow-up email, Word minutes, and an Excel action plan with pilot steps and approvals still open.",
+    heading: "Meeting Follow-Up Email Example with Action Items",
+    intro: "See how the AsterVale evaluation call becomes a follow-up email draft, Word meeting minutes, and an updated Excel action plan. The draft keeps pilot steps conditional and separates open approvals from agreed actions.",
+    body: `## Client Meeting Follow-Up Email Example
+
+After a customer evaluation call, recap the discussion, list the agreed actions, and identify the decisions still open. Use the [mutual action plan](/use-cases-library/mutual-action-plan) to confirm each owner and due date. When an action depends on approval, state the condition before anyone treats the date as a commitment.
+
+### A Draft That Keeps the Pilot Tentative
+
+Subject: AsterVale evaluation recap and next steps
+
+Thank you for the evaluation discussion. I’ve included the meeting recap and updated action plan for review. The pilot steps remain tentative while security, contract, and finance approvals are open. Please confirm the action owners and proposed dates before we treat them as commitments.
+
+This illustrative email excerpt is based on the unsent draft. The action plan records the following items for confirmation.
+
+**A03 · Draft the pilot scorecard.** The plan lists Priya Nair as the supplier owner. The draft should separate preparation, review and rework. The transcript reports a commitment to draft it. Confirm the date and completion before treating it as agreed.
+
+**A10 · Confirm test-account readiness.** The plan lists Priya Nair and Omar Shah as the supplier and customer owners. The target depends on the access-test steps and approval of written pilot conditions. Confirm readiness and the target date before giving anyone access.
+
+Verify the source dates and owners before sending. The original draft leaves the pilot conditional and the next checkpoint unconfirmed.
+
+## From Meeting Notes to an Email and Action Plan
+
+Noumi checks the call transcript against the Word template, proposal, [customer evaluation deck](/use-cases-library/sales-presentation), and existing Excel action plan. The example produces Word minutes, an updated Excel action plan, and an unsent email draft. Before sending, verify owners, dates, and open approvals against the source notes.`,
+  }],
+  ["documents-from-company-template", {
+    title: "AI Document Generator for Word Templates | Noumi",
+    description: "See how Noumi maps a Markdown project blueprint into a company Word template. Review the generated DOCX for heading styles, tables, images, and page breaks.",
+    heading: "AI Document Generator for Company Word Templates",
+    intro: "See a Markdown CRM project blueprint, related images, and a company Word template become a downloadable DOCX. Review how the content fits the template’s sections and styles before sharing.",
+    body: `## Fill a Company Word Template from Markdown
+
+Start with a structured Markdown draft, any images it references, and the Word template your team uses for client delivery. In this example, the source is the LangHub CRM project blueprint. The template supplies the target sections and Word styles, while the blueprint supplies the project content.
+
+### What to Check Before You Share the Word File
+
+Check that each section lands under the right heading and that tables and images stay readable. Look for awkward page breaks and verify that the draft carries over the source figures and labels accurately. Resolve anything that still needs review before the document goes to the client.
+
+## Review the Generated DOCX
+
+Noumi maps the blueprint into the supplied Word template and produces a downloadable DOCX for review. To see how the same approach works on a bid, open the [technical proposal example](/use-cases-library/solution-proposal). For a project that needs separate requirements deliverables, see the [BRD, FRD, user stories, and BPMN example](/use-cases-library/brd).`,
+  }],
+  ['requirements-consistency-check', {
+    title: 'Requirements Traceability Review Example | Noumi',
+    description: 'See how a CRM requirements review traces a contract approval gap from the FRD to the database schema and identifies what to verify before sign-off.',
+    heading: 'Requirements Traceability Review Before Sign-Off',
+    intro: 'See how Noumi checks a CRM requirements package against API documentation and a PostgreSQL schema. The Markdown review report records conflicting evidence and open questions before sign-off.',
+    body: `## How to trace a requirement before sign-off
+
+Start with the requirement ID and its source, then check how the API and database model support it. The LangHub CRM review records conflicting evidence, traceability gaps, and questions for the project team in a Markdown report.
+
+### Finding CI-001 in the contract approval workflow
+
+**Requirement.** FR-042–FR-050 describe a contract approval workflow that includes backup approvers.
+
+**Evidence.** The supplied contracts table has no fields for approval stage, approver, or escalation timestamps. The report records a conditional traceability gap.
+
+**What to confirm.** Ask whether the schema is a current snapshot or the target design. That answer determines whether the finding reflects a difference in implementation status or a gap in the proposed design.
+
+## What to record for the next review
+
+Keep the requirement IDs, source evidence, and open question together. The [requirements traceability matrix guide](/blog/requirement-traceability-matrix) explains how to track those links across a project. See the [change impact analysis example](/use-cases-library/change-impact-analysis) for a related review after approval requirements change.`,
+  }],
+  ['historical-win-loss-analysis', {
+    title: 'Win/Loss Analysis Report Example from CRM Data | Noumi',
+    description: 'Review a CRM win/loss report built from 40 historical records. See how 9 direct comparables and 18 adjacent records inform a bid review.',
+    heading: 'Win/Loss Analysis Report Example',
+    intro: 'Explore an HTML report that uses 40 historical CRM records to inform the AsterVale bid. See how the team separates 9 directly comparable deals from 18 records with related risks.',
+    body: `## What the win/loss report covers
+
+The AsterVale team needed to know which risks from earlier deals deserved a closer look. Noumi compared the opportunity brief and competitive comparison with 40 CRM records, then presented deal outcomes, charts, and evidence in an HTML report.
+
+### How to read the comparison groups
+
+The report separates 9 direct comparables from 18 records with related risks. The groups were selected for their relevance to AsterVale. Use their findings to plan buyer questions and review approval risks. The report does not estimate the probability of winning the bid.
+
+## How to use the report in a bid review
+
+Use the [buyer-priority competitor comparison](/use-cases-library/competitor-comparison) to check which trade-offs still apply to the current bid. For tracking outcomes across your own deals, use the Excel workbook linked below.`,
+  }],
 ])
 
 export function caseExample(slug: string) {

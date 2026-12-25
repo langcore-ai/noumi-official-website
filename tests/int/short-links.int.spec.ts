@@ -4,6 +4,7 @@ import { GET } from '@/app/(frontend)/go/[slug]/route'
 import { OFFICIAL_PRODUCT_AUTH_URL, OFFICIAL_SITE_URL } from '@/lib/site/official-site'
 
 const siteOrigin = new URL(OFFICIAL_SITE_URL).origin
+const playbookPath = '/use-cases-playbook/presales-consultant'
 const authOrigin = new URL(OFFICIAL_PRODUCT_AUTH_URL).origin
 
 /**
@@ -23,7 +24,7 @@ describe('official short links /go/[slug]', () => {
     expect(response.status).toBe(302)
     const target = new URL(response.headers.get('location')!)
     expect(target.origin).toBe(siteOrigin)
-    expect(target.pathname).toBe('/use-cases')
+    expect(target.pathname).toBe(playbookPath)
     expect(target.searchParams.get('utm_source')).toBe('linkedin')
     expect(target.searchParams.get('utm_medium')).toBe('outbound')
     expect(target.searchParams.get('utm_campaign')).toBe('se_outreach')
@@ -35,7 +36,7 @@ describe('official short links /go/[slug]', () => {
     try {
       const response = await callGoRoute('examples')
       expect(response.headers.get('location')).toBe(
-        '/use-cases?utm_source=x&utm_medium=outbound&utm_campaign=se_outreach&utm_content=x_hook_usecase',
+        `${playbookPath}?utm_source=x&utm_medium=outbound&utm_campaign=se_outreach&utm_content=x_hook_usecase`,
       )
       const auth = await callGoRoute('try-now')
       expect(new URL(auth.headers.get('location')!).origin).toBe(authOrigin)
@@ -55,11 +56,11 @@ describe('official short links /go/[slug]', () => {
   })
 
   it.each([
-    ['examples', `${siteOrigin}/use-cases?utm_source=x&utm_medium=outbound&utm_campaign=se_outreach&utm_content=x_hook_usecase`],
+    ['examples', `${siteOrigin}${playbookPath}?utm_source=x&utm_medium=outbound&utm_campaign=se_outreach&utm_content=x_hook_usecase`],
     ['try-now', `${authOrigin}/auth?utm_source=x&utm_medium=outbound&utm_campaign=se_outreach&utm_content=x_trial_signup`],
-    ['workflows', `${siteOrigin}/use-cases?utm_source=slack&utm_medium=outbound&utm_campaign=se_outreach&utm_content=slack_hook_usecase`],
+    ['workflows', `${siteOrigin}${playbookPath}?utm_source=slack&utm_medium=outbound&utm_campaign=se_outreach&utm_content=slack_hook_usecase`],
     ['try-free', `${authOrigin}/auth?utm_source=slack&utm_medium=outbound&utm_campaign=se_outreach&utm_content=slack_trial_signup`],
-    ['see-examples', `${siteOrigin}/use-cases?utm_source=reddit&utm_medium=outbound&utm_campaign=se_outreach&utm_content=reddit_hook_usecase`],
+    ['see-examples', `${siteOrigin}${playbookPath}?utm_source=reddit&utm_medium=outbound&utm_campaign=se_outreach&utm_content=reddit_hook_usecase`],
     ['sign-up', `${authOrigin}/auth?utm_source=reddit&utm_medium=outbound&utm_campaign=se_outreach&utm_content=reddit_trial_signup`],
   ])('redirects the social direct-message link /go/%s with full UTM', async (slug, location) => {
     const response = await callGoRoute(slug)
@@ -101,7 +102,7 @@ describe('official short links /go/[slug]', () => {
   it('normalizes case and surrounding whitespace in the slug', async () => {
     const response = await callGoRoute('  UseCases ')
     expect(response.status).toBe(302)
-    expect(new URL(response.headers.get('location')!).pathname).toBe('/use-cases')
+    expect(new URL(response.headers.get('location')!).pathname).toBe(playbookPath)
   })
 
   it('returns 404 without a Location header for unknown slugs', async () => {

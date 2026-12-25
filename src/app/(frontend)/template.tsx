@@ -3,6 +3,7 @@ import { pageGraph, visibleQuestions } from '@/lib/site/page-evidence'
 import { headers } from 'next/headers'
 import { getManagedJsonLd } from '@/lib/site/managed-settings'
 import { StructuredData } from '@/components/site/StructuredData'
+import { PRESALES_PLAYBOOK_PATH } from '@/lib/site/usecase-library-routes'
 import {
   completeFeatureGraph,
   createPricingPageJsonLd,
@@ -26,7 +27,7 @@ const PAGE_JSON_LD_FALLBACKS = new Map<string, object>([
 export default async function FrontendTemplate({ children }: { children: ReactNode }) {
   const pathname = (await headers()).get('x-noumi-pathname') || '/'
   const hasDefaultJsonLd =
-    ['/', '/about', '/contact', '/blog', '/links', '/security', '/use-cases'].includes(pathname) ||
+    ['/', '/about', '/contact', '/blog', '/links', '/security', PRESALES_PLAYBOOK_PATH].includes(pathname) ||
     pathname.startsWith('/blog/')
   const isPricing = pathname === '/pricing'
   const jsonLd =

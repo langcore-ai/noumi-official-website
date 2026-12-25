@@ -25,21 +25,27 @@ describe('site URL normalization', () => {
     )
   })
 
-  it('redirects retired solution URLs to the embedded overview without a slash hop', () => {
+  it('routes old Playbook aliases and the former Use Cases root directly to their destinations', () => {
     for (const pathname of [
       '/use-cases/solutions-engineer',
       '/use-cases/solutions-engineer/',
       '/solution',
       '/solution/',
       '/use-cases/presales-playbook',
-      '/use-cases/',
     ]) {
       for (const method of ['GET', 'HEAD']) {
-        expect(getCanonicalRedirectPath({ method, pathname })).toBe('/use-cases')
+        expect(getCanonicalRedirectPath({ method, pathname })).toBe('/use-cases-playbook/presales-consultant')
       }
       expect(getCanonicalRedirectPath({ method: 'POST', pathname })).toBeNull()
     }
-    expect(getCanonicalRedirectPath({ method: 'GET', pathname: '/use-cases' })).toBeNull()
+    for (const method of ['GET', 'HEAD']) {
+      for (const pathname of ['/use-cases', '/use-cases/']) {
+        expect(getCanonicalRedirectPath({ method, pathname })).toBe('/use-cases-library')
+      }
+      expect(getCanonicalRedirectPath({ method, pathname: '/use-cases-playbook/presales-consultant' })).toBeNull()
+      expect(getCanonicalRedirectPath({ method, pathname: '/use-cases-playbook/presales-consultant/' })).toBe('/use-cases-playbook/presales-consultant')
+    }
+    expect(getCanonicalRedirectPath({ method: 'POST', pathname: '/use-cases' })).toBeNull()
     expect(getCanonicalRedirectPath({ method: 'GET', pathname: '/USECASE/RP/' })).toBe('/use-cases-library/rp')
     expect(getCanonicalRedirectPath({ method: 'GET', pathname: '/usecases' })).toBe('/use-cases-library')
     expect(

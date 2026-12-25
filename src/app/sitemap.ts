@@ -69,8 +69,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       '/privacy',
       '/security',
       '/terms',
-      PRESALES_PLAYBOOK_PATH,
     ].map((path) => entry(path, revised)),
+    entry(PRESALES_PLAYBOOK_PATH, '2026-12-25'),
     entry(
       '/blog',
       blogPosts.reduce((date, post) => latest(post.updatedAt, date), revised),

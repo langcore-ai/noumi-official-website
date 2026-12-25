@@ -124,7 +124,11 @@ Verify the source dates and owners before sending. The original draft leaves the
 
 ## From Meeting Notes to an Email and Action Plan
 
-Noumi checks the call transcript against the Word template, proposal, [customer evaluation deck](/use-cases-library/sales-presentation), and existing Excel action plan. The example produces Word minutes, an updated Excel action plan, and an unsent email draft. Before sending, verify owners, dates, and open approvals against the source notes.`,
+Noumi checks the call transcript against the Word template, proposal, [customer evaluation deck](/use-cases-library/sales-presentation), and existing Excel action plan. The example produces Word minutes, an updated Excel action plan, and an unsent email draft.
+
+## What to Confirm Before You Send
+
+Before sending a meeting follow-up, confirm who owns each action, which dates they agreed to, and which approvals are still open. In the AsterVale example, A03 records a commitment to draft the scorecard, but its timing and completion still need checking. A10 stays tentative until the access checks are complete and the written pilot conditions are approved. Use the [meeting summary and follow-up skill](/resources/discovery-call-summary-and-follow-up-skill) to turn your own notes into a draft for review.`,
   }],
   ["documents-from-company-template", {
     title: "AI Document Generator for Word Templates | Noumi",
@@ -135,13 +139,13 @@ Noumi checks the call transcript against the Word template, proposal, [customer 
 
 Start with a structured Markdown draft, any images it references, and the Word template your team uses for client delivery. In this example, the source is the LangHub CRM project blueprint. The template supplies the target sections and Word styles, while the blueprint supplies the project content.
 
-### What to Check Before You Share the Word File
-
-Check that each section lands under the right heading and that tables and images stay readable. Look for awkward page breaks and verify that the draft carries over the source figures and labels accurately. Resolve anything that still needs review before the document goes to the client.
-
 ## Review the Generated DOCX
 
-Noumi maps the blueprint into the supplied Word template and produces a downloadable DOCX for review. To see how the same approach works on a bid, open the [technical proposal example](/use-cases-library/solution-proposal). For a project that needs separate requirements deliverables, see the [BRD, FRD, user stories, and BPMN example](/use-cases-library/brd).`,
+Noumi maps the blueprint into the supplied Word template and produces a downloadable DOCX for review. To see how the same approach works on a bid, open the [technical proposal example](/use-cases-library/solution-proposal). For a project that needs separate requirements deliverables, see the [BRD, FRD, user stories, and BPMN example](/use-cases-library/brd).
+
+## What to Check Before You Share the Word File
+
+Before sharing a generated DOCX, compare it with the company template and the source draft. Check heading styles, table and image readability, page breaks, and whether the source figures and labels carried over correctly. Replace any remaining placeholders or mark them for review. For a bid, use the [technical proposal format guide](/blog/technical-proposal-format) to check whether the draft covers the buyer’s requirements, scope, delivery, and pricing.`,
   }],
   ['requirements-consistency-check', {
     title: 'Requirements Traceability Review Example | Noumi',
@@ -162,7 +166,11 @@ Start with the requirement ID and its source, then check how the API and databas
 
 ## What to record for the next review
 
-Keep the requirement IDs, source evidence, and open question together. The [requirements traceability matrix guide](/blog/requirement-traceability-matrix) explains how to track those links across a project. See the [change impact analysis example](/use-cases-library/change-impact-analysis) for a related review after approval requirements change.`,
+Keep the requirement IDs, source evidence, and open question together. The [requirements traceability matrix guide](/blog/requirement-traceability-matrix) explains how to track those links across a project. See the [change impact analysis example](/use-cases-library/change-impact-analysis) for a related review after approval requirements change.
+
+## When a Requirement Is Ready for Sign-Off
+
+Sign off on a requirement when the evidence supports the intended design and any conflicts are resolved. For CI-001, first confirm which version of the schema the team reviewed. If it reflects the current implementation, ask where the target design records approval stages and backup approvers. If it is the target schema and no other component records that information, keep the finding open and assign someone to resolve it. See the [RFP compliance matrix example](/use-cases-library/rfp-compliance-matrix) for a way to record evidence, product gaps, and questions that still need an answer.`,
   }],
   ['historical-win-loss-analysis', {
     title: 'Win/Loss Analysis Report Example from CRM Data | Noumi',
@@ -179,7 +187,11 @@ The report separates 9 direct comparables from 18 records with related risks. Th
 
 ## How to use the report in a bid review
 
-Use the [buyer-priority competitor comparison](/use-cases-library/competitor-comparison) to check which trade-offs still apply to the current bid. For tracking outcomes across your own deals, use the Excel workbook linked below.`,
+Use the [buyer-priority competitor comparison](/use-cases-library/competitor-comparison) to check which trade-offs still apply to the current bid. For tracking outcomes across your own deals, use the [win/loss dashboard workbook](/resources/multi-deal-win-loss-and-competitor-dashboard).
+
+## When the Sample Is Too Small to Act On
+
+Use a small group of comparable deals to decide what to investigate before changing your bid strategy. The AsterVale report uses 40 CRM records, with only nine direct comparables. If a concern appears mainly in adjacent deals, ask whether it applies to this buyer and check what the CRM notes actually support. Use the [buyer interview and debrief guide](/resources/buyer-win-loss-interview-and-debrief-guide) to test whether buyers describe the same issue in their own words.`,
   }],
 ])
 

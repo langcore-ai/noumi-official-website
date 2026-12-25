@@ -393,6 +393,13 @@ function FederalRfpScreen({ item, download }: { item: Resource; download: string
         <li><strong>No-Bid.</strong> If Contracts confirms the company is ineligible under L.2.1 at submission, stop the bid.</li>
         <li><strong>Conditional Bid.</strong> If Contracts confirms eligibility and the team can close the cutover and reference gaps by their internal deadlines, continue preliminary work. Recheck the scores and obtain the required sign-off before submission.</li>
       </ul>
+      <p>
+        If you proceed with conditions, use the <Link href={pathFor('rfp-compliance-matrix-template')}>Excel RFP compliance matrix</Link>{' '}
+        to track each open requirement, its owner, and the evidence due before submission. Record any questions for the buyer in the{' '}
+        <Link href={pathFor('rfi-response-workbook-and-clarification-log')}>RFI clarification log</Link>.
+        If the bid also depends on a price exception, document the proposed terms in a{' '}
+        <Link href={pathFor('deal-desk-approval-request-template')}>deal desk approval request</Link> before sending a quote.
+      </p>
       <div className="fl-skill-actions">
         <ResourceAction item={ev(item)} action="download" placement="worked_example" href={assetFor(download)}>
           Download the Bid/No-Bid Word Template <IconDownload />
@@ -594,6 +601,24 @@ export function FreeResourcePage({ item }: { item: Resource }) {
             <ol className="fl-numbered">{item.steps.map((s) => <li key={s}>{s}</li>)}</ol>
             <h3>What to bring</h3>
             <ul className="fl-bring">{item.inputs.map((x) => <li key={x}>{x}</li>)}</ul>
+            {isDealDesk && (
+              <p>
+                Use the <Link href={pathFor('it-request-for-quotation-pricing-schedule')}>IT RFQ pricing schedule</Link>{' '}
+                to identify the quote line under review. If the exception is declined and you offer a narrower scope,
+                use the <Link href={pathFor('enterprise-it-and-cloud-rfp-response-template')}>Word RFP response template</Link>{' '}
+                to record what changes. If the exception is approved, use the{' '}
+                <Link href={pathFor('commercial-proposal-drafting-from-discovery-notes')}>commercial proposal drafting skill</Link>{' '}
+                to carry the approved price, scope, and conditions into the customer draft.
+              </p>
+            )}
+            {item.slug === 'it-request-for-quotation-pricing-schedule' && (
+              <p>
+                If the buyer has yet to confirm seat counts or optional services, record those assumptions in the{' '}
+                <Link href={pathFor('rfi-response-workbook-and-clarification-log')}>RFI clarification log</Link>{' '}
+                before finalizing the quote. Use the <Link href={pathFor('enterprise-it-and-cloud-rfp-response-template')}>Word RFP response template</Link>{' '}
+                to explain which services the quoted price covers.
+              </p>
+            )}
             <LibraryConnection resource={item.slug} />
             {item.slug === 'rfp-bid-no-bid' && item.file && <FederalRfpScreen item={item} download={item.file} />}
           </Section>

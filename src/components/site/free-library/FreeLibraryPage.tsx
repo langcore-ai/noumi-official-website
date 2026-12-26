@@ -326,7 +326,136 @@ function Section({ id, title, children }: { id: string; title: string; children:
   return <section className="fl-sec" aria-labelledby={id}><h2 id={id}>{title}</h2>{children}</section>
 }
 
+const federalScreen = [
+  {
+    clause: 'C.3.2, p. 12',
+    section: 'Scope of work',
+    check: 'Technical fit, 4 of 5 provisionally',
+    evidence: 'The draft staffing and migration plan covers the required work. Confirm weekend cutover coverage.',
+    owner: 'Solutions lead',
+    due: 'Feb 9, 2027, noon ET',
+  },
+  {
+    clause: 'L.2.1, p. 28',
+    section: 'Proposal instructions',
+    check: 'Hard gate: eligible contract holder at submission',
+    evidence: 'Check the contracting office’s eligible-holder list. For this example, the solicitation limits submissions to eligible prime contract holders.',
+    owner: 'Contracts lead',
+    due: 'Feb 8, 2027, noon ET',
+  },
+  {
+    clause: 'M.2.2, p. 34',
+    section: 'Evaluation factors',
+    check: 'Past performance, 3 of 5 provisionally',
+    evidence: 'Two relevant projects are on file. Confirm the reference contact for the most comparable project before finalizing the score.',
+    owner: 'Proposal lead',
+    due: 'Feb 10, 2027, noon ET',
+  },
+]
+
+function FederalRfpScreen({ item, download }: { item: Resource; download: string }) {
+  return (
+    <section className="fl-federal-screen" aria-labelledby="first-pass-federal-rfp-review">
+      <h3 id="first-pass-federal-rfp-review">First-pass federal RFP review</h3>
+      <p>
+        For a federal RFP that follows the <a href="https://www.acquisition.gov/far/15.204-1">FAR uniform contract format</a>,
+        read Section C for the work, Section L for proposal instructions, and Section M for evaluation factors.
+        Write down the clause, evidence, owner, and deadline before you score the bid.
+      </p>
+      <div className="fl-federal-table" tabIndex={0} role="region" aria-label="First-pass federal RFP screening example">
+        <table>
+          <caption>Fictional RFP: Records Modernization Services, RM-027. Proposals due Feb 12, 2027, at 2 p.m. ET.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Clause and page</th>
+              <th scope="col">Gate or scoring item</th>
+              <th scope="col">Evidence or gap</th>
+              <th scope="col">Owner and deadline</th>
+            </tr>
+          </thead>
+          <tbody>
+            {federalScreen.map((row) => (
+              <tr key={row.clause}>
+                <th scope="row">{row.clause}<span>{row.section}</span></th>
+                <td>{row.check}</td>
+                <td>{row.evidence}</td>
+                <td>{row.owner}<span>{row.due}</span></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>
+        In the Word worksheet, put L.2.1 in the veto checks. Use the evidence from C.3.2 and M.2.2
+        to support the relevant internal scores. The ratings above use the scorecard’s 1-to-5 scale.
+      </p>
+      <ul className="fl-federal-decisions">
+        <li><strong>No-Bid.</strong> If Contracts confirms the company is ineligible under L.2.1 at submission, stop the bid.</li>
+        <li><strong>Conditional Bid.</strong> If Contracts confirms eligibility and the team can close the cutover and reference gaps by their internal deadlines, continue preliminary work. Recheck the scores and obtain the required sign-off before submission.</li>
+      </ul>
+      <p>
+        If you proceed with conditions, use the <Link href={pathFor('rfp-compliance-matrix-template')}>Excel RFP compliance matrix</Link>{' '}
+        to track each open requirement, its owner, and the evidence due before submission. Record any questions for the buyer in the{' '}
+        <Link href={pathFor('rfi-response-workbook-and-clarification-log')}>RFI clarification log</Link>.
+        If the bid also depends on a price exception, document the proposed terms in a{' '}
+        <Link href={pathFor('deal-desk-approval-request-template')}>deal desk approval request</Link> before sending a quote.
+      </p>
+      <div className="fl-skill-actions">
+        <ResourceAction item={ev(item)} action="download" placement="worked_example" href={assetFor(download)}>
+          Download the Bid/No-Bid Word Template <IconDownload />
+        </ResourceAction>
+      </div>
+    </section>
+  )
+}
+
+const dealDeskExample = [
+  ['Request summary', 'State the decision, owner, deadline, and status.',
+    'Morgan Lee requests a 10% price exception for Northbank Tools. Decision due Jan 15, 2027, at 5 p.m. ET. Status: Pending.'],
+  ['Opportunity and deal history', 'Record the opportunity ID, sales stage, and last buyer milestone.',
+    'CRM NB-024 is in commercial review. The buyer confirmed the scope in discovery on Jan 12 and is reviewing Quote Q-017 v2.'],
+  ['Current pricing and requested exception', 'Compare both prices on the same term and currency.',
+    'Q-017 v2, 12 months: USD 120,000 current price and USD 108,000 requested price. Reduction: USD 12,000 (10%).'],
+  ['Customer requirement and rationale', 'Cite where and when the buyer stated the requirement.',
+    'Discovery notes §4, Jan 12, 2027: the buyer capped first-year spend at USD 110,000 and requested SSO and weekday support. The proposed price fits the cap.'],
+  ['Scope, assumptions, and alternatives', 'Show what stays in scope and what to offer if declined.',
+    'Keep SSO and weekday support. Apply the exception to this 12-month quote only. If declined, use standard pricing or offer a separately scoped option.'],
+  ['Evidence and open checks', 'List the source records and give each open check an owner and deadline.',
+    'Use CRM NB-024, Q-017 v2 line 1, and discovery notes §4. Finance verifies the margin floor before the Jan 15 decision deadline.'],
+  ['Approval and release', 'Record the decision and conditions before the release owner sends the quote.',
+    'Deal Desk records the decision after Finance verifies the margin. The request remains pending. Morgan Lee holds the quote until approval is recorded.'],
+]
+
+function DealDeskWorkedExample({ item, example }: { item: Resource; example: NonNullable<Resource['companion']> }) {
+  return (
+    <section id="worked-example" className="fl-deal-desk-example fl-sec" aria-labelledby="deal-desk-example-title">
+      <h2 id="deal-desk-example-title">{example.sectionTitle}</h2>
+      <p>Use this fictional request to see what goes in each field and what the approver needs before the quote can go out.</p>
+      <table>
+        <thead>
+          <tr><th scope="col">Word field and what to enter</th><th scope="col">Northbank Tools example</th></tr>
+        </thead>
+        <tbody>
+          {dealDeskExample.map(([field, guidance, value]) => (
+            <tr key={field}>
+              <th scope="row">{field}<span>{guidance}</span></th>
+              <td>{value}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <div className="fl-skill-actions">
+        <ResourceAction item={{ ...ev(item), format: example.format }} action="download"
+          placement="worked_example" className="fl-btn fl-btn-secondary" href={assetFor(example.file)}>
+          {example.label} <IconDownload />
+        </ResourceAction>
+      </div>
+    </section>
+  )
+}
+
 export function FreeResourcePage({ item }: { item: Resource }) {
+  const isDealDesk = item.slug === 'deal-desk-approval-request-template'
   const scenario = scenarioFor(item)
   const next = bySlug(item.next[1])!
   const related = item.related.map(bySlug).filter((r): r is Resource => !!r && r.slug !== next.slug).slice(0, 3)
@@ -358,6 +487,7 @@ export function FreeResourcePage({ item }: { item: Resource }) {
       </header>
 
       <div className="fl-shell fl-detail-body">
+        {isDealDesk && item.companion && <DealDeskWorkedExample item={item} example={item.companion} />}
         <figure className="fl-proof">
           {item.kind === 'prompt' ? (
             <div className="fl-proof-prompt" id="fl-prompt">
@@ -375,6 +505,7 @@ export function FreeResourcePage({ item }: { item: Resource }) {
           <Section id="fl-what" title={cap(item.topic) + (item.kind === 'skill' ? ': what this AI skill does' : item.kind === 'prompt' ? ': when to use this prompt' : item.kind === 'guide' ? ': what the guide covers' : ': what it is and when to use it')}>
             <p>
               {item.intro}
+              {item.slug === 'it-request-for-quotation-pricing-schedule' && <> If a quote line needs a pricing exception, include the quote version and line number in the internal approval request. <Link href={pathFor('deal-desk-approval-request-template')}>Get the Deal Desk Approval Request Template</Link>.</>}
               {item.slug === 'enterprise-it-and-cloud-rfp-response-template' && <> Use the <Link href="/resources/rfp-compliance-matrix-template">Excel compliance matrix</Link> to check coverage and the <Link href="/resources/rfi-response-workbook-and-clarification-log">clarification log</Link> to track open questions. See how the <Link href="/use-cases-library/solution-proposal">Technical Proposal example</Link> discloses an exception.</>}
               {item.slug === 'rfi-response-workbook-and-clarification-log' && <> See how a gap in the <Link href="/use-cases-library/rfp-compliance-matrix">RFP compliance matrix example</Link> leads to a buyer question. Record the reply in the <Link href="/resources/rfp-compliance-matrix-template">Excel matrix</Link> and update the <Link href="/resources/enterprise-it-and-cloud-rfp-response-template">Word response</Link>.</>}
               {item.slug === 'customer-reference-and-past-performance-brief' && <> Use the <Link href="/use-cases-library/solution-proposal">Technical Proposal example</Link> to identify the scope, compare <Link href="/resources/deliverable-expectations-and-acceptance-criteria">acceptance criteria</Link> and include approved references in the <Link href="/resources/enterprise-it-and-cloud-rfp-response-template">Word response</Link>.</>}
@@ -382,7 +513,7 @@ export function FreeResourcePage({ item }: { item: Resource }) {
             </p>
             {item.kind === 'template' && item.body && !item.inside.length && <p>{item.body}</p>}
           </Section>
-          {item.companion && (
+          {item.companion && !isDealDesk && (
             <Section id="fl-worked-example" title={item.companion.sectionTitle}>
               <p>{item.companion.summary}</p>
               <p className="fl-example-scenario">{item.companion.scenario}</p>
@@ -436,7 +567,9 @@ export function FreeResourcePage({ item }: { item: Resource }) {
                   className="fl-btn fl-btn-secondary"
                   href={assetFor(item.companion.file)}
                 >
-                  Download {item.companion.label} <IconDownload />
+                  {item.companion.label.startsWith('Download ')
+                    ? item.companion.label
+                    : `Download ${item.companion.label}`} <IconDownload />
                 </ResourceAction>
                 <ShareResource
                   item={ev(item)}
@@ -468,7 +601,26 @@ export function FreeResourcePage({ item }: { item: Resource }) {
             <ol className="fl-numbered">{item.steps.map((s) => <li key={s}>{s}</li>)}</ol>
             <h3>What to bring</h3>
             <ul className="fl-bring">{item.inputs.map((x) => <li key={x}>{x}</li>)}</ul>
+            {isDealDesk && (
+              <p>
+                Use the <Link href={pathFor('it-request-for-quotation-pricing-schedule')}>IT RFQ pricing schedule</Link>{' '}
+                to identify the quote line under review. If the exception is declined and you offer a narrower scope,
+                use the <Link href={pathFor('enterprise-it-and-cloud-rfp-response-template')}>Word RFP response template</Link>{' '}
+                to record what changes. If the exception is approved, use the{' '}
+                <Link href={pathFor('commercial-proposal-drafting-from-discovery-notes')}>commercial proposal drafting skill</Link>{' '}
+                to carry the approved price, scope, and conditions into the customer draft.
+              </p>
+            )}
+            {item.slug === 'it-request-for-quotation-pricing-schedule' && (
+              <p>
+                If the buyer has yet to confirm seat counts or optional services, record those assumptions in the{' '}
+                <Link href={pathFor('rfi-response-workbook-and-clarification-log')}>RFI clarification log</Link>{' '}
+                before finalizing the quote. Use the <Link href={pathFor('enterprise-it-and-cloud-rfp-response-template')}>Word RFP response template</Link>{' '}
+                to explain which services the quoted price covers.
+              </p>
+            )}
             <LibraryConnection resource={item.slug} />
+            {item.slug === 'rfp-bid-no-bid' && item.file && <FederalRfpScreen item={item} download={item.file} />}
           </Section>
           {item.skill && (
             <Section id="fl-skill" title={'Run ' + item.topic + ' in your AI tool'}>

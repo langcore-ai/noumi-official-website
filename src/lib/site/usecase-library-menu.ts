@@ -2,8 +2,11 @@ import type { MenuSetting } from '@/payload-types'
 import { headerDefaults } from './header-defaults'
 import { libraryPath, PRESALES_PLAYBOOK_PATH, USECASE_LIBRARY_PATH, USECASE_MENU_LINKS } from './usecase-library-routes'
 
-function canonicalMenuHref(href: string) {
+function canonicalMenuHref(href: string, label = '') {
   if (href === '/use-cases/presales-playbook') return PRESALES_PLAYBOOK_PATH
+  if (href === '/use-cases') {
+    return /^presales playbook$/i.test(label.trim()) ? PRESALES_PLAYBOOK_PATH : USECASE_LIBRARY_PATH
+  }
   if (href === '/usecase' || href === '/usecases') return USECASE_LIBRARY_PATH
   const match = /^\/(?:usecase|usecases)\/([^/]+)$/.exec(href)
   return match ? libraryPath(match[1]) : href
@@ -13,7 +16,7 @@ export function withUseCaseLibraryMenu(menu: Pick<MenuSetting, 'header' | 'foote
   const source: NonNullable<MenuSetting['header']> = menu.header ?? headerDefaults
   const header = source.map((item) => {
     if (![PRESALES_PLAYBOOK_PATH, USECASE_LIBRARY_PATH].includes(canonicalMenuHref(item.href))) return item
-    const current = (item.children || []).map((link) => ({ ...link, href: canonicalMenuHref(link.href) }))
+    const current = (item.children || []).map((link) => ({ ...link, href: canonicalMenuHref(link.href, link.label) }))
     const extras = current.filter(({href}) => href !== USECASE_LIBRARY_PATH && !USECASE_MENU_LINKS.some(link => link.href === href))
     const publishedLinks = USECASE_MENU_LINKS.map((link) => ({ ...current.find(row => row.href === link.href), ...link }))
     return { ...item, href: USECASE_LIBRARY_PATH, children: [...publishedLinks.slice(0,-1), ...extras, publishedLinks[publishedLinks.length-1]] }
@@ -22,7 +25,7 @@ export function withUseCaseLibraryMenu(menu: Pick<MenuSetting, 'header' | 'foote
     ...column,
     links: column.links?.map((link) => ({
       ...link,
-      href: link.href === '/use-cases' && !/playbook/i.test(link.label) ? USECASE_LIBRARY_PATH : canonicalMenuHref(link.href),
+      href: canonicalMenuHref(link.href, link.label),
     })),
   }))
   return { header, footer }

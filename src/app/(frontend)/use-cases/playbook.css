@@ -158,3 +158,43 @@
   .playbook-card p { font-size: 16px; margin-block: 8px 18px; }
   .playbook-outputs { font-size: 14px; gap: 16px; }
 }
+
+.native-use-cases-page .playbook-workflow {
+  margin: clamp(24px, 4vw, 48px) auto;
+  width: min(1100px, 100%);
+  color: #292339;
+}
+.native-use-cases-page .playbook-workflow h2 {
+  margin: 0 0 8px;
+  font: 500 clamp(25px, 3vw, 36px)/1.18 var(--font-serif, Georgia, serif);
+}
+.native-use-cases-page .playbook-workflow p {
+  margin: 0 0 16px;
+  color: #59525e;
+  font: 400 16px/1.55 var(--ff-body, sans-serif);
+}
+.native-use-cases-page .playbook-workflow-scroll {
+  overflow-x: auto;
+  background: #fff;
+  border: 1px solid #eeebf2;
+  border-radius: 16px;
+}
+.native-use-cases-page .playbook-workflow table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font: 400 15px/1.45 var(--ff-body, sans-serif);
+}
+.native-use-cases-page .playbook-workflow :is(th, td) {
+  padding: 12px 16px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid #eeebf2;
+}
+.native-use-cases-page .playbook-workflow thead { background: #f0ebf7; }
+.native-use-cases-page .playbook-workflow tbody tr:last-child > * { border-bottom: 0; }
+.native-use-cases-page .playbook-workflow a {
+  color: #3c2a59;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}

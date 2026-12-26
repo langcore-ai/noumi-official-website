@@ -2,6 +2,7 @@ import { PLUGINS_PATH } from '@/lib/site/plugin-navigation'
 import { PluginsNavMenu } from '../plugins/PluginsNavMenu'
 import { isDefaultProductEntry, productEntry } from './headlands/productEntry'
 import footerDefaults from '@/lib/site/footer-defaults.json'
+import { updatePath } from '@/lib/site/update-fields'
 import { USECASE_LIBRARY_PATH } from '@/lib/site/usecase-library-routes'
 import { featureMenuChildren, headerDefaults } from '@/lib/site/header-defaults'
 import {
@@ -50,6 +51,19 @@ const desktopHover = {
 }
 
 /** 官网导航可高亮项。 */
+function withWhatsNewLink<LinkItem extends { href: string; label: string }>(
+  links: LinkItem[],
+  after: string,
+): (LinkItem | { href: string; label: string; hidden?: boolean; id?: string })[] {
+  const label = "What's New"
+  if (links.some((link) => link.href === updatePath)) {
+    return links.map((link) => link.href === updatePath ? { ...link, label } : link)
+  }
+  const preferred = links.findIndex((link) => link.href === after)
+  const index = preferred < 0 ? links.length : preferred + 1
+  return [...links.slice(0, index), { href: updatePath, label }, ...links.slice(index)]
+}
+
 export type ActiveNavItem = (typeof headerDefaults)[number]['href'] | '/compare'
 
 /**
@@ -77,7 +91,12 @@ export function OfficialHomeHeader(props: {
       const isFeatureMenu = item.href === '/features'
       const isPluginsMenu = item.href === PLUGINS_PATH
       const hasOverview = isUseCaseMenu || isFeatureMenu || isPluginsMenu
-      const links = isFeatureMenu ? featureMenuChildren(item.children ?? []) : (item.children ?? [])
+      const isResources = item.href === '/blog' || item.label.trim().toLowerCase() === 'resources'
+      const links = isFeatureMenu
+        ? featureMenuChildren(item.children ?? [])
+        : isResources
+          ? withWhatsNewLink(item.children ?? [], '/blog?category=ai-tools')
+          : item.children ?? []
       const children = links.filter(
         (child) =>
           !child.hidden &&
@@ -339,6 +358,22 @@ export function OfficialHomeFooter({ menu }: { menu?: MenuSetting | null } = {})
       : menu.copyright
   const savedColumns: NonNullable<MenuSetting['footer']> = menu?.footer ?? footerDefaults.footer
   const columns = savedColumns.map((column) => {
+    if (column.title.trim().toLowerCase() === 'product') {
+      const links = (column.links ?? []).map((link) =>
+        link.label.trim().toLowerCase() === 'use cases' &&
+        (link.href === '/usecase' || link.href === '/use-cases')
+          ? { ...link, href: USECASE_LIBRARY_PATH }
+          : link,
+      )
+      return { ...column, links }
+    }
+    if (column.title.trim().toLowerCase() === 'resources') {
+      const links = withWhatsNewLink(column.links ?? [], '/blog')
+      if (!links.some((link) => link.href === '/resources/memes')) {
+        links.push({ label: 'Presales Memes', href: '/resources/memes', hidden: false })
+      }
+      return { ...column, links }
+    }
     if (
       column.title !== 'Company' ||
       column.links?.some((link) => link.href === '/open-source-notices')

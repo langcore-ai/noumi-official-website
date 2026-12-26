@@ -1,0 +1,45 @@
+{
+  "title": "Presales Playbook: RFP to Buyer Review | Noumi",
+  "description": "Follow a presales deal from RFP review to buyer evaluation and follow-up. See what to decide at each stage and the Excel, Word, and PowerPoint outputs.",
+  "heading": "Presales Playbook: See Noumi in Action",
+  "intro": "Explore a sample presales deal. Pick a use case to see the request, Noumi’s response, and the files it produced.",
+  "workflowHeading": "Presales Workflow at a Glance",
+  "workflowIntro": "Use the workflow below to decide what the team needs to resolve before moving to the next stage. The examples follow the AsterVale bid from RFP review to evaluation and follow-up.",
+  "stages": [
+    {
+      "stage": "RFP review",
+      "decision": "Which requirements can we support, and which need a buyer answer?",
+      "deliverable": "Excel compliance matrix and Word clarification list",
+      "label": "RFP compliance matrix",
+      "href": "/use-cases-library/rfp-compliance-matrix"
+    },
+    {
+      "stage": "Bid qualification",
+      "decision": "Do we proceed, and which risks need an owner or approval?",
+      "deliverable": "Go/no-go recommendation",
+      "label": "Go/no-go decision",
+      "href": "/use-cases-library/go-no-go-decision"
+    },
+    {
+      "stage": "Technical proposal",
+      "decision": "What will we commit to, and which exceptions must we disclose?",
+      "deliverable": "Word proposal and supporting trackers",
+      "label": "Technical proposal example",
+      "href": "/use-cases-library/solution-proposal"
+    },
+    {
+      "stage": "Buyer evaluation",
+      "decision": "What should the buyer review or validate next?",
+      "deliverable": "Evaluation deck and speaker notes",
+      "label": "Customer evaluation presentation",
+      "href": "/use-cases-library/sales-presentation"
+    },
+    {
+      "stage": "Follow-up",
+      "decision": "What did we agree to, and what still depends on approval?",
+      "deliverable": "Email draft, meeting minutes, and updated action plan",
+      "label": "Meeting follow-up email example",
+      "href": "/use-cases-library/meeting-follow-up-email"
+    }
+  ]
+}

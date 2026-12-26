@@ -1,6 +1,7 @@
 import { PLUGINS_MENU_LINKS, PLUGINS_PATH } from './plugin-navigation'
 import 'server-only'
 import { freeLibraryMenuLinks } from './header-defaults'
+import { MEMES_PATH } from './meme-categories'
 import { withUseCaseLibraryMenu } from './usecase-library-menu'
 import { cache } from 'react'
 import type { Metadata } from 'next'
@@ -55,17 +56,15 @@ export const getMenuSettings = cache(async (): Promise<MenuSetting | null> => {
     const comparisonIndex = other.findIndex((link) => link.href.startsWith('/compare/'))
     if (!other.some((link) => link.href === '/compare') && comparisonIndex >= 0)
       other.splice(comparisonIndex, 0, { label: 'Comparisons', href: '/compare' })
-    return {
-      ...item,
-      label: 'Resources',
-      children: [
-        ...other,
-        ...freeLibraryMenuLinks.map((link) => ({
-          ...link,
-          ...published.find((existing) => existing.href === link.href),
-        })),
-      ],
-    }
+    const libraryLinks = freeLibraryMenuLinks.map((link) => {
+      const saved = published.find((existing) => existing.href === link.href)
+      return {
+        ...link,
+        ...saved,
+        label: link.href === MEMES_PATH ? link.label : (saved?.label ?? link.label),
+      }
+    })
+    return { ...item, label: 'Resources', children: [...other, ...libraryLinks] }
   })
   if (!hasResources)
     header.push({

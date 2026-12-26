@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { PRESALES_PLAYBOOK_PATH } from '@/lib/site/usecase-library-routes'
 import styles from './NextSteps.module.css'
 
 const routes = {
@@ -38,7 +39,7 @@ const routes = {
     ['Contact us', '/contact'],
   ],
   blog: [
-    ['Presales playbook', '/use-cases'],
+    ['Presales playbook', PRESALES_PLAYBOOK_PATH],
     ['Reporting workflow', '/use-cases/journalist'],
     ['Free Library', '/resources'],
   ],

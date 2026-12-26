@@ -12,4 +12,7 @@ export const presalesRevisions: Partial<Record<string, string>> = {
   '/resources/proposal-sow-handoff': '2026-12-21',
   '/resources/rfp-security-compliance': '2026-12-21',
   '/resources': '2026-12-21',
+  '/resources/deal-desk-approval-request-template': '2026-12-25',
+  '/resources/rfp-bid-no-bid': '2026-12-25',
+  '/resources/it-request-for-quotation-pricing-schedule': '2026-12-25',
 }

@@ -16,7 +16,9 @@ import {
   buildOfficialGoogleTagConsentPayload,
   buildOfficialGoogleTagPageViewPayload,
   buildOfficialOutboundAttributionParams,
+  getMemeAnalyticsContext,
   getOfficialUseCaseAnalyticsContext,
+  stripMemeSearch,
   isOfficialClientEventName,
   normalizeOfficialPagePath,
   officialPageGroup,
@@ -46,6 +48,8 @@ import { OFFICIAL_PRODUCT_AUTH_URL } from '@/lib/site/official-site'
 
 // Read the public page's own identifiers, never ship the catalogue to the tracker.
 export function libraryAnalyticsContext(pagePath: string) {
+  const memes = getMemeAnalyticsContext(pagePath)
+  if (memes) return memes
   const plugins = getPluginAnalyticsContext(pagePath)
   if (plugins) return plugins
   if (pagePath === '/features') return { content_cluster: 'features', page_type: 'feature_hub' }
@@ -468,7 +472,8 @@ export function OfficialAnalyticsProvider(props: {
 
             for (const key of Object.keys(enriched)) {
               if (key.endsWith('_url')) {
-                enriched[key] = stripPluginSearch(enriched[key], window.location.origin)
+                const url = stripMemeSearch(enriched[key], window.location.origin)
+                enriched[key] = stripPluginSearch(url, window.location.origin)
               }
             }
             return enriched

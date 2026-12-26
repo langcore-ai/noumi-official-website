@@ -122,7 +122,7 @@ export function getCanonicalRedirectPath(request: {
 
   const preferred = normalizePreferredPathname(pathname)
   const lowercase = preferred.toLowerCase()
-  if (['/usecase', '/usecases', USECASE_LIBRARY_PATH + '/all'].includes(lowercase)) {
+  if (['/use-cases', '/usecase', '/usecases', USECASE_LIBRARY_PATH + '/all'].includes(lowercase)) {
     return USECASE_LIBRARY_PATH
   }
   if (['/use-cases/presales-playbook', '/use-cases/solutions-engineer', '/solution'].includes(lowercase)) {

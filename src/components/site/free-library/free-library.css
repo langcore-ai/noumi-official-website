@@ -692,3 +692,28 @@ dialog.fl-download-dialog {
 .fl-download-note a { text-decoration:underline; text-underline-offset:2px; }
 .fl-download-dialog .fl-download-error { font-size:14px; color:#942c21; }
 .fl-download-saved { display:flex; gap:8px; align-items:center; margin-top:16px; color:var(--accent); }
+
+.fl-federal-screen > p > a { text-decoration: underline; text-underline-offset: .18em; }
+.fl-federal-table { margin: 18px 0; overflow-x: auto; }
+.fl-federal-table table { width: 100%; min-width: 590px; border-collapse: collapse; font-size: .875rem; line-height: 1.5; }
+.fl-federal-table caption { padding: 0 0 10px; text-align: left; color: var(--ink-3); }
+.fl-federal-table :is(th, td) { padding: 10px; border: 1px solid #e3e0e8; text-align: left; vertical-align: top; }
+.fl-federal-table thead th { background: var(--surface); }
+.fl-federal-table tbody th, .fl-federal-table td:last-child { min-width: 120px; }
+.fl-federal-table tbody span { display: block; margin-top: 3px; color: var(--ink-3); font-weight: 400; }
+.fl-federal-decisions { display: grid; gap: 8px; margin: 14px 0; padding-left: 1.25em; list-style: disc; }
+
+.fl-deal-desk-example { width: min(780px, 100%); margin: 0 auto 52px; scroll-margin-top: 112px; }
+.fl-deal-desk-example table { width: 100%; margin: 22px 0 0; border-collapse: collapse; font-size: .9375rem; line-height: 1.55; overflow-wrap: anywhere; }
+.fl-deal-desk-example :is(th, td) { padding: 12px 14px; border: 1px solid #e3e0e8; text-align: left; vertical-align: top; }
+.fl-deal-desk-example thead th { background: var(--surface); }
+.fl-deal-desk-example tbody th { width: 40%; }
+.fl-deal-desk-example tbody th span { display: block; margin-top: 4px; color: var(--ink-3); font-weight: 400; }
+@media (max-width: 600px) {
+  .fl-deal-desk-example table { font-size: .875rem; }
+  .fl-deal-desk-example :is(th, td) { padding: 9px; }
+}
+
+@media (max-width: 340px) {
+  body:has(main[data-free-library="detail"]) { min-width: 0; }
+}

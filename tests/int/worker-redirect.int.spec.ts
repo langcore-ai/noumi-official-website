@@ -4,19 +4,22 @@ const openNext = vi.hoisted(() => ({ fetch: vi.fn() }))
 vi.mock('../../.open-next/worker.js', () => ({ default: openNext }))
 import worker from '../../worker'
 
-it('redirects before reading stale HTML snapshots or invoking OpenNext', async () => {
+it.each([
+  ['/use-cases', '/use-cases-library'],
+  ['/use-cases/solutions-engineer/', '/use-cases-playbook/presales-consultant'],
+])('redirects %s before reading stale HTML snapshots or invoking OpenNext', async (path, target) => {
   const readSnapshot = vi.fn(() => {
     throw new Error('Snapshot must not be read')
   })
   const env = { R2: { get: readSnapshot } } as unknown as Parameters<typeof worker.fetch>[1]
   const ctx = {} as Parameters<typeof worker.fetch>[2]
   const response = await worker.fetch(
-    new Request('https://noumi.ai/use-cases/solutions-engineer/?from=old'),
+    new Request(`https://noumi.ai${path}?from=old`),
     env,
     ctx,
   )
   expect(response.status).toBe(301)
-  expect(response.headers.get('location')).toBe('https://noumi.ai/use-cases?from=old')
+  expect(response.headers.get('location')).toBe(`https://noumi.ai${target}?from=old`)
   expect(readSnapshot).not.toHaveBeenCalled()
 })
 

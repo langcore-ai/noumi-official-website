@@ -1,5 +1,5 @@
 export const USECASE_LIBRARY_PATH = '/use-cases-library'
-export const PRESALES_PLAYBOOK_PATH = '/use-cases'
+export const PRESALES_PLAYBOOK_PATH = '/use-cases-playbook/presales-consultant'
 
 export const ALL_USE_CASES = { slug: 'all', label: 'All', href: USECASE_LIBRARY_PATH }
 

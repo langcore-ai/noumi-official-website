@@ -21,7 +21,7 @@
         },
         {
           "label": "Use Cases",
-          "href": "/usecase"
+          "href": "/use-cases-library"
         },
         {
           "label": "Pricing",
@@ -84,6 +84,10 @@
         {
           "label": "Blog",
           "href": "/blog"
+        },
+        {
+          "label": "Presales Memes",
+          "href": "/resources/memes"
         },
         {
           "label": "Links",

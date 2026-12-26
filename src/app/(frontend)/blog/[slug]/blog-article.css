@@ -365,3 +365,7 @@
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+
+@media (max-width: 340px) {
+  body:has(.noumi-blog.blog-article, .noumi-blog.blog-legacy) { min-width: 0; }
+}

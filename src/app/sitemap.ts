@@ -17,6 +17,7 @@ import {
   getOfficialFeatureNavItems,
   getOfficialUseCaseNavItems,
 } from '@/lib/site/official-cms'
+import { MEME_INDEX_PATHS } from '@/lib/site/meme-categories'
 import { OFFICIAL_SITE_URL } from '@/lib/site/official-site'
 import { comparisonSitemapRows } from '@/lib/site/compare-cms'
 import { buildPreferredAbsoluteUrl } from '@/lib/site/url'
@@ -70,8 +71,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       '/privacy',
       '/security',
       '/terms',
-      PRESALES_PLAYBOOK_PATH,
     ].map((path) => entry(path, revised)),
+    entry(PRESALES_PLAYBOOK_PATH, '2026-12-25'),
     entry(
       '/blog',
       blogPosts.reduce((date, post) => latest(post.updatedAt, date), revised),
@@ -104,6 +105,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...[...resourcePaths, '/open-source-notices'].map((path) =>
       entry(path, resourceUpdates[path] ?? resourceLastModified),
     ),
+    ...MEME_INDEX_PATHS.map((path) => entry(path, '2026-12-24')),
     ...listCasePages(library).map(({ path, updatedAt }) =>
       entry(path, presalesRevisions[path] ? latest(updatedAt, presalesRevisions[path]) : updatedAt),
     ),

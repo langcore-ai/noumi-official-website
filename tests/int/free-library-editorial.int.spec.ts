@@ -97,7 +97,7 @@ describe('Free Library public catalogue', () => {
 
     expect(tpTemplates).toHaveLength(36)
     expect(tpSkills).toHaveLength(76)
-    expect(noumiTemplates).toHaveLength(54)
+    expect(noumiTemplates).toHaveLength(55)
 
     for (const r of tpTemplates) {
       expect(r.companion, `missing companion on ${r.slug}`).toBeDefined()
@@ -121,7 +121,17 @@ describe('Free Library public catalogue', () => {
 
     for (const r of noumiTemplates) {
       expect(r.shareParam).toBeUndefined()
-      expect(r.companion).toBeUndefined()
+      if (r.slug === 'deal-desk-approval-request-template') {
+        expect(r.companion?.file).toMatch(/deal-desk-approval-request-example[.]docx$/)
+        expect(detailSchema(r)['@graph']).toContainEqual(
+          expect.objectContaining({
+            '@type': 'DigitalDocument',
+            url: expect.stringMatching(/#worked-example$/),
+          }),
+        )
+      } else {
+        expect(r.companion).toBeUndefined()
+      }
     }
   })
 })

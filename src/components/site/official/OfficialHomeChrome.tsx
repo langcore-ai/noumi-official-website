@@ -319,7 +319,11 @@ export function OfficialHomeFooter({ menu }: { menu?: MenuSetting | null } = {})
       return { ...column, links }
     }
     if (column.title.trim().toLowerCase() === 'resources') {
-      return { ...column, links: withWhatsNewLink(column.links ?? [], '/blog') }
+      const links = withWhatsNewLink(column.links ?? [], '/blog')
+      if (!links.some((link) => link.href === '/resources/memes')) {
+        links.push({ label: 'Presales Memes', href: '/resources/memes', hidden: false })
+      }
+      return { ...column, links }
     }
     if (column.title !== 'Company' || column.links?.some((link) => link.href === '/open-source-notices')) return column
     return { ...column, links: [...(column.links ?? []), { label: 'Open Source Notices', href: '/open-source-notices', hidden: false }] }

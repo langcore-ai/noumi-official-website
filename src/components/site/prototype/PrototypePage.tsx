@@ -10,18 +10,18 @@ function playbookPicks() {
   return [
     {
       slug: 'rfp-compliance-matrix',
-      title: 'RFP compliance matrix',
-      task: 'Match each requirement to evidence and list open questions for the buyer.',
+      title: 'RFP Compliance Matrix',
+      task: 'Check which requirements you can meet, flag product gaps, and record questions for the buyer.',
     },
     {
       slug: 'solution-proposal',
       title: 'Technical Proposal',
-      task: 'Draft a proposal in your Word template and check it against the RFP.',
+      task: 'Turn confirmed requirements into a Word proposal and document the exceptions the buyer still needs to review.',
     },
     {
       slug: 'roi-calculator',
-      title: 'ROI calculator',
-      task: 'Turn a quote into an ROI model and a one-page summary for the buyer.',
+      title: 'ROI Calculator',
+      task: 'Turn a quote into an Excel ROI model and a one-page summary for the buyer. Keep capacity gains separate from cash savings.',
     },
   ].map(({ slug, ...copy }) => {
     const item = exampleBySlug(slug)

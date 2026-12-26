@@ -1,4 +1,5 @@
 import { MEME_CATEGORIES, MEMES_PATH, memeCategoryPath } from './meme-categories'
+import { getPluginAnalyticsContext } from './plugins-analytics'
 import {
   PRESALES_PLAYBOOK_PATH,
   USECASE_CATEGORIES,
@@ -259,6 +260,7 @@ const OFFICIAL_STATIC_PAGE_PATHS = new Set([
   '/open-source-notices',
   '/terms',
   '/use-cases',
+  PRESALES_PLAYBOOK_PATH,
   USECASE_LIBRARY_PATH,
   '/usecase',
 ])
@@ -283,7 +285,7 @@ export function normalizeOfficialPagePath(value: string): string {
   }
 
   const normalizedPath = rawPath.replace(/\/{2,}/g, '/').replace(/\/+$/, '') || '/'
-  if (OFFICIAL_STATIC_PAGE_PATHS.has(normalizedPath)) {
+  if (OFFICIAL_STATIC_PAGE_PATHS.has(normalizedPath) || getPluginAnalyticsContext(normalizedPath)) {
     return normalizedPath
   }
   if (OFFICIAL_DYNAMIC_PAGE_PATH.test(normalizedPath)) {
@@ -301,7 +303,11 @@ export function normalizeOfficialPagePath(value: string): string {
 export function officialPageGroup(value: string): string {
   const pagePath = normalizeOfficialPagePath(value)
   if (pagePath === '/') return 'home'
-  if (pagePath === USECASE_LIBRARY_PATH || pagePath.startsWith(USECASE_LIBRARY_PATH + '/') || pagePath === '/usecase' || pagePath.startsWith('/usecase/')) return 'use-cases'
+  if (
+    [PRESALES_PLAYBOOK_PATH, USECASE_LIBRARY_PATH, '/usecase'].includes(pagePath) ||
+    pagePath.startsWith(USECASE_LIBRARY_PATH + '/') ||
+    pagePath.startsWith('/usecase/')
+  ) return 'use-cases'
   if (pagePath === '/privacy' || pagePath === '/terms') return 'legal'
   return pagePath.split('/')[1] || 'other'
 }

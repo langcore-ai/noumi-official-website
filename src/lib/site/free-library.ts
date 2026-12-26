@@ -527,7 +527,15 @@ export function listingSchema(kind: Collection, params: LibraryQuery) {
   }
 }
 export function detailSchema(item: Resource) {
-  const id = url(pathFor(item.slug))
+  const path = pathFor(item.slug)
+  const id = url(path)
+  const hideModifiedDate =
+    item.slug === 'deal-desk-approval-request-template' ||
+    item.slug === 'it-request-for-quotation-pricing-schedule' ||
+    item.slug === 'rfp-bid-no-bid'
+  const modifiedDate = hideModifiedDate
+    ? {}
+    : { dateModified: presalesRevisions[path] ?? resourceLastModified }
   const scenario = scenarioFor(item)
   const download = item.skill?.zip || item.file
   const pageParts: { '@id': string }[] = []
@@ -547,14 +555,14 @@ export function detailSchema(item: Resource) {
           '@type': 'SpeakableSpecification',
           cssSelector: ['h1', '.fl-lead', '#fl-what + p', presalesRevisions[pathFor(item.slug)] ? '#fl-limits + p' : '#fl-worked-example + p'],
         },
-        breadcrumb: { '@id': id + '#breadcrumb' }, mainEntity: { '@id': id + '#resource' }, dateModified: presalesRevisions[pathFor(item.slug)] ?? resourceLastModified,
+        breadcrumb: { '@id': id + '#breadcrumb' }, mainEntity: { '@id': id + '#resource' }, ...modifiedDate,
       },
       crumbs(id, [{ name: 'Free Library', path: root }, { name: scenario.label, path: scenarioPath(scenario.slug) }, { name: item.title, path: pathFor(item.slug) }]),
       {
         '@type': schemaType[item.kind], '@id': id + '#resource', name: item.title, description: item.description, url: id, inLanguage: 'en',
         ...(item.shareTitle ? { alternateName: item.shareTitle } : {}),
         mainEntityOfPage: { '@id': id + '#webpage' }, isPartOf: { '@id': url(scenarioPath(scenario.slug)) + '#webpage' },
-        isAccessibleForFree: true, about: item.topic, dateModified: presalesRevisions[pathFor(item.slug)] ?? resourceLastModified,
+        isAccessibleForFree: true, about: item.topic, ...modifiedDate,
         keywords: item.searchTerms,
         learningResourceType: item.kind === 'skill' ? 'AI Skill' : item.kind === 'guide' ? 'Reference Guide' : 'Template',
         audience: { '@type': 'Audience', audienceType: 'Solutions Engineers, Presales Architects, Cloud and Security Teams' },
@@ -570,7 +578,7 @@ export function detailSchema(item: Resource) {
         '@id': id + '#worked-example',
         name: item.companion.sectionTitle,
         description: item.companion.summary,
-        url: id + '#fl-worked-example',
+        url: id + (item.slug === 'deal-desk-approval-request-template' ? '#worked-example' : '#fl-worked-example'),
         inLanguage: 'en',
         isAccessibleForFree: true,
         isBasedOn: { '@id': id + '#resource' },

@@ -251,7 +251,7 @@ it.each([
   ['/resources/account-research-brief-for-a-first-sales-call', 'discovery-qualification', 'free_resource'],
   ['/use-cases-library/battlecard', 'presales_use_cases', 'use_case_detail'],
   ['/use-cases-library/diagrams', 'presales_use_cases', 'use_case_category'],
-  ['/use-cases', 'presales_use_cases', 'presales_playbook'],
+  ['/use-cases-playbook/presales-consultant', 'presales_use_cases', 'presales_playbook'],
 ])('keeps page attribution on a shared product CTA from %s', async (path, cluster, type) => {
   window.history.replaceState({}, '', path + '?utm_source=partner')
   stubConfig(ENABLED_CONFIG)

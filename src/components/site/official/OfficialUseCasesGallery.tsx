@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import playbook from './use-cases/playbook-copy.json'
 import Link from 'next/link'
 import { libraryPath, USECASE_LIBRARY_PATH } from '@/lib/site/usecase-library-routes'
 import { OFFICIAL_PRODUCT_AUTH_URL } from '@/lib/site/official-site'
@@ -67,7 +68,7 @@ function PlaybookLibrary({ picks }: { picks: PlaybookPick[] }) {
     <nav className="playbook-related" id="case-library" aria-labelledby="playbook-library-heading">
       <h2 id="playbook-library-heading">
         <Link href={USECASE_LIBRARY_PATH}>
-          Use Cases Library <IconArrow size={26} />
+          Presales Deliverables by Stage <IconArrow size={26} />
         </Link>
       </h2>
       <ul>
@@ -212,10 +213,10 @@ export function OfficialUseCasesGallery({ picks = [] }: { picks?: PlaybookPick[]
         <header className="showcase-header">
           <div className="showcase-header-inner">
             <h1 className="official-delivery-headline" id="se-heroTitle">
-              Playbook for Presales and Solution Consultants
+              {playbook.heading}
             </h1>
             <p className="showcase-intro">
-              From discovery to sign-off, deliver with factual accuracy and professional quality.
+              {playbook.intro}
             </p>
           </div>
         </header>
@@ -258,6 +259,32 @@ export function OfficialUseCasesGallery({ picks = [] }: { picks?: PlaybookPick[]
             />
           </section>
         </div>
+        <section className="playbook-workflow" aria-labelledby="playbook-workflow-heading">
+          <h2 id="playbook-workflow-heading">{playbook.workflowHeading}</h2>
+          <p>{playbook.workflowIntro}</p>
+          <div className="playbook-workflow-scroll" role="region" aria-labelledby="playbook-workflow-heading" tabIndex={0}>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Stage</th>
+                  <th scope="col">Decision</th>
+                  <th scope="col">Deliverable</th>
+                  <th scope="col">Worked example</th>
+                </tr>
+              </thead>
+              <tbody>
+                {playbook.stages.map(({ stage, decision, deliverable, label, href }) => (
+                  <tr key={href}>
+                    <th scope="row">{stage}</th>
+                    <td>{decision}</td>
+                    <td>{deliverable}</td>
+                    <td><Link href={href}>{label}</Link></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
         <section className="showcase-video" aria-labelledby="use-cases-video-title">
           <h2 id="use-cases-video-title">
             See how Noumi empowers your work across the sales cycle.

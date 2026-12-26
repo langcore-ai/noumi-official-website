@@ -19946,5 +19946,108 @@
       ]
     ],
     "howTitle": "How to score unpurchased modules and prioritize cross-sell account tiers"
+  },
+  {
+    "slug": "deal-desk-approval-request-template",
+    "title": "Deal Desk Approval Request Template",
+    "kind": "template",
+    "format": "DOCX",
+    "stage": "business-case-roi",
+    "sub": "S07.3",
+    "featured": 0,
+    "hero": 0,
+    "coverOrient": "portrait",
+    "description": "Use this editable Word template to request approval for a deal exception before you send a quote. Summarize the deal history, show the current and requested pricing, cite the customer requirement behind the request, and record the decision and any conditions.",
+    "intro": "Account executives and presales teams can use this discount approval form to give Deal Desk and Finance the information they need to review a price exception. Open with the decision requested, the current and proposed prices, the deadline with its time zone, and the current status.",
+    "inputs": [
+      "Current quote, including version, line item, term, and currency",
+      "Opportunity history and the dated customer requirement",
+      "Required approvers and any open pricing checks"
+    ],
+    "steps": [
+      "Enter the decision you need, the requester, the deadline with its time zone, and the current status.",
+      "Record the current and requested price on the same scope, term, and currency. Calculate the reduction against the current price.",
+      "Cite the quote line and the dated customer requirement. List any exclusions, a fallback option, and every outstanding check with its owner.",
+      "Record the approver’s decision and conditions. Release the customer quote only after the required approval is recorded."
+    ],
+    "example": "Switch between the blank template and the completed request to see how each file is laid out.",
+    "body": "",
+    "file": "deal-desk-approval-request-template/deal-desk-approval-request-template.docx",
+    "sheets": null,
+    "previewSheet": null,
+    "previewFile": "deal-desk-approval-request-template.docx",
+    "previewFormat": "DOCX",
+    "cover": "deal-desk-approval-request-template/cover.webp",
+    "coverAlt": "Blank Word template with fields for the pricing exception, decision deadline, status, and supporting evidence.",
+    "pages": [
+      "deal-desk-approval-request-template/page-1.webp",
+      "deal-desk-approval-request-template/page-2.webp"
+    ],
+    "pageFiles": [
+      "deal-desk-approval-request-template.docx",
+      "deal-desk-approval-request-example.docx"
+    ],
+    "pageLabels": [
+      "Blank template",
+      "Completed example"
+    ],
+    "inside": [
+      "A first-page request summary with the decision, pricing, deadline, and current status",
+      "Deal history, quote version, pricing comparison, and the customer requirement behind the exception",
+      "Scope, fallback options, evidence references, and open checks with owners",
+      "A record of required approvals, decision conditions, and who can release the quote"
+    ],
+    "limits": "Word does not recalculate prices or route approvals. Confirm pricing and margin against the current quote and your company’s approval policy before you send it.",
+    "faq": [
+      {
+        "q": "What should I attach to a discount approval request?",
+        "a": "Attach the current quote or its exact line reference, the opportunity record, and the dated customer note supporting the exception. Assign an owner and deadline to any check still open."
+      },
+      {
+        "q": "When can I release the customer quote?",
+        "a": "Record the approval and any conditions from the required approvers first. The release owner should confirm the quote reflects that decision before sending it."
+      }
+    ],
+    "source": null,
+    "next": [
+      "Cite the exact quote line and version in your approval request",
+      "it-request-for-quotation-pricing-schedule"
+    ],
+    "related": [
+      "enterprise-it-and-cloud-rfp-response-template",
+      "rfp-bid-no-bid"
+    ],
+    "searchTerms": "deal desk approval request template, discount approval form, quote exception request, pricing approval",
+    "topic": "deal desk approval request",
+    "metaTitle": "Deal Desk Approval Request Template for Word | Noumi",
+    "metaDescription": "Download a blank Word form and a completed example to request a quote exception, show the proposed discount, cite customer evidence, and record approval.",
+    "share": "deal-desk-approval-request-template/share.jpg",
+    "skill": null,
+    "pageAlts": [
+      "Blank Word template with fields for the pricing exception, decision deadline, status, and supporting evidence.",
+      "Fictional Northbank Tools approval request showing USD 120,000 current pricing, USD 108,000 requested pricing, and a pending decision."
+    ],
+    "pageSizes": [
+      [
+        1100,
+        1424
+      ],
+      [
+        1100,
+        1424
+      ]
+    ],
+    "howTitle": "How to request approval for a quote exception",
+    "companion": {
+      "label": "Download the Completed Example",
+      "file": "deal-desk-approval-request-template/deal-desk-approval-request-example.docx",
+      "format": "DOCX",
+      "author": "Noumi",
+      "sectionTitle": "Completed example: Northbank Tools",
+      "scenario": "Fictional customer, quote, and opportunity details.",
+      "summary": "Morgan Lee requests a 10% price exception before issuing Q-017 v2. The proposed USD 108,000 first-year price fits the buyer’s stated USD 110,000 cap and keeps SSO and weekday support in scope.",
+      "originalLabel": "Download the Blank Word Template",
+      "items": []
+    }
   }
 ]

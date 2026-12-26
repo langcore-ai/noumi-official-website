@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { USECASE_LIBRARY_PATH } from '@/lib/site/usecase-library-routes'
 
 import type { OfficialUseCaseNavItem } from '@/lib/site/official-cms'
 import {
@@ -64,7 +65,7 @@ export function OfficialInnerHeader(props: OfficialInnerHeaderProps) {
       </Link>
       <ul className="nav-links">
         <li>
-          <Link className={getNavLinkClass(activeItem, 'use-cases')} href="/use-cases">
+          <Link className={getNavLinkClass(activeItem, 'use-cases')} href={USECASE_LIBRARY_PATH}>
             Use Cases
           </Link>
         </li>

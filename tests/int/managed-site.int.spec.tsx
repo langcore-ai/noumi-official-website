@@ -183,15 +183,15 @@ describe('published metadata and menus', () => {
         <OfficialHomeFooter menu={menu} />
       </>,
     )
-    const expected = ['Blog', 'All comparisons', 'ChatGPT comparison']
+    const expectedComparisons = ['All comparisons', 'ChatGPT comparison']
     for (const nav of ['.site-nav', '.mobile-nav']) {
       const children = container.querySelector(`${nav} .managed-nav-children`)!
-      expect(Array.from(children.querySelectorAll('a'), (link) => link.textContent)).toEqual(expected)
+      expect(Array.from(children.querySelectorAll('a'), (link) => link.textContent)).toEqual(['Blog', "What's New", ...expectedComparisons])
       expect(children.querySelector('a[aria-current="page"]')?.textContent).toBe('ChatGPT comparison')
       expect(children.querySelectorAll('a[aria-current]')).toHaveLength(1)
     }
     const compare = screen.getByRole('heading', { name: 'Compare' }).parentElement!
-    expect(Array.from(compare.querySelectorAll('a'), (link) => link.textContent)).toEqual(expected.slice(1))
+    expect(Array.from(compare.querySelectorAll('a'), (link) => link.textContent)).toEqual(expectedComparisons)
     expect(screen.queryByText('Hidden column')).toBeNull()
     unmount()
   })

@@ -12,12 +12,16 @@
           "href": "/features"
         },
         {
+          "label": "Plugins",
+          "href": "/plugins"
+        },
+        {
           "label": "Security",
           "href": "/security"
         },
         {
           "label": "Use Cases",
-          "href": "/usecase"
+          "href": "/use-cases-library"
         },
         {
           "label": "Pricing",

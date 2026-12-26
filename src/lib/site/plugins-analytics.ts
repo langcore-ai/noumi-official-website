@@ -1,3 +1,4 @@
+import { PRESALES_PLAYBOOK_PATH } from './usecase-library-routes'
 const PLUGIN_PAGE_PATH =
   /^\/plugins(?:\/(packages|skills|connectors|mcp|integrations)(?:\/([a-z0-9][a-z0-9-]{0,95}))?)?$/
 
@@ -74,7 +75,10 @@ export function getPluginInteraction(target: Element, pagePath: string, origin: 
   }
   if (link.closest('main[data-plugins-page]')) {
     if (targetPath.startsWith('/assets/')) return { action: 'open_sample', target_path: targetPath }
-    if (/^\/(?:resources|use-cases|use-cases-library)(?:\/|$)/.test(targetPath)) {
+    if (
+      targetPath === PRESALES_PLAYBOOK_PATH ||
+      /^\/(?:resources|use-cases|use-cases-library)(?:\/|$)/.test(targetPath)
+    ) {
       return { action: 'open_related_resource', target_path: targetPath }
     }
   }

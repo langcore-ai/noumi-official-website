@@ -70,3 +70,14 @@ it('keeps directory framing out of detail previews and illustrated library links
     expect(library.querySelector('.pl-gal-card, .pl-library-sheet img[style]')).toBeNull()
   }
 })
+
+it('links directly to the presales playbook from the directory and related cards', () => {
+  const path = '/use-cases-playbook/presales-consultant'
+  const doc = markup(<PluginsDirectory activeCategory="all" initialQuery="" />)
+  expect(doc.querySelector('.pl-xlink-card')?.getAttribute('href')).toBe(path)
+  const links = getAllPlugins()
+    .flatMap(getCrossClusterLinks)
+    .filter((link) => link.kind === 'Playbook')
+  expect(links.length).toBeGreaterThan(0)
+  for (const link of links) expect(link.href).toBe(path)
+})

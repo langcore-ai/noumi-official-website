@@ -408,7 +408,7 @@
         },
         {
           "label": "Presales Playbook",
-          "href": "/use-cases",
+          "href": "/use-cases-playbook/presales-consultant",
           "kind": "Playbook"
         }
       ]
@@ -1266,7 +1266,7 @@
         },
         {
           "label": "Presales Playbook",
-          "href": "/use-cases",
+          "href": "/use-cases-playbook/presales-consultant",
           "kind": "Playbook"
         }
       ]
@@ -1286,7 +1286,7 @@
       },
       {
         "label": "Presales Playbook",
-        "href": "/use-cases",
+        "href": "/use-cases-playbook/presales-consultant",
         "kind": "Playbook"
       }
     ],
@@ -1389,7 +1389,7 @@
       "crossLinks": [
         {
           "label": "Explore Presales Use Cases",
-          "href": "/use-cases",
+          "href": "/use-cases-playbook/presales-consultant",
           "kind": "Playbook"
         },
         {
@@ -1560,7 +1560,7 @@
         },
         {
           "label": "Explore Presales Playbook",
-          "href": "/use-cases",
+          "href": "/use-cases-playbook/presales-consultant",
           "kind": "Playbook"
         }
       ]

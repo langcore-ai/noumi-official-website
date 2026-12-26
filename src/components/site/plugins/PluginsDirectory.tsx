@@ -1,5 +1,6 @@
 'use client'
 
+import { PRESALES_PLAYBOOK_PATH } from '@/lib/site/usecase-library-routes'
 import { PluginLink as Link } from './PluginLink'
 import {
   memo,
@@ -1002,7 +1003,7 @@ export function PluginsDirectory({
           </div>
           <div className="pl-seo-wide">
             <div className="pl-xlinks-grid">
-              <Link href="/use-cases" className="pl-xlink-card">
+              <Link href={PRESALES_PLAYBOOK_PATH} className="pl-xlink-card">
                 <span>Playbook</span>
                 <b>Presales &amp; RFP Workflows</b>
               </Link>

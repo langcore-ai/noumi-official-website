@@ -18042,7 +18042,7 @@
       "The person who can supply each missing input and the next review date"
     ],
     "steps": [
-      "Classify each entry as a risk, assumption, issue or dependency and assign a response owner.",
+      "Classify each entry as a risk, assumption, issue or dependency and assign a response owner. If someone is taking over the project, use the project handover template to record who will review each open item next.",
       "Close the false assumption, link the new issue and carry the blocker into the weekly status report.",
       "List what must happen before release. If a choice exceeds the owner’s authority, prepare a request for the steering committee."
     ],
@@ -18084,6 +18084,10 @@
       "Risk, assumption, issue and dependency register with response owners, evidence and changes."
     ],
     "contextLinks": [
+      {
+        "label": "project handover template",
+        "slug": "project-handover-template"
+      },
       {
         "label": "missed dependency exercise",
         "slug": "how-to-estimate-the-impact-of-a-missed-dependency"
@@ -18289,7 +18293,7 @@
       "A draft proposal, missing evidence and the authorized reviewer"
     ],
     "steps": [
-      "Give each choice a separate ID and cross-reference the prior and replacement records.",
+      "Give each choice a separate ID and cross-reference the prior and replacement records. When you hand over the decision history, use the Excel handover template to record which decisions still apply and who can reopen them.",
       "Name the instructions that apply today. Check the release priorities for work affected by the change.",
       "Specify what would reopen the choice. Attach the evidence to a decision request when the reviewer is ready."
     ],
@@ -18331,6 +18335,10 @@
       "Decision history template with dated alternatives, evidence, superseding records and authority."
     ],
     "contextLinks": [
+      {
+        "label": "Excel handover template",
+        "slug": "project-handover-template"
+      },
       {
         "label": "meeting minutes",
         "slug": "project-meeting-minutes-template"
@@ -23713,5 +23721,99 @@
       "bridgeCta": "Compare rollout options in Noumi"
     },
     "coverOrient": "portrait"
+  },
+  {
+    "slug": "project-handover-template",
+    "title": "Project Handover Template for Excel",
+    "kind": "template",
+    "format": "ZIP",
+    "stage": "presales-ops-qbr",
+    "sub": "S10.1",
+    "featured": 0,
+    "hero": 0,
+    "description": "Get a blank Excel handover checklist, a worked example, and the records you need to take over an active project.",
+    "intro": "Use this kit when you take over a project already in progress. Record what you own, what still needs approval, and what the previous project manager needs to hand over.",
+    "howTitle": "Use the kit for your next handoff",
+    "inputs": [
+      "The latest project status and the decisions still awaiting approval",
+      "Your own account and a named contact who can grant access"
+    ],
+    "steps": [
+      "Read Start-Here.md to see what the incoming project manager agreed to own and what the sponsor still needs to approve.",
+      "Copy the Template sheet in Handover.xlsx. Record the evidence you have seen, the person responsible and the due date for each check.",
+      "Test access with your own account. Confirm who owns each open risk and how to escalate it.",
+      "After the handover meeting, confirm which items are still open, who will follow up, and when you will review them again."
+    ],
+    "example": "",
+    "body": "",
+    "file": "https://noumi.ai/api/media/file/project-handover-kit.zip",
+    "sheets": [
+      "Checklist",
+      "Template",
+      "Risks",
+      "Reconciliation"
+    ],
+    "cover": "https://noumi.ai/api/media/file/project-handover-cover.webp",
+    "coverOrient": "landscape",
+    "previewFormat": "XLSX",
+    "previewFile": "Handover.xlsx",
+    "previewSheet": "Template",
+    "coverAlt": "Two project managers transfer project files and access during a project handover.",
+    "pages": [],
+    "pageAlts": [],
+    "pageSizes": [],
+    "inside": [
+      "Start-Here.md covers the incoming project manager’s responsibilities and the decisions still with the sponsor.",
+      "Handover.xlsx includes the blank Template sheet, the worked Checklist example, Risks and Reconciliation.",
+      "Scope.xlsx, Weekly-brief.docx, Draft-minutes.docx and Call-notes.docx are the source materials for the worked example.",
+      "Brief.docx, Transition-meeting.md and Follow-up.txt show the brief, handover meeting and follow-up.",
+      "Owners.md, Access.md and Sign-off.md record decision rights, permission checks and pending sign-off.",
+      "Prompt.txt contains the prompt used with the sample materials."
+    ],
+    "limits": "Keep your project’s access and evidence records current. Ask the person with approval authority to record the decision and any conditions that remain open.",
+    "faq": [
+      {
+        "q": "Which sheet should I start with?",
+        "a": "Start with Template. Make a copy of the sheet, then use the worked Checklist to see how to fill it in."
+      },
+      {
+        "q": "Can I use just the blank Excel template?",
+        "a": "Yes. Download and unzip the kit, open Handover.xlsx, and copy the Template sheet into your own workbook."
+      },
+      {
+        "q": "Does taking over a project mean the client has accepted it?",
+        "a": "Taking over gives the incoming project manager responsibility for day-to-day delivery. Client acceptance is a separate decision made by the authorized client representative once the agreed checks are complete."
+      }
+    ],
+    "source": null,
+    "next": [
+      "Review which project decisions are still in force",
+      "project-decision-log-template"
+    ],
+    "related": [
+      "project-raid-log-template",
+      "presales-implementation-handoff"
+    ],
+    "searchTerms": "project handover template project handoff template project handover checklist template project handover template excel",
+    "topic": "Project handover kit",
+    "metaTitle": "Project Handover Template for Excel with Example | Noumi",
+    "metaDescription": "Download a blank Excel project handover template and a worked example. Review open risks, check access and agree on who owns the next steps.",
+    "share": "https://noumi.ai/api/media/file/project-handover-cover.webp",
+    "shareSize": [
+      1920,
+      1080
+    ],
+    "skill": null,
+    "edition": {
+      "batch": "project-handover",
+      "lead": "Taking over an active project? Start with a blank Excel checklist and use the worked example to see how to record open decisions, risks and access checks. The ZIP includes both sheets and the accompanying handover files.",
+      "audience": "Project managers taking over an active project",
+      "purposeHeading": "What the project handover kit covers",
+      "limitHeading": "Who approves the handover and client acceptance?",
+      "published": "2026-12-31",
+      "modified": "2026-12-31",
+      "action": "Download the project handover kit (.zip)",
+      "companionAction": ""
+    }
   }
 ]

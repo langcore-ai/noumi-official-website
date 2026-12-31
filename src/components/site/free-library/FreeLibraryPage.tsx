@@ -739,6 +739,80 @@ function Section({ id, title, children }: { id: string; title: string; children:
   )
 }
 
+function ProjectHandoverWorkbook() {
+  return (
+    <>
+      <Section id="preview-the-workbook" title="Preview the workbook">
+        <p>
+          Open <code>Handover.xlsx</code> and copy the <strong>Template</strong> sheet for your
+          project. The <strong>Checklist</strong> shows how the incoming project manager recorded an
+          open check in the campus energy dashboard example.
+        </p>
+        <table className="fl-comparison">
+          <caption>Selected fields from row C01</caption>
+          <thead>
+            <tr>
+              <th scope="col">Workbook field</th>
+              <th scope="col">Template</th>
+              <th scope="col">Checklist</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">ID</th>
+              <td>C01</td>
+              <td>C01</td>
+            </tr>
+            <tr>
+              <th scope="row">Verification gate</th>
+              <td aria-label="Blank" />
+              <td>R1: Obtain missing meter IDs and vendor confirmation</td>
+            </tr>
+            <tr>
+              <th scope="row">Accountable owner</th>
+              <td aria-label="Blank" />
+              <td>Incoming PM</td>
+            </tr>
+            <tr>
+              <th scope="row">Status</th>
+              <td aria-label="Blank" />
+              <td>Blocked</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Use <strong>Risks</strong> to record what could block delivery, who owns the response, and
+          when to escalate. If you already{' '}
+          <Link prefetch={false} href="/resources/project-raid-log-template">
+            track open risks in a RAID log
+          </Link>
+          , carry the relevant entries into the handover. Use <strong>Reconciliation</strong> to
+          compare sources when they disagree and record which evidence you used.
+        </p>
+      </Section>
+      <Section id="handover-in-practice" title="See a handover in practice">
+        <p>
+          In the fictional campus energy dashboard project, the workbook captures the{' '}
+          <strong>9:30 a.m. draft</strong>. <code>Start-Here.md</code> records the{' '}
+          <strong>3:00 p.m. handover</strong> that same day. The incoming project manager took on
+          day-to-day delivery. The sponsor kept budget and launch decisions, and the client had yet
+          to accept the system. When a decision changes,{' '}
+          <Link prefetch={false} href="/resources/project-decision-log-template">
+            review the project decision log
+          </Link>{' '}
+          to see what was approved and when.
+        </p>
+        <p>
+          <code>Access.md</code> records that the incoming project manager could open the test
+          dashboard with their own account, but the export folder was blocked. To verify access, the
+          incoming project manager must open an actual export using their own account. The
+          operator’s written approval of the export is a separate check.
+        </p>
+      </Section>
+    </>
+  )
+}
+
 const federalScreen = [
   {
     clause: 'C.3.2, p. 12',
@@ -1182,6 +1256,7 @@ export function FreeResourcePage({ item }: { item: Resource }) {
   const isEmail = item.format === 'Email'
   const extra = supplementFor(item.slug)
   const isDealDesk = item.slug === 'deal-desk-approval-request-template'
+  const isProjectHandover = item.slug === 'project-handover-template'
   const scenario = scenarioFor(item)
   const updated = libraryModifiedAt(pathFor(item.slug))
   const facts = fileFacts(item)
@@ -1280,7 +1355,11 @@ export function FreeResourcePage({ item }: { item: Resource }) {
           {isDealDesk && item.companion && (
             <DealDeskWorkedExample item={item} example={item.companion} />
           )}
-          {isEmail && item.messages ? (
+          {isProjectHandover ? (
+            <div className="fl-article fl-handover-preview">
+              <ProjectHandoverWorkbook />
+            </div>
+          ) : isEmail && item.messages ? (
             <EmailReader key={item.slug} item={ev(item)} messages={item.messages} />
           ) : (
             <figure className="fl-proof">
@@ -1608,6 +1687,19 @@ export function FreeResourcePage({ item }: { item: Resource }) {
                   <li key={x}>{contextText(item, x)}</li>
                 ))}
               </ul>
+              {isProjectHandover && (
+                <p>
+                  See{' '}
+                  <Link prefetch={false} href="/blog/project-handover-checklist">
+                    how to take over an active project
+                  </Link>{' '}
+                  for the full walkthrough. After the handover meeting, you can{' '}
+                  <Link prefetch={false} href="/use-cases-library/meeting-follow-up-email">
+                    turn meeting notes into a follow-up email
+                  </Link>
+                  .
+                </p>
+              )}
               {isDealDesk && (
                 <p>
                   Use the{' '}

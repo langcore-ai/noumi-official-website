@@ -624,6 +624,7 @@ export type Resource = {
   shareDescription?: string
   shareParam?: 'share_link'
   share?: string
+  shareSize?: [number, number]
   companion?: ResourceCompanion
   skill: {
     zip: string
@@ -844,8 +845,13 @@ export const libraryModifiedAt = (path: string) =>
 
 /* ---------- metadata: one helper so every page gets a specific share image and alt text ---------- */
 const LIBRARY_SHARE = '_share/library.jpg'
-function withShare(base: Metadata, image: string, alt: string): Metadata {
-  const img = { url: url(assetFor(image)), width: 1200, height: 630, alt }
+function withShare(
+  base: Metadata,
+  image: string,
+  alt: string,
+  [width, height] = [1200, 630],
+): Metadata {
+  const img = { url: url(assetFor(image)), width, height, alt }
   return {
     ...base,
     openGraph: { ...base.openGraph, images: [img] },
@@ -1061,6 +1067,7 @@ export const resourceMeta = (item: Resource) => {
     }),
     item.share || LIBRARY_SHARE,
     item.coverAlt,
+    item.shareSize,
   )
   if (!item.shareTitle && !item.shareDescription) return base
   return {

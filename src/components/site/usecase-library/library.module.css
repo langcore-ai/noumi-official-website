@@ -719,6 +719,28 @@
 .editorial :global(.case-table) {
   overflow-x: auto;
 }
+/* Keep words intact in Markdown tables. Wider tables scroll within the article. */
+@media (max-width: 639px) {
+  .detailShell .articleCopy > table {
+    display: block;
+    overflow-x: auto;
+    overflow-wrap: normal;
+  }
+  .detailShell .articleCopy > table :is(th, td) {
+    padding-inline: 4px;
+  }
+  .detailShell .articleCopy > table :is(th, td):first-child {
+    padding-inline-start: 0;
+  }
+  .detailShell .articleCopy > table :is(th, td):last-child {
+    padding-inline-end: 0;
+  }
+}
+@media (max-width: 360px) {
+  .detailShell .articleCopy > table:has(th:nth-child(3)) {
+    font-size: 0.875rem;
+  }
+}
 /* Keep the row name beside the figures and repeat the appropriate heading on a phone. */
 .reviewGuide :global(.case-table) td > span {
   display: none;

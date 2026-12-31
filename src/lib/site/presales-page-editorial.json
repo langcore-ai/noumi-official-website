@@ -1,0 +1,163 @@
+{
+  "noumi-vs-qorusdocs": {
+    "slot": "compare",
+    "heading": "What stayed editable in the Noumi test?",
+    "body": "In a Noumi-only test, the one-page Northstar Word draft and the one-slide PowerPoint deck both retained native, editable text. The PowerPoint kept its one slide master and 11 layouts. In a separate Word test, a cover version change left pages 2–23 identical when both versions were rendered under the same settings. The test did not include QorusDocs or check how the files render on other devices. See the [company Word template example](/use-cases-library/ai-document-generator) for the document workflow, or review [how the proposal generator uses project context](/blog/how-to-use-ai-proposal-generator).\n\nFor the buyer-facing response itself, start with the [enterprise IT and cloud RFP response template](/resources/enterprise-it-and-cloud-rfp-response-template).",
+    "figures": [
+      {
+        "image": "/assets/editorial/presales/noumi-vs-qorusdocs-1.webp",
+        "caption": "Office QA verified native editable content in the Northstar files."
+      },
+      {
+        "image": "/assets/editorial/presales/noumi-vs-qorusdocs-2.webp",
+        "caption": "The render comparison reports 23 pages in each DOCX and identical images for pages 2–23."
+      }
+    ]
+  },
+  "rfp-compliance-matrix-template": {
+    "slot": "beforeContents",
+    "heading": "Start with a worked row or fill in your own",
+    "body": "| Worked Example | Blank Template |\n| --- | --- |\n| Boreal Rail row RTM-01 is mandatory. The evidence is a certificate of insurance and corporate registration. There is no recorded exception. The Proposal Manager owns the answer and the Legal Lead reviews it. | The Clause ID is already in column A. Start in column B with RFP Volume, then enter the RFP reference, obligation and requirement. Add the response code, evidence, exceptions and owners as you review each clause. |\nThe workbook has 24 Boreal Rail sample rows. For an end-to-end review, see the separate AsterVale case linked below. To generate a first pass, use the [Excel RFP compliance matrix skill](/resources/rfp-compliance-matrix-excel-skill) and check each result against the source RFP."
+  },
+  "services-agreement-sow-and-mutual-nda-pack": {
+    "slot": "hero",
+    "heading": "Which agreement do you need?",
+    "body": "- **Professional Services Agreement (PSA):** Set the terms for an ongoing services relationship.\n- **Statement of Work (SOW):** Define the deliverables, responsibilities and acceptance checks for one engagement. Use the [software implementation SOW](/resources/software-implementation-statement-of-work) for a full implementation.\n- **Mutual NDA:** Set confidentiality rules when both parties will share sensitive information.\nIf an agreement is already in place and you only need to add one module, use the [software module scope attachment](/resources/software-implementation-scope-attachment). The documents can be used separately as the engagement requires.\n\nIf the buyer sends revised master terms, use the [MSA review skill](/resources/saas-master-service-agreement-review-skill) to record open terms for your legal reviewer."
+  },
+  "software-implementation-scope-attachment": {
+    "slot": "example",
+    "heading": "When to use a module scope attachment",
+    "body": "Use a module scope attachment when an existing agreement covers the relationship and the parties want to add one module. Identify the parent agreement, the new scope, staging prerequisites, exclusions, who accepts the work, and each party’s signature status. If there is no parent agreement, start with the [services agreement and SOW pack](/resources/services-agreement-sow-and-mutual-nda-pack). Use a [full implementation SOW](/resources/software-implementation-statement-of-work) for a broader rollout or the [SOW redlining skill](/resources/word-statement-of-work-redlining-skill) to apply approved scope revisions."
+  },
+  "optional-maintenance-quote-calculator": {
+    "slot": "replaceExample",
+    "heading": "What the Mint Events quote includes",
+    "body": "| Status | Line item | Amount in the quote |\n| --- | --- | --- |\n| Included | Booking portal, fixed fee | USD 28,500 |\n| Optional and selected | Patch window, 36 hours × USD 120 | USD 4,320 |\n| Not selected | Weekend cover | USD 0 |\n**Total: USD 32,820.** The quote includes the selected patch work once. Price any renewal separately. Check the [delivery cost estimate](/resources/how-to-check-a-software-quote-against-delivery-costs) before sending the [pricing schedule](/resources/it-request-for-quotation-pricing-schedule).\n\nIf a support exception changes the price, record the requested terms in the [Deal Desk approval request template](/resources/deal-desk-approval-request-template) before quoting."
+  },
+  "rfp-bid-no-bid": {
+    "slot": "steps",
+    "heading": "Apply veto gates before scoring the bid",
+    "body": "1. Check the mandatory gates and record any failure or waiver request.\n2. Score the eligible pursuit. Use the [bid score sensitivity workbook](/resources/bid-score-sensitivity-workbook) to see whether plausible changes in weights or scores would change the recommendation.\n3. Record the authorizer, approval conditions and decision deadline.\n**Hypothetical veto:** If the proposed margin is below the approved floor, stop the bid unless the authorized reviewer grants a waiver. A high weighted score does not clear the veto."
+  },
+  "rfp-product-capability-gap-matrix": {
+    "slot": "replaceExample",
+    "heading": "What sales can claim in the Northridge example",
+    "body": "| Requirement | Claim supported by the example | Evidence | Verification owner and review date |\n| --- | --- | --- | --- |\n| W12 · Label scanning | Available in 4.8 for Code 128 only. | Test 12 | Confirm before quoting |\n| W16 · Route holds | Requires six hours of configuration, with one rule per site. | Demo 8 | Confirm before quoting |\n| W23 · Offline sync | Planned for 5.0. Confirm scope and release timing before making a commitment. | Estimate 61 | Confirm before quoting |\nUse the [demo environment checklist](/resources/sales-demo-environment-checklist) to confirm what you can show, then record each decision in the [RFP compliance matrix](/use-cases-library/rfp-compliance-matrix). Keep the engineering sign-off checklist link with the approval step.\n\nSend unverified capabilities to engineering using the [technical commitment review checklist](/resources/technical-commitment-review-checklist) before including them in a proposal."
+  },
+  "word-statement-of-work-redlining-skill": {
+    "slot": "purpose",
+    "heading": "Before you redline a statement of work",
+    "body": "Check six things in the draft and the approved review notes: deliverables, exclusions, customer responsibilities, acceptance criteria, change control, and payment milestones.\n**Example comment:** “Who signs off on the migration test? Please confirm the acceptance owner before we revise this clause.”\nKeep the original wording visible in Word’s tracked changes and have the responsible reviewers approve the edits. If the change only adds a new module under an existing agreement, start with the [module scope attachment](/resources/software-implementation-scope-attachment).\n\nUse the [software implementation SOW](/resources/software-implementation-statement-of-work) if the engagement still needs its first scope draft. Record unresolved acceptance decisions in the [requirement acceptance and exception register](/resources/requirement-acceptance-and-exception-register) before making tracked edits."
+  },
+  "rfp-compliance-matrix-excel-skill": {
+    "slot": "inside",
+    "heading": "Test case: map the same evidence to two Excel layouts",
+    "body": "A Noumi test used one source with two answer layouts. The RFP sheet writes to **Response** and **Evidence**. Alternate writes to **Decision** and **Source**.\n| Requirement | RFP: Response / Evidence | Alternate: Decision / Source |\n| --- | --- | --- |\n| R1 · CSV and PDF export | Partial / CSV is supported; PDF is not. | Partial / Same evidence |\n| R2 · SAML | Unverified / No source evidence for SAML. | Unverified / Same evidence |\nAll 22 populated values outside D2:E3 across the two sheets were unchanged. A separate mixed-source attempt cited the wrong source. Review the cited evidence and the cells changed before using the result in a bid.\n\nUse the [editable Excel RFP compliance matrix](/resources/rfp-compliance-matrix-template) to review the populated rows. Track buyer questions in the [clarification log](/resources/rfi-response-workbook-and-clarification-log) and separate unsupported commitments in the [product capability gap matrix](/resources/rfp-product-capability-gap-matrix).",
+    "figures": [
+      {
+        "image": "/assets/editorial/presales/rfp-compliance-matrix-excel-skill-1.webp",
+        "caption": "Workbook QA reports 22 populated cells compared outside D2:E3, with zero differences."
+      }
+    ]
+  },
+  "how-to-close-final-proposal-review-comments": {
+    "slot": "replaceExample",
+    "heading": "Which comments close on revision C?",
+    "body": "| Comment | Evidence | Owner or reviewer | Close when | Blocks release |\n| --- | --- | --- | --- | --- |\n| R1 | Page 4 names the duty manager; Roster 7 supports it. | Jo checks the record. | Jo verifies the match. | Pending Jo’s check. |\n| R2 | Page 9 promises two hours; S4 allows four. | Sol corrects the text; Ren checks it. | Ren verifies the correction against S4. | Yes. |\n| R3 | Page 13 cites D6 run 8 for staging deployment. | Bea supplies the run record; Jo checks it. | Jo verifies D6 supports the staging claim. | Pending Jo’s check. |\nAfter the release decision, record the approved revision and its sources in the [proposal content audit register](/resources/proposal-content-audit-register). Check the final package against the [tender submission checklist](/resources/rfp-volume-and-file-checklist) before sending it.\n\nIf a buyer decision is still open, use the [software proposal review agenda](/resources/buyer-review-agenda-for-a-software-proposal) to put the decision in front of the right reviewers."
+  },
+  "ai-document-generator": {
+    "slot": "case",
+    "heading": "A separate test: change the version on the cover",
+    "body": "The test changed the cover label from **V1.0** to **V1.1-QA** in a Blueprint Word file. Both files contained 36 package parts, and only the main document XML changed. All nine tables remained. When the two files were rendered with the same LibreOffice settings and rasterized at 96 dpi, each had 23 pages. Pages 2–23 were identical. This test did not check font substitution or the effects of longer replacement text on pagination.\nFor the next stage, use the [proposal drafting resource](/resources/commercial-proposal-drafting-from-discovery-notes) or review the [Noumi and QorusDocs workflows](/compare/noumi-vs-qorusdocs).",
+    "figures": [
+      {
+        "image": "/assets/editorial/presales/ai-document-generator-1.webp",
+        "caption": "The render comparison reports 23 pages in each DOCX and identical images for pages 2–23."
+      },
+      {
+        "image": "/assets/editorial/presales/ai-document-generator-2.webp",
+        "caption": "The package comparison records 36 parts, nine tables, and only document XML changed."
+      }
+    ]
+  },
+  "nist-ai-600-1-generative-ai-profile": {
+    "slot": "example",
+    "heading": "How the example handles an unsupported answer",
+    "body": "In the worked RAG example, a legal assistant can synthesize a rule that its retrieved passages do not support. The AI Platform owner reviews the retrieved passages and the evaluation CSV, then reruns the 200-question legal set after improving retrieval ranking. The fictional run scored 94.5% against its own **97%** exit threshold. Confirm each cutoff with your own review team. For a separate cloud responsibility exercise, see the [FedRAMP responsibility matrix and SSP templates](/resources/fedramp-responsibility-matrix-and-ssp-templates).\n\nUse the [vendor AI security review skill](/resources/vendor-ai-security-review-skill) to record claims that still need supplier evidence. Use the [AI impact assessment evidence review skill](/resources/ai-impact-assessment-evidence-review-skill) to check whether the proof covers each documented risk."
+  },
+  "self-evolving-skills": {
+    "slot": "feature",
+    "heading": "Reuse a saved skill in another project",
+    "body": "1. **Create** the skill from a repeatable instruction.\n2. **Save** it and verify that its original project is selected in Manage Skills.\n3. **Check scope.** In this test, the skill was enabled in one project. An attempt from a second project returned “Not available.”\n4. **Add the second project and try again.** In the same conversation, the skill returned the expected sample result after the second project was added. The test used selected projects only. Global scope was outside the test.\n\nTry this workflow with a recurring review rule. Start with a [Word SOW redlining skill](/resources/word-statement-of-work-redlining-skill) to apply approved comments, a [proposal acceptance criteria skill](/resources/proposal-acceptance-criteria-skill) to review sign-off conditions, or a [proposal drafting workflow](/resources/commercial-proposal-drafting-from-discovery-notes) to carry approved scope into a customer draft.",
+    "figures": [
+      {
+        "image": "/assets/editorial/presales/self-evolving-skills-1.webp",
+        "caption": "The test requested creation of a new skill."
+      },
+      {
+        "image": "/assets/editorial/presales/self-evolving-skills-2.webp",
+        "caption": "The creation response confirmed the skill was saved."
+      },
+      {
+        "image": "/assets/editorial/presales/self-evolving-skills-3.webp",
+        "caption": "Manage Skills shows the saved skill enabled in two selected projects."
+      },
+      {
+        "image": "/assets/editorial/presales/self-evolving-skills-4.webp",
+        "caption": "The first invocation was unavailable. The retry produced the expected test output after the scope change."
+      }
+    ]
+  },
+  "mermaid-architecture-and-c4-diagram-templates": {
+    "slot": "example",
+    "heading": "Two starter templates rendered in Mermaid 13.0.0",
+    "body": "Start with the cloud service layout for deployment boundaries or the C4 context view for people and external systems. Both first examples rendered in Mermaid Live Editor 13.0.0. If a diagram fails to render, check the first-line diagram type and confirm that your editor supports its syntax. Review your actual security and network boundaries before reusing either example.\nSee a [solution architecture diagram example](/use-cases-library/solution-architecture-diagram) or use the [Excalidraw pattern libraries](/resources/excalidraw-software-architecture-pattern-libraries) for a live workshop.\n\nIf your repository already uses PlantUML, use the [PlantUML C4 templates](/resources/c4-architecture-diagram-templates-for-plantuml) to document the same types of system boundaries in that editor.",
+    "diagrams": [
+      {
+        "title": "Cloud service layout",
+        "code": "architecture-beta\n    group api(cloud)[API]\n\n    service db(database)[Database] in api\n    service disk1(disk)[Storage] in api\n    service disk2(disk)[Storage] in api\n    service server(server)[Server] in api\n\n    db:L -- R:server\n    disk1:T -- B:server\n    disk2:T -- B:db",
+        "image": "/assets/editorial/presales/mermaid-architecture-and-c4-diagram-templates-1.svg"
+      },
+      {
+        "title": "C4 context diagram",
+        "code": "C4Context\n      title System Context diagram for Internet Banking System\n      Enterprise_Boundary(b0, \"BankBoundary0\") {\n        Person(customerA, \"Banking Customer A\", \"A customer of the bank, with personal bank accounts.\")\n        Person(customerB, \"Banking Customer B\")\n        Person_Ext(customerC, \"Banking Customer C\", \"desc\")\n\n        Person(customerD, \"Banking Customer D\", \"A customer of the bank, <br/> with personal bank accounts.\")\n\n        System(SystemAA, \"Internet Banking System\", \"Allows customers to view information about their bank accounts, and make payments.\")\n\n        Enterprise_Boundary(b1, \"BankBoundary\") {\n\n          SystemDb_Ext(SystemE, \"Mainframe Banking System\", \"Stores all of the core banking information about customers, accounts, transactions, etc.\")\n\n          System_Boundary(b2, \"BankBoundary2\") {\n            System(SystemA, \"Banking System A\")\n            System(SystemB, \"Banking System B\", \"A system of the bank, with personal bank accounts. next line.\")\n          }\n\n          System_Ext(SystemC, \"E-mail system\", \"The internal Microsoft Exchange e-mail system.\")\n          SystemDb(SystemD, \"Banking System D Database\", \"A system of the bank, with personal bank accounts.\")\n\n          Boundary(b3, \"BankBoundary3\", \"boundary\") {\n            SystemQueue(SystemF, \"Banking System F Queue\", \"A system of the bank.\")\n            SystemQueue_Ext(SystemG, \"Banking System G Queue\", \"A system of the bank, with personal bank accounts.\")\n          }\n        }\n      }\n\n      BiRel(customerA, SystemAA, \"Uses\")\n      BiRel(SystemAA, SystemE, \"Uses\")\n      Rel(SystemAA, SystemC, \"Sends e-mails\", \"SMTP\")\n      Rel(SystemC, customerA, \"Sends e-mails to\")\n\n      UpdateElementStyle(customerA, $fontColor=\"red\", $bgColor=\"grey\", $borderColor=\"red\")\n      UpdateRelStyle(customerA, SystemAA, $textColor=\"blue\", $lineColor=\"blue\", $offsetX=\"5\")\n      UpdateRelStyle(SystemAA, SystemE, $textColor=\"blue\", $lineColor=\"blue\", $offsetY=\"-10\")\n      UpdateRelStyle(SystemAA, SystemC, $textColor=\"blue\", $lineColor=\"blue\", $offsetY=\"-40\", $offsetX=\"-50\")\n      UpdateRelStyle(SystemC, customerA, $textColor=\"red\", $lineColor=\"red\", $offsetX=\"-50\", $offsetY=\"20\")\n\n      UpdateLayoutConfig($c4ShapeInRow=\"3\", $c4BoundaryInRow=\"1\")",
+        "image": "/assets/editorial/presales/mermaid-architecture-and-c4-diagram-templates-2.svg"
+      }
+    ]
+  },
+  "excalidraw-software-architecture-pattern-libraries": {
+    "slot": "example",
+    "heading": "Import both v1 libraries into Excalidraw",
+    "body": "1. Open the **Library** panel and start with an empty personal library so you can check the added items.\n2. Import each `.excalidrawlib` through the Library panel. The software architecture library adds seven items, and the cloud design patterns add 24.\n3. Confirm that the library contains 31 items, then drag a component onto the canvas to check that it is available.\nFor text-based diagrams, use the [Mermaid architecture and C4 templates](/resources/mermaid-architecture-and-c4-diagram-templates), or compare the output with a [solution architecture example](/use-cases-library/solution-architecture-diagram).\n\nAfter a cloud design workshop, use the [Google Cloud architecture review skill](/resources/google-cloud-solution-architecture-review-skill) to review the architecture decisions captured in the diagram.",
+    "figures": [
+      {
+        "image": "/assets/editorial/presales/excalidraw-software-architecture-pattern-libraries-1.webp",
+        "caption": "Excalidraw personal library after the first import."
+      },
+      {
+        "image": "/assets/editorial/presales/excalidraw-software-architecture-pattern-libraries-2.webp",
+        "caption": "Excalidraw personal library after both imports."
+      }
+    ]
+  },
+  "technical-commitment-review-checklist": {
+    "slot": "replaceExample",
+    "heading": "Which claims engineering can sign off",
+    "body": "| Claim | Test environment | Evidence | Engineering reviewer | If the condition fails |\n| --- | --- | --- | --- | --- |\n| 80 orders per second | Perf 2 | Replay A; fixture due 8 Jan 2027 | Test lead | Hold until the replay and environment are confirmed. |\n| 99% match | Stage | Audit 500; sample due 10 Jan 2027 | Data lead | Hold until the sample can be verified. |\n| One-day SSO | Buyer lab | Identity-provider drill; tenant confirmation due 12 Jan 2027 | IAM lead | Withhold the claim while the lab is unavailable. |\nTransfer signed commitments to the [handover register](/resources/signed-commitment-handover-register). Keep open capability questions in the [RFP product capability gap matrix](/resources/rfp-product-capability-gap-matrix).\n\nUse the [performance requirements worksheet](/resources/software-performance-requirements-worksheet) to define the test workload before review."
+  },
+  "signed-commitment-handover-register": {
+    "slot": "replaceExample",
+    "heading": "Which Eastway commitments can delivery plan against?",
+    "body": "| Item | Signed source | Recipient | Due | Next action |\n| --- | --- | --- | --- | --- |\n| Data import | v7 §5 | ERP lead accepted | 1 Apr 2027 | Review the import log at the weekly handover. |\n| Weekend support | v7 §8 | Service desk lead pending | 8 Apr 2027 | Escalate; assign backup coverage. |\n| Mobile demo | Signed source missing | Sales acknowledged | 10 Apr 2027 | Verify signed scope before scheduling delivery. |\nUse the [engineering sign-off checklist](/resources/technical-commitment-review-checklist) for open promises. Put accepted commitments into the [delivery handoff checklist](/resources/presales-implementation-handoff) and [implementation timeline](/use-cases-library/implementation-timeline)."
+  },
+  "migration-cutover-and-go-live-readiness-checklist": {
+    "slot": "beforeContents",
+    "heading": "Illustrative cutover decision: pause for a failed gate",
+    "body": "During the go/no-go review, a critical reconciliation check fails. Pause the cutover. The workstream owner logs the failed check, the rollback condition, when it will be reviewed again, and who can authorize the next attempt. Keep the decision on hold until the required approver records it. Use the [acceptance criteria](/resources/deliverable-expectations-and-acceptance-criteria) to define the check, and update the [implementation timeline](/use-cases-library/implementation-timeline) after the review.\n\nUse the [implementation milestone acceptance tracker](/resources/implementation-milestone-acceptance-tracker) to record which gates the approver accepted and which still block go-live."
+  },
+  "poc-success-criteria": {
+    "slot": "steps",
+    "heading": "One SaaS PoC success criterion",
+    "body": "| Metric | Pass threshold | Evidence | Sign-off | Stop or hold |\n| --- | --- | --- | --- | --- |\n| SC-01 · SAML 2.0 SSO | Login in under three seconds and pass negative permission tests for four roles. | Timed login and role-by-role negative test results. | Agree the approver before testing. | Hold final approval if the P1 gate fails; agree any early-stop rule before kickoff. |\nUse the [SaaS pilot agreement templates](/resources/saas-pilot-and-design-partner-agreements) for commercial terms. Put unsupported capabilities in the [product gap matrix](/resources/rfp-product-capability-gap-matrix) and use the [demo environment checklist](/resources/sales-demo-environment-checklist) to prepare the test setup."
+  }
+}

@@ -1,0 +1,65 @@
+.presales-editorial,
+.presales-editorial-block {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.presales-editorial {
+  margin-block: 18px;
+  padding: clamp(14px, 2vw, 24px);
+  border: 1px solid #ded9e5;
+  border-radius: 12px;
+  background: #f9f7fc;
+  color: #302945;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.presales-editorial :is(h2, h3) { margin: 0 0 10px; font-size: 1.22rem; }
+.presales-editorial :is(p, ol, ul) { margin: 10px 0; }
+.presales-editorial ol, .presales-editorial ul { padding-inline-start: 1.5rem; }
+.presales-editorial ol { list-style: decimal; }
+.presales-editorial ul { list-style: disc; }
+.presales-editorial a { text-decoration: underline; text-underline-offset: 3px; }
+.presales-editorial-table, .presales-editorial-diagrams pre { max-width: 100%; overflow: auto; }
+.presales-editorial-table table { border-collapse: collapse; width: 100%; }
+.presales-editorial-table :is(th, td) {
+  padding: 8px 10px;
+  min-width: 106px;
+  border: 1px solid #ded9e5;
+  text-align: start;
+  vertical-align: top;
+}
+.presales-editorial-table th { background: #eeeaf6; }
+.presales-editorial-figures, .presales-editorial-diagrams {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 14px;
+  margin-block: 14px 0;
+}
+.presales-editorial-figures figure, .presales-editorial-diagrams figure { min-width: 0; margin: 0; }
+.presales-editorial-figures img, .presales-editorial-diagrams img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+.presales-editorial-figures figcaption, .presales-editorial-diagrams figcaption {
+  margin-top: 6px;
+  font-size: .875rem;
+}
+.presales-editorial-diagrams summary, .presales-editorial-copy button { cursor: pointer; }
+.presales-editorial-diagrams pre {
+  padding: 10px;
+  border-radius: 6px;
+  background: #f3eff8;
+  white-space: pre;
+}
+.presales-editorial-copy { display: flex; flex-wrap: wrap; gap: 10px; }
+.presales-editorial-copy button {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #d0c9dc;
+  background: white;
+  color: #302945;
+}
+.presales-feature-editorial { max-width: 900px; margin: 24px auto; padding-inline: 18px; }

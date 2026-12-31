@@ -2,6 +2,8 @@ import Link from 'next/link'
 import { preload } from 'react-dom'
 import { pageSize } from '@/lib/site/free-library-pagination'
 import { LibraryConnection } from '../LibraryConnection'
+import { PresalesEditorial } from '../editorial/PresalesEditorial'
+import { presalesEditorial } from '@/lib/site/presales-page-editorial'
 import { cardFor, catalogue, coverFor } from '@/lib/site/free-library-cards'
 import { selectCards } from '@/lib/site/free-library-browse'
 import { matchesResourceType } from '@/lib/site/free-library-search'
@@ -991,10 +993,22 @@ function fileFacts(item: Resource) {
 }
 
 export function FreeResourcePage({ item }: { item: Resource }) {
+  const editorial = presalesEditorial(item.slug)
+  const nistProfile = item.slug === 'nist-ai-600-1-generative-ai-profile'
+  const nistExampleLabel = 'Download the Noumi worked example (PDF)'
   preloadLibraryFonts()
   const isDealDesk = item.slug === 'deal-desk-approval-request-template'
   const scenario = scenarioFor(item)
   const updated = libraryModifiedAt(pathFor(item.slug))
+  const showUpdated = Boolean(item.edition && item.source) ||
+    (Boolean(editorial) && item.slug !== 'rfp-bid-no-bid')
+  const updatedTime = showUpdated ? (
+    <>Updated{' '}
+      <time dateTime={updated}>
+        {new Date(updated).toLocaleDateString('en-GB', { timeZone: 'UTC', dateStyle: 'medium' })}
+      </time>.
+    </>
+  ) : null
   const facts = fileFacts(item)
   const comparison = item.edition?.comparison
   const next = bySlug(item.next[1])!
@@ -1042,8 +1056,9 @@ export function FreeResourcePage({ item }: { item: Resource }) {
                 Use an offline AI assistant that can read and write local Markdown files.
               </p>
             )}
+            {editorial?.slot === 'hero' && <PresalesEditorial entry={editorial} level={2} />}
             <DetailActions
-              item={cardFor(item)}
+              item={nistProfile ? { ...cardFor(item), companionAction: nistExampleLabel } : cardFor(item)}
               kind={item.kind}
               isThirdPartySkill={Boolean(item.source && item.kind === 'skill')}
               companion={
@@ -1052,7 +1067,7 @@ export function FreeResourcePage({ item }: { item: Resource }) {
                   file: item.companion.file,
                   format: item.companion.format,
                   shareParam: item.companion.shareParam,
-                  originalLabel: item.companion.originalLabel,
+                  originalLabel: nistProfile ? 'Download NIST AI 600-1 (official PDF)' : item.companion.originalLabel,
                 }
               }
             />
@@ -1235,10 +1250,16 @@ export function FreeResourcePage({ item }: { item: Resource }) {
                 )}
               </p>
               {item.kind === 'template' && item.body && !item.inside.length && <p>{item.body}</p>}
+              {editorial?.slot === 'purpose' && <PresalesEditorial entry={editorial} />}
             </Section>
             {item.companion && !isDealDesk && (
               <Section id="fl-worked-example" title={item.companion.sectionTitle}>
-                <p>{item.companion.summary}</p>
+                {editorial?.slot === 'example' && <PresalesEditorial entry={editorial} />}
+                {editorial?.slot === 'replaceExample' ? (
+                  <PresalesEditorial entry={editorial} />
+                ) : (
+                  <p>{item.companion.summary}</p>
+                )}
                 {comparison && (
                   <table className="fl-comparison">
                     <caption>{comparison.caption}</caption>
@@ -1349,7 +1370,7 @@ export function FreeResourcePage({ item }: { item: Resource }) {
                     className="fl-btn fl-btn-secondary"
                     href={assetFor(item.companion.file)}
                   >
-                    {item.edition?.companionAction ??
+                    {(nistProfile ? nistExampleLabel : item.edition?.companionAction) ??
                       (item.companion.label.startsWith('Download ')
                         ? item.companion.label
                         : `Download ${item.companion.label}`)}{' '}
@@ -1386,6 +1407,7 @@ export function FreeResourcePage({ item }: { item: Resource }) {
                 </aside>
               </Section>
             )}
+            {editorial?.slot === 'beforeContents' && <PresalesEditorial entry={editorial} level={2} />}
             {item.inside.length > 0 && (
               <Section
                 id="fl-inside"
@@ -1396,9 +1418,11 @@ export function FreeResourcePage({ item }: { item: Resource }) {
                     <li key={x}>{x}</li>
                   ))}
                 </ul>
+                {editorial?.slot === 'inside' && <PresalesEditorial entry={editorial} />}
               </Section>
             )}
             <Section id="fl-how" title={item.howTitle || 'How to use ' + item.topic}>
+              {editorial?.slot === 'steps' && <PresalesEditorial entry={editorial} />}
               <ol className="fl-numbered">
                 {item.steps.map((s) => (
                   <li key={s}>{s}</li>
@@ -1567,20 +1591,10 @@ export function FreeResourcePage({ item }: { item: Resource }) {
                 </div>
               </Section>
             )}
+            {updatedTime && !item.source && <p className="fl-licence">{updatedTime}</p>}
             {item.source && (
               <p className="fl-licence" id="fl-source">
-                {item.edition && (
-                  <>
-                    Updated{' '}
-                    <time dateTime={updated}>
-                      {new Date(updated).toLocaleDateString('en-GB', {
-                        timeZone: 'UTC',
-                        dateStyle: 'medium',
-                      })}
-                    </time>
-                    .{' '}
-                  </>
-                )}
+                {updatedTime && <>{updatedTime}{' '}</>}
                 Source: {item.edition && item.source.by.replace(/[. ]+$/, '') + '. '}
                 {item.source.url ? (
                   <span className="fl-reference">

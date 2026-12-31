@@ -1,11 +1,21 @@
 // Significant editorial revisions only. A later CMS update takes precedence.
 export const presalesRevisions: Partial<Record<string, string>> = {
+  // Reviewed page copy and examples were updated on December 31.
+  '/compare/noumi-vs-qorusdocs': '2026-12-31',
+  '/resources/rfp-compliance-matrix-template': '2026-12-31',
+  '/resources/services-agreement-sow-and-mutual-nda-pack': '2026-12-31',
+  '/resources/word-statement-of-work-redlining-skill': '2026-12-31',
+  '/resources/rfp-compliance-matrix-excel-skill': '2026-12-31',
+  '/resources/nist-ai-600-1-generative-ai-profile': '2026-12-31',
+  '/resources/mermaid-architecture-and-c4-diagram-templates': '2026-12-31',
+  '/resources/excalidraw-software-architecture-pattern-libraries': '2026-12-31',
+  '/resources/migration-cutover-and-go-live-readiness-checklist': '2026-12-31',
+  '/resources/poc-success-criteria': '2026-12-31',
   '/use-cases-library/rfp-compliance-matrix': '2026-12-21',
   '/use-cases-library/solution-proposal': '2026-12-21',
   '/use-cases-library/ai-architecture-diagram-generator': '2026-12-21',
   '/use-cases-library/change-impact-analysis': '2026-12-21',
   '/use-cases-library/sales-presentation': '2026-12-21',
-  '/resources/rfp-compliance-matrix-template': '2026-12-21',
   '/resources/rfi-response-workbook-and-clarification-log': '2026-12-21',
   '/resources/enterprise-it-and-cloud-rfp-response-template': '2026-12-21',
   '/resources/customer-reference-and-past-performance-brief': '2026-12-21',

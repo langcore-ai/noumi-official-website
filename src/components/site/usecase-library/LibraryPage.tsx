@@ -1,3 +1,5 @@
+import { PresalesEditorial } from '../editorial/PresalesEditorial'
+import { presalesEditorial } from '@/lib/site/presales-page-editorial'
 import Link from 'next/link'
 import { LibraryConnection } from '../LibraryConnection'
 import { IconArrow } from '../free-library/icons'
@@ -194,6 +196,7 @@ function caseLabel(slug: string, fallback: string) {
 }
 
 function Editorial({ entry, detail = false }: { entry: UseCaseLibraryEntry; detail?: boolean }) {
+  const editorial = detail ? presalesEditorial(findUseCaseExample(entry.slug)?.publicSlug ?? entry.slug) : undefined
   const body = (detail && caseExample(entry.slug)?.body) || normalizeApostrophes(entry.body ?? '')
   if (!body.trim()) return null
   // Published Markdown can still contain the former case names.
@@ -223,6 +226,7 @@ function Editorial({ entry, detail = false }: { entry: UseCaseLibraryEntry; deta
           <div key={index} className={styles.articleRow}>
             <div className={styles.articleTitle} dangerouslySetInnerHTML={{ __html: headingText }} />
             {copy}
+            {editorial?.slot === 'case' && index === 0 && <PresalesEditorial entry={editorial} />}
           </div>
         )
       })}

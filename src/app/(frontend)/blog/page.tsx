@@ -56,7 +56,7 @@ export default async function BlogIndexPage({
       />
 
       <div className="blog-frame">
-        <h1 className="blog-index-heading">Presales Guides &amp; Insights</h1>
+        <h1 className="blog-index-heading">Guides &amp; Insights</h1>
 
         <BlogTabs categories={categories} activeCategory={activeCategory}>
           {articles.length ? (

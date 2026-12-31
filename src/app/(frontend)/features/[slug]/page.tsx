@@ -1,3 +1,4 @@
+import '@/components/site/editorial/presales-editorial.css'
 import { createManagedMetadata } from '@/lib/site/managed-settings'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'

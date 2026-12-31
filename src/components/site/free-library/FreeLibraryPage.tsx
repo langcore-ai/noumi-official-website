@@ -1129,19 +1129,24 @@ function ResourceLead({ item }: { item: Resource }) {
   )
 }
 
-function contextText(item: Resource, text: string) {
+function contextText(item: Resource, text: string, placement?: 'preview' | 'example') {
   const links = (item.contextLinks ?? [])
-    .map((link) => ({ ...link, from: text.indexOf(link.label) }))
+    .filter((link) => link.placement === placement)
+    .map((link) => ({
+      label: link.label,
+      href: 'href' in link ? link.href : pathFor(link.slug),
+      from: text.indexOf(link.label),
+    }))
     .filter((link) => link.from >= 0)
     .sort((a, b) => a.from - b.from)
   if (!links.length) return text
   let start = 0
-  const content = links.flatMap(({ label, slug, from }) => {
+  const content = links.flatMap(({ label, href, from }) => {
     const before = text.slice(start, from)
     start = from + label.length
     return [
       before,
-      <Link key={slug} prefetch={false} href={pathFor(slug)}>
+      <Link key={href} prefetch={false} href={href}>
         {label}
       </Link>,
     ]
@@ -1398,7 +1403,7 @@ export function FreeResourcePage({ item }: { item: Resource }) {
                           ? 'Preview: '
                           : 'Worked example: '}
                 </strong>
-                {item.example}
+                {contextText(item, item.example, 'preview')}
               </figcaption>
             </figure>
           )}
@@ -1556,6 +1561,9 @@ export function FreeResourcePage({ item }: { item: Resource }) {
                       ))}
                     </tbody>
                   </table>
+                )}
+                {item.companion.followUp && (
+                  <p>{contextText(item, item.companion.followUp, 'example')}</p>
                 )}
                 {item.companion.scenario && (
                   <p className="fl-example-scenario">{item.companion.scenario}</p>

@@ -547,6 +547,7 @@ export type ResourceCompanion = {
   sectionTitle: string
   scenario: string
   summary: string
+  followUp?: string
   shareParam?: 'share_link'
   originalLabel?: string
   pillLabels?: [string, string]
@@ -563,7 +564,10 @@ export type ResourceCompanion = {
 
 type Letter = { to: string; cc?: string; subject: string; body: string }
 export type Resource = {
-  contextLinks?: { label: string; slug: string }[]
+  contextLinks?: ({
+    label: string
+    placement?: 'preview' | 'example'
+  } & ({ slug: string } | { href: string }))[]
   messages?: { title: string; trigger: string; example: Letter; template: Letter }[]
   emailExample?: { summary: string; workedTitle: string; bridgePrompt: string; bridgeCta: string }
   slug: string

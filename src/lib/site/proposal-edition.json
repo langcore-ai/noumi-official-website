@@ -14858,7 +14858,7 @@
     "steps": [
       "Assign a result to each stage and name the person who accepts it.",
       "Enter the days, rate and budget in the fee workbook. Check E11 for the total and F11 for the remaining budget.",
-      "List optional work separately and tie invoices to acceptance of the named results."
+      "List optional work separately and tie invoices to acceptance of the named results. Then use the agreed scope, deliverables, and fee to write a business proposal the sponsor can review."
     ],
     "inside": [
       "Editable consulting proposal in Word",
@@ -14899,6 +14899,10 @@
       "Blank consulting proposal with space for evidence, milestones, fees, exclusions and sponsor approval."
     ],
     "contextLinks": [
+      {
+        "label": "write a business proposal",
+        "href": "https://noumi.ai/blog/how-to-write-a-business-proposal-for-b2b-software"
+      },
       {
         "label": "scoping questionnaire",
         "slug": "consulting-engagement-scoping-questionnaire"
@@ -15010,7 +15014,7 @@
     "shareDescription": "Check what a daily upload and an hourly connector cost at launch and renewal.",
     "stage": "proposal-sow-handoff",
     "sub": "S08.1",
-    "example": "Fern Street needs one stock transfer list a day across 12 stores.",
+    "example": "Fern Street needs one stock transfer list a day across 12 stores. See how to write a B2B software proposal that explains the scope, recommendation, and decision the buyer needs to make.",
     "next": [
       "Choose which locations can go live first",
       "phased-software-rollout-proposal-example"
@@ -15026,6 +15030,16 @@
       "General software proposal with implementation milestones, acceptance evidence, commercial terms and release conditions."
     ],
     "contextLinks": [
+      {
+        "label": "write a B2B software proposal",
+        "href": "https://noumi.ai/blog/how-to-write-a-business-proposal-for-b2b-software",
+        "placement": "preview"
+      },
+      {
+        "label": "price a software proposal",
+        "href": "https://noumi.ai/blog/proposal-pricing",
+        "placement": "example"
+      },
       {
         "label": "implementation readiness",
         "slug": "saas-implementation-readiness-questionnaire"
@@ -15088,6 +15102,7 @@
       "sectionTitle": "Why the evening upload suits Fern Street",
       "scenario": "",
       "summary": "Store costs $75 per store each month and $2,400 to set up. The first year costs $13,200 and renewal costs $10,800. Connect adds an hourly API feed for $110 per store each month and $4,800 setup, or $20,640 in year one and $15,840 at renewal.",
+      "followUp": "See how to price a software proposal when setup fees affect the first year but do not recur at renewal.",
       "items": [],
       "shareParam": "share_link",
       "bridgePrompt": "Does the faster feed justify the higher price?",
@@ -22544,7 +22559,7 @@
     "steps": [
       "Enter each schedule and amendment on a separate line.",
       "Check the service date, role and currency. Read the match count before using the price.",
-      "Resolve any overlap with the contract owner. Keep travel costs separate when preparing the quote."
+      "Resolve any overlap with the contract owner. Keep travel costs separate when preparing the quote. With the applicable rate and dates confirmed, use the estimated hours by role to calculate a software proposal price."
     ],
     "inside": ["Blank Excel rate card", "Completed weekend price checks for Elm Works"],
     "limits": "Check holidays separately. Before offering to absorb extra hours, compare fixed and hourly fees against the agreed work.",
@@ -22578,6 +22593,10 @@
       "Hourly rate lookup by role, date and currency with explicit warnings for gaps and overlaps."
     ],
     "contextLinks": [
+      {
+        "label": "calculate a software proposal price",
+        "href": "https://noumi.ai/blog/proposal-pricing"
+      },
       {
         "label": "timesheet",
         "slug": "consulting-timesheet-reconciliation-skill"
@@ -23279,6 +23298,11 @@
     ],
     "contextLinks": [
       {
+        "label": "turn discovery findings into a proposal",
+        "href": "https://noumi.ai/blog/how-to-write-a-business-proposal-for-b2b-software",
+        "placement": "example"
+      },
+      {
         "label": "scoping questions",
         "slug": "consulting-engagement-scoping-questionnaire"
       },
@@ -23343,6 +23367,7 @@
       "sectionTitle": "Why the prototype has to wait",
       "scenario": "",
       "summary": "Four days cost $3,800. For visit V3, P12 returns W33 and W34. The other three visits each have a single match. Deliver the four-row log, exception list with owners and written decision. Hold the prototype proposal.",
+      "followUp": "Once the sponsor confirms the findings, turn discovery findings into a proposal by separating the agreed scope from work that still needs approval.",
       "items": [],
       "shareParam": "share_link",
       "bridgePrompt": "What question will your sponsor pay to settle?",
@@ -23363,7 +23388,7 @@
     "steps": [
       "Calculate each total and the money left after the four reports. Check whether travel expenses are included before using this comparison for another project.",
       "Divide the fixed price and then the spending limit by the hourly rate.",
-      "Add the fifth report under each offer and record when work must stop. Check your answer against the worked comparison."
+      "Add the fifth report under each offer and record when work must stop. Check your answer against the worked comparison. Once you choose a fee model, present pricing in a software proposal with the included scope, the billing basis, and the cost of any added work."
     ],
     "inside": [
       "PDF pricing exercise with a change request",
@@ -23403,6 +23428,10 @@
       "Two offers for four reports distinguish additional work on agreed layouts from the cost of a fifth layout."
     ],
     "contextLinks": [
+      {
+        "label": "present pricing in a software proposal",
+        "href": "https://noumi.ai/blog/proposal-pricing"
+      },
       {
         "label": "paid discovery",
         "slug": "how-to-scope-a-paid-discovery-phase"

@@ -171,7 +171,9 @@ describe('Free Library public catalogue', () => {
     )
     for (const slug of ['project-raid-log-template', 'project-decision-log-template']) {
       const resource = resources.find((entry) => entry.slug === slug)!
-      const references = resource.contextLinks?.filter((link) => link.slug === item.slug)
+      const references = resource.contextLinks?.filter(
+        (link) => 'slug' in link && link.slug === item.slug,
+      )
       expect(references).toHaveLength(1)
       expect(resource.steps.some((step) => step.includes(references![0].label))).toBe(true)
     }

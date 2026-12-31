@@ -2,6 +2,14 @@ import { PresalesEditorial } from '../editorial/PresalesEditorial'
 import { presalesEditorial } from '@/lib/site/presales-page-editorial'
 import Link from 'next/link'
 import { LibraryConnection } from '../LibraryConnection'
+import { DetailReadingLayout } from '../detail-reading/DetailReadingLayout'
+import {
+  rfpMatrixCaseSlug,
+  rfpMatrixDemoId,
+  rfpMatrixTemplateLinkId,
+  technicalProposalCaseCard,
+} from '../detail-reading/rfp-matrix'
+import { ReadingPrompt } from '../reading-prompt/ReadingPrompt'
 import { IconArrow } from '../free-library/icons'
 import { SITE_ENTITIES } from '@/lib/site/json-ld'
 import type { Metadata } from 'next'
@@ -198,7 +206,11 @@ function caseLabel(slug: string, fallback: string) {
   return slug === 'solution-proposal' ? (findUseCaseExample(slug)?.name ?? fallback) : fallback
 }
 
-function Editorial({ entry, detail = false }: { entry: UseCaseLibraryEntry; detail?: boolean }) {
+function Editorial({ entry, detail = false, matrixReading = false }: {
+  entry: UseCaseLibraryEntry
+  detail?: boolean
+  matrixReading?: boolean
+}) {
   const editorial = detail ? presalesEditorial(findUseCaseExample(entry.slug)?.publicSlug ?? entry.slug) : undefined
   const original =
     (detail && caseExample(entry.slug)?.body) || normalizeApostrophes(entry.body ?? '')
@@ -222,16 +234,19 @@ function Editorial({ entry, detail = false }: { entry: UseCaseLibraryEntry; deta
     '[Technical Proposal]',
   )
   const evidence = detail ? findUseCaseExample(entry.slug)?.evidence : undefined
-  const blocks = renderMarkdownToHtml(linkedBody)
+  const html = renderMarkdownToHtml(linkedBody)
+  const blocks = html
     .split(detail ? /(?=<h[23][ >])/ : /(?=<h2[ >])/)
     .filter((block) => block.trim())
   const comparison = evidence
     ? blocks.findIndex((block) => block.includes('class="case-table"'))
     : -1
-  return (
+  const guide = (
     <section
-      className={evidence ? styles.editorial + ' ' + styles.reviewGuide : styles.editorial}
+      className={[styles.editorial, evidence && styles.reviewGuide, matrixReading && styles.readingEditorial]
+        .filter(Boolean).join(' ')}
       aria-label="Guide"
+      data-reading-prompt-body={detail || undefined}
     >
       {blocks.map((block, index) => {
         const heading = block.match(/^<h([23])(?=[ >])[\s\S]*?<\/h\1>/)?.[0]
@@ -277,6 +292,28 @@ function Editorial({ entry, detail = false }: { entry: UseCaseLibraryEntry; deta
         )
       })}
     </section>
+  )
+  if (!matrixReading) return guide
+
+  const sections = Array.from(
+    html.matchAll(/<h2 id="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g),
+    ([, id, heading]) => ({ id, label: heading.replace(/<[^>]+>/g, '').trim() }),
+  )
+  return (
+    <DetailReadingLayout
+      kind="usecase"
+      related={technicalProposalCaseCard}
+      sections={[
+        { id: rfpMatrixDemoId, label: 'Case demonstration' },
+        ...sections,
+        { id: rfpMatrixTemplateLinkId, label: 'Excel template' },
+      ]}
+    >
+      {guide}
+      <div id={rfpMatrixTemplateLinkId}>
+        <LibraryConnection workflow={rfpMatrixCaseSlug} />
+      </div>
+    </DetailReadingLayout>
   )
 }
 
@@ -444,6 +481,7 @@ async function Detail({
   example: LibraryExample
   entries: UseCaseLibraryEntry[]
 }) {
+  const matrixReading = example.publicSlug === rfpMatrixCaseSlug
   const shouldRecordView = entry._status === 'published' && !(await draftMode()).isEnabled
   const copy = caseExample(entry.slug)
   const demoIntro = {
@@ -495,15 +533,16 @@ async function Detail({
         <LibraryBreadcrumbs items={crumbs} />
         <CaseWorkspace
           key={entry.slug}
+          anchorId={matrixReading ? rfpMatrixDemoId : undefined}
           example={caseWorkspaceData(
             example,
             entries.map((row) => row.slug),
           )}
           intro={demoIntro}
         />
-        <Editorial entry={entry} detail />
-        <LibraryConnection workflow={example.publicSlug} />
-        {casesWithWorkflowCta.has(example.publicSlug) && (
+        <Editorial entry={entry} detail matrixReading={matrixReading} />
+        {!matrixReading && <LibraryConnection workflow={example.publicSlug} />}
+        {!matrixReading && casesWithWorkflowCta.has(example.publicSlug) && (
           <aside className={styles.workflowCta} aria-label="Try this workflow">
             <p>Use this workflow with your own project files.</p>
             <CaseTryLink href={demoIntro.tryHref} placement="workflow" />
@@ -520,6 +559,7 @@ async function Detail({
           </section>
         )}
       </article>
+      <ReadingPrompt key={entry.slug} pathname={libraryPath(entry.slug)} kind="use case" />
     </main>
   )
 }

@@ -4,7 +4,10 @@ import { supplementFor } from '@/lib/site/free-library-supplements'
 import { EmailReader, EmailSnippet } from './EmailReader'
 import { pageSize } from '@/lib/site/free-library-pagination'
 import { LibraryConnection } from '../LibraryConnection'
+import { DetailReadingLayout } from '../detail-reading/DetailReadingLayout'
+import { rfpMatrixCaseCard, rfpMatrixResourceSlug, rfpMatrixWorkbookId } from '../detail-reading/rfp-matrix'
 import { PresalesEditorial } from '../editorial/PresalesEditorial'
+import { ReadingPrompt } from '../reading-prompt/ReadingPrompt'
 import { presalesEditorial } from '@/lib/site/presales-page-editorial'
 import { cardFor, catalogue, coverFor } from '@/lib/site/free-library-cards'
 import { selectCards } from '@/lib/site/free-library-browse'
@@ -1177,7 +1180,32 @@ export function Supplements({
   )
 }
 
+function ResourceArticle({ matrixReading, children }: {
+  matrixReading: boolean
+  children: ReactNode
+}) {
+  const article = <article className="fl-article" data-reading-prompt-body>{children}</article>
+  if (!matrixReading) return article
+  return (
+    <DetailReadingLayout
+      kind="resource"
+      related={rfpMatrixCaseCard}
+      sections={[
+        { id: rfpMatrixWorkbookId, label: 'Workbook preview' },
+        { id: 'fl-what', label: 'When to use it' },
+        { id: 'fl-inside', label: 'Workbook contents' },
+        { id: 'fl-how', label: 'How to fill it in' },
+        { id: 'fl-limits', label: 'Verification limits' },
+        { id: 'fl-faq', label: 'FAQs' },
+      ]}
+    >
+      {article}
+    </DetailReadingLayout>
+  )
+}
+
 export function FreeResourcePage({ item }: { item: Resource }) {
+  const matrixReading = item.slug === rfpMatrixResourceSlug
   const editorial = presalesEditorial(item.slug)
   const nistProfile = item.slug === 'nist-ai-600-1-generative-ai-profile'
   const nistExampleLabel = 'Download the Noumi worked example (PDF)'
@@ -1298,7 +1326,7 @@ export function FreeResourcePage({ item }: { item: Resource }) {
           {isEmail && item.messages ? (
             <EmailReader key={item.slug} item={ev(item)} messages={item.messages} />
           ) : (
-            <figure className="fl-proof">
+            <figure className="fl-proof" id={matrixReading ? rfpMatrixWorkbookId : undefined}>
               {item.kind === 'prompt' ? (
                 <div className="fl-proof-prompt" id="fl-prompt">
                   <pre tabIndex={0} aria-label="Copy-ready prompt text">
@@ -1339,7 +1367,7 @@ export function FreeResourcePage({ item }: { item: Resource }) {
             </figure>
           )}
 
-          <article className="fl-article">
+          <ResourceArticle matrixReading={matrixReading}>
             <Section
               id="fl-what"
               title={
@@ -1681,7 +1709,7 @@ export function FreeResourcePage({ item }: { item: Resource }) {
                   if the buyer asks for one.
                 </p>
               )}
-              <LibraryConnection resource={item.slug} />
+              {!matrixReading && <LibraryConnection resource={item.slug} />}
               {item.slug === 'rfp-bid-no-bid' && item.file && (
                 <FederalRfpScreen item={item} download={item.file} />
               )}
@@ -1835,7 +1863,7 @@ export function FreeResourcePage({ item }: { item: Resource }) {
                 </span>
               </p>
             )}
-          </article>
+          </ResourceArticle>
 
           <section className="fl-next" aria-labelledby="fl-next">
             <h2 id="fl-next" className="fl-sr">
@@ -1885,6 +1913,7 @@ export function FreeResourcePage({ item }: { item: Resource }) {
           )}
           <CollectionCard />
         </div>
+        <ReadingPrompt key={item.slug} pathname={pathFor(item.slug)} kind="resource" />
       </main>
     </DownloadFeedback>
   )

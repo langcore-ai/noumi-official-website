@@ -1,0 +1,108 @@
+.bar {
+  position: fixed;
+  z-index: 30;
+  left: var(--prompt-center, 50%);
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  width: min(520px, var(--prompt-width, 100vw));
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px;
+  border: 1px solid #ded8e8;
+  border-radius: 22px;
+  background: rgb(249 246 252 / 93%);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 26px #29213c19, 0 1px 3px #29213c10;
+  color: #29233b;
+  font-family: var(--ff-body, system-ui, sans-serif);
+}
+
+.bar[hidden],
+:global(body:has(.cookie-consent, .fl-share-nudge)) .bar { display: none; }
+
+.bar > input {
+  flex: 1;
+  min-width: 0;
+  width: 0;
+  box-sizing: border-box;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #e8e2ee;
+  border-radius: 15px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  text-overflow: clip;
+}
+
+.bar > button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 15px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.bar > .ask { display: block; background: #342451; color: #fff; }
+.bar > .ask:hover { background: #4f3876; }
+.bar > .summary { background: transparent; color: #55436e; }
+.bar > .summary:hover { background: #eee7f7; }
+
+.bar :is(input, textarea, button, a):focus-visible {
+  outline: 2px solid #7353a3;
+  outline-offset: 1px;
+}
+
+@media (max-width: 520px) {
+  .bar {
+    left: 50%;
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    width: calc(100% - 16px);
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 2px 6px;
+  }
+  .bar > input { grid-column: 1 / -1; width: 100%; height: 36px; font-size: 13px; }
+  .bar > .ask { grid-column: 2; }
+}
+
+@media (max-width: 360px) {
+  .bar > input { padding-inline: 8px; font-size: 12px; }
+}
+
+.manual {
+  position: absolute;
+  inset: auto 0 calc(100% + 8px);
+  padding: 10px 14px;
+  border: 1px solid #e8e2ee;
+  border-radius: 14px;
+  background: #fff;
+  font-size: 14px;
+}
+
+.manual p { margin: 0 0 8px; }
+.manual a { text-decoration: underline; }
+.manual textarea { width: 100%; min-height: 96px; font: inherit; }
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

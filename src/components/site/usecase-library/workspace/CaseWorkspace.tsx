@@ -14,11 +14,14 @@ const subscribe = () => () => {}
 export function CaseWorkspace({
   example,
   intro,
+  anchorId,
 }: {
   example: WorkspaceExample
   intro: CaseDemoIntro
+  anchorId?: string
 }) {
-  const demoId = useId()
+  const generatedId = useId()
+  const demoId = anchorId ?? generatedId
   // On a slow connection the server-rendered result is readable before Play
   // has a click handler. Enable the button only once the workspace is interactive.
   const ready = useSyncExternalStore(

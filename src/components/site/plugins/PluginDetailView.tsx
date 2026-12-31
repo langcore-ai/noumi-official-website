@@ -27,6 +27,7 @@ import { ConnectedWork } from './ConnectedWork'
 import type { ExampleTask } from './exampleLibrary'
 import { reviewNotes } from './reviewNotes'
 import { walkthroughs } from './guidedPlugins'
+import { GuideUpdate } from '../guide-updates/GuideUpdate'
 
 export function PluginDetailView({
   item,
@@ -259,6 +260,8 @@ export function PluginDetailView({
                 </div>
               </>
             )}
+
+            <GuideUpdate path={getPluginDetailPath(item)} slot="plugin" />
 
             {/* Copyable example prompts */}
             {!walkthrough && (

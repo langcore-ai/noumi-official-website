@@ -3,6 +3,7 @@ import { PrototypeFrame } from './PrototypeFrame'
 import { exampleBySlug, libraryCover } from '@/lib/site/usecase-library-examples'
 import { cardOutputs } from '../usecase-library/card-outputs'
 import { OfficialUseCasesGallery } from '../official/OfficialUseCasesGallery'
+import { GuideUpdate } from '../guide-updates/GuideUpdate'
 
 // Send just the three previews to the gallery. The full catalogue stays on the server.
 function playbookPicks() {
@@ -48,7 +49,14 @@ export function PrototypePage({ route, className }: { route: string; className?:
         ) : null
       }
     >
-      {route === '/use-cases' && <OfficialUseCasesGallery picks={playbookPicks()} />}
+      {route === '/use-cases' && (
+        <OfficialUseCasesGallery
+          picks={playbookPicks()}
+          clarificationGuide={
+            <GuideUpdate path="/use-cases-playbook/presales-consultant" slot="playbook" />
+          }
+        />
+      )}
     </PrototypeFrame>
   )
 }

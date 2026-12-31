@@ -10861,7 +10861,7 @@
     "featured": 0,
     "hero": 0,
     "coverOrient": "portrait",
-    "description": "Draft an IT or cloud bid with this Word template from Noumi, an AI workspace for presales teams. Cover architecture, security, rollout and pricing in seven sections.",
+    "description": "Draft an IT or cloud bid in an eight-section Word template, from project overview and security to pricing, references, and proposal authorization.",
     "intro": "The Cascade Energy IT RFP example shows how to combine technical, security and pricing details in one Word proposal. Follow the buyer’s format and evaluation criteria.",
     "inputs": [
       "Customer RFP document",
@@ -10892,7 +10892,8 @@
       "Sections 1 and 2 of the IT RFP template cover the executive summary and vendor profile. Replace the sample staffing figures.",
       "Sections 3 and 4 describe the architecture, technical capabilities, security controls, privacy and compliance.",
       "Sections 5 and 6 cover implementation, service levels, support and governance.",
-      "Section 7 sets out the commercial proposal and a sample three-year pricing schedule."
+      "Section 7 sets out the commercial offer, validity period, and sample pricing schedule.",
+      "Section 8 covers references and proposal authorization, including reference permission and the authorized signatory."
     ],
     "limits": "The Cascade Energy bid uses illustrative certifications, uptime figures, dates and prices. Verify each claim before submission. The Word template cannot certify a control or approve a commitment.",
     "faq": [
@@ -10917,15 +10918,15 @@
     ],
     "searchTerms": "requirements consistent decisions responses narrative deadline proposal presales request formal owners format draft carry buyer noumi docx saas the bid compliance",
     "topic": "enterprise IT RFP Word template",
-    "metaTitle": "IT RFP Response Template: 7 Word Sections | Noumi",
-    "metaDescription": "Download a Word RFP response template for cloud and IT bids. Connect buyer requirements to architecture, security evidence, delivery dates and pricing.",
+    "metaTitle": "IT RFP Response Template: 8 Word Sections | Noumi",
+    "metaDescription": "Download an eight-section Word template for IT and cloud RFPs. Cover architecture, security, delivery, pricing, references, and proposal authorization.",
     "share": "enterprise-it-and-cloud-rfp-response-template/share.jpg",
     "skill": null,
     "pageAlts": [
       "IT bid cover and response contents.",
       "Solution architecture and technical response.",
       "Implementation stages and limits of acceptance.",
-      "Commercial offer and validity period."
+      "Commercial offer, validity period, customer references, and proposal authorization."
     ],
     "pageSizes": [
       [

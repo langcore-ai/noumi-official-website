@@ -112,7 +112,9 @@ describe('Free Library public catalogue', () => {
   })
 
   it('keeps the proposal edition searchable, shareable and paired with real examples', () => {
-    const edition = resources.filter((r) => r.edition)
+    const edition = resources.filter(
+      (r) => r.edition?.batch === 'proposal-01' || r.edition?.batch === 'delivery-dec',
+    )
     expect(edition).toHaveLength(186)
     expect(edition.filter((r) => r.edition?.batch === 'proposal-01')).toHaveLength(106)
     expect(edition.filter((r) => r.edition?.batch === 'delivery-dec')).toHaveLength(80)
@@ -151,6 +153,29 @@ describe('Free Library public catalogue', () => {
           }),
         )
       }
+    }
+  })
+
+  it('lists the project handover kit and reuses its published ZIP', () => {
+    const item = resources.find((resource) => resource.slug === 'project-handover-template')!
+    const url = 'https://noumi.ai/api/media/file/project-handover-kit.zip'
+    expect(scenarioResources(item.stage)).toContain(item)
+    expect(item.file).toBe(url)
+    expect(String(resourceMeta(item).alternates?.canonical)).toMatch(
+      /\/resources\/project-handover-template$/,
+    )
+    expect(detailSchema(item)['@graph']).toContainEqual(
+      expect.objectContaining({
+        encoding: expect.objectContaining({ contentUrl: url, encodingFormat: 'application/zip' }),
+      }),
+    )
+    for (const slug of ['project-raid-log-template', 'project-decision-log-template']) {
+      const resource = resources.find((entry) => entry.slug === slug)!
+      const references = resource.contextLinks?.filter(
+        (link) => 'slug' in link && link.slug === item.slug,
+      )
+      expect(references).toHaveLength(1)
+      expect(resource.steps.some((step) => step.includes(references![0].label))).toBe(true)
     }
   })
 

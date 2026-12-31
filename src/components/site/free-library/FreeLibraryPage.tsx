@@ -61,6 +61,7 @@ import '../library-chrome.css'
 import './free-library.css'
 import './EmailReader.css'
 import './latin.css'
+import { GuideUpdate } from '../guide-updates/GuideUpdate'
 
 // Keep the same cached web fonts across the library and the rest of the site.
 function preloadLibraryFonts() {
@@ -576,6 +577,7 @@ export function FreeScenarioPage({
           </div>
         </header>
         <div className="fl-shell">
+          <GuideUpdate path={scenarioPath(scenario.slug)} slot="scenario" />
           <Library
             context={scenarioContext(scenario, items)}
             params={params}
@@ -739,6 +741,80 @@ function Section({ id, title, children }: { id: string; title: string; children:
       <h2 id={id}>{title}</h2>
       {children}
     </section>
+  )
+}
+
+function ProjectHandoverWorkbook() {
+  return (
+    <>
+      <Section id="preview-the-workbook" title="Preview the workbook">
+        <p>
+          Open <code>Handover.xlsx</code> and copy the <strong>Template</strong> sheet for your
+          project. The <strong>Checklist</strong> shows how the incoming project manager recorded an
+          open check in the campus energy dashboard example.
+        </p>
+        <table className="fl-comparison">
+          <caption>Selected fields from row C01</caption>
+          <thead>
+            <tr>
+              <th scope="col">Workbook field</th>
+              <th scope="col">Template</th>
+              <th scope="col">Checklist</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">ID</th>
+              <td>C01</td>
+              <td>C01</td>
+            </tr>
+            <tr>
+              <th scope="row">Verification gate</th>
+              <td aria-label="Blank" />
+              <td>R1: Obtain missing meter IDs and vendor confirmation</td>
+            </tr>
+            <tr>
+              <th scope="row">Accountable owner</th>
+              <td aria-label="Blank" />
+              <td>Incoming PM</td>
+            </tr>
+            <tr>
+              <th scope="row">Status</th>
+              <td aria-label="Blank" />
+              <td>Blocked</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Use <strong>Risks</strong> to record what could block delivery, who owns the response, and
+          when to escalate. If you already{' '}
+          <Link prefetch={false} href="/resources/project-raid-log-template">
+            track open risks in a RAID log
+          </Link>
+          , carry the relevant entries into the handover. Use <strong>Reconciliation</strong> to
+          compare sources when they disagree and record which evidence you used.
+        </p>
+      </Section>
+      <Section id="handover-in-practice" title="See a handover in practice">
+        <p>
+          In the fictional campus energy dashboard project, the workbook captures the{' '}
+          <strong>9:30 a.m. draft</strong>. <code>Start-Here.md</code> records the{' '}
+          <strong>3:00 p.m. handover</strong> that same day. The incoming project manager took on
+          day-to-day delivery. The sponsor kept budget and launch decisions, and the client had yet
+          to accept the system. When a decision changes,{' '}
+          <Link prefetch={false} href="/resources/project-decision-log-template">
+            review the project decision log
+          </Link>{' '}
+          to see what was approved and when.
+        </p>
+        <p>
+          <code>Access.md</code> records that the incoming project manager could open the test
+          dashboard with their own account, but the export folder was blocked. To verify access, the
+          incoming project manager must open an actual export using their own account. The
+          operator’s written approval of the export is a separate check.
+        </p>
+      </Section>
+    </>
   )
 }
 
@@ -1058,19 +1134,24 @@ function ResourceLead({ item }: { item: Resource }) {
   )
 }
 
-function contextText(item: Resource, text: string) {
+function contextText(item: Resource, text: string, placement?: 'preview' | 'example') {
   const links = (item.contextLinks ?? [])
-    .map((link) => ({ ...link, from: text.indexOf(link.label) }))
+    .filter((link) => link.placement === placement)
+    .map((link) => ({
+      label: link.label,
+      href: 'href' in link ? link.href : pathFor(link.slug),
+      from: text.indexOf(link.label),
+    }))
     .filter((link) => link.from >= 0)
     .sort((a, b) => a.from - b.from)
   if (!links.length) return text
   let start = 0
-  const content = links.flatMap(({ label, slug, from }) => {
+  const content = links.flatMap(({ label, href, from }) => {
     const before = text.slice(start, from)
     start = from + label.length
     return [
       before,
-      <Link key={slug} prefetch={false} href={pathFor(slug)}>
+      <Link key={href} prefetch={false} href={href}>
         {label}
       </Link>,
     ]
@@ -1213,6 +1294,7 @@ export function FreeResourcePage({ item }: { item: Resource }) {
   const isEmail = item.format === 'Email'
   const extra = supplementFor(item.slug)
   const isDealDesk = item.slug === 'deal-desk-approval-request-template'
+  const isProjectHandover = item.slug === 'project-handover-template'
   const scenario = scenarioFor(item)
   const updated = libraryModifiedAt(pathFor(item.slug))
   const showUpdated = Boolean(item.edition && item.source) ||
@@ -1323,7 +1405,11 @@ export function FreeResourcePage({ item }: { item: Resource }) {
           {isDealDesk && item.companion && (
             <DealDeskWorkedExample item={item} example={item.companion} />
           )}
-          {isEmail && item.messages ? (
+          {isProjectHandover ? (
+            <div className="fl-article fl-handover-preview">
+              <ProjectHandoverWorkbook />
+            </div>
+          ) : isEmail && item.messages ? (
             <EmailReader key={item.slug} item={ev(item)} messages={item.messages} />
           ) : (
             <figure className="fl-proof" id={matrixReading ? rfpMatrixWorkbookId : undefined}>
@@ -1362,7 +1448,7 @@ export function FreeResourcePage({ item }: { item: Resource }) {
                           ? 'Preview: '
                           : 'Worked example: '}
                 </strong>
-                {item.example}
+                {contextText(item, item.example, 'preview')}
               </figcaption>
             </figure>
           )}
@@ -1479,6 +1565,10 @@ export function FreeResourcePage({ item }: { item: Resource }) {
                   </>
                 )}
               </p>
+              <GuideUpdate path={pathFor(item.slug)} slot="purpose" />
+              {!item.companion && !item.emailExample && (
+                <GuideUpdate path={pathFor(item.slug)} slot="worked" />
+              )}
               {!isEmail && item.kind === 'template' && item.body && !item.inside.length && (
                 <p>{item.body}</p>
               )}
@@ -1487,6 +1577,7 @@ export function FreeResourcePage({ item }: { item: Resource }) {
             {isEmail && item.emailExample && (
               <Section id="fl-worked-example" title={item.emailExample.workedTitle}>
                 {item.emailExample.summary !== item.intro && <p>{item.emailExample.summary}</p>}
+                <GuideUpdate path={pathFor(item.slug)} slot="worked" />
                 <ExampleBridge item={item} example={item.emailExample} />
               </Section>
             )}
@@ -1521,6 +1612,9 @@ export function FreeResourcePage({ item }: { item: Resource }) {
                       ))}
                     </tbody>
                   </table>
+                )}
+                {item.companion.followUp && (
+                  <p>{contextText(item, item.companion.followUp, 'example')}</p>
                 )}
                 {item.companion.scenario && (
                   <p className="fl-example-scenario">{item.companion.scenario}</p>
@@ -1622,6 +1716,7 @@ export function FreeResourcePage({ item }: { item: Resource }) {
                     label="Copy link with example"
                   />
                 </div>
+                <GuideUpdate path={pathFor(item.slug)} slot="worked" />
                 <ExampleBridge item={item} example={item.companion} />
               </Section>
             )}
@@ -1632,6 +1727,7 @@ export function FreeResourcePage({ item }: { item: Resource }) {
                 id="fl-inside"
                 title={cap(item.topic) + (item.kind === 'skill' ? ' files' : ' contents')}
               >
+                <GuideUpdate path={pathFor(item.slug)} slot="contents" />
                 <ul className="fl-inside">
                   {item.inside.map((x) => (
                     <li key={x}>{x}</li>
@@ -1653,6 +1749,19 @@ export function FreeResourcePage({ item }: { item: Resource }) {
                   <li key={x}>{contextText(item, x)}</li>
                 ))}
               </ul>
+              {isProjectHandover && (
+                <p>
+                  See{' '}
+                  <Link prefetch={false} href="/blog/project-handover-checklist">
+                    how to take over an active project
+                  </Link>{' '}
+                  for the full walkthrough. After the handover meeting, you can{' '}
+                  <Link prefetch={false} href="/use-cases-library/meeting-follow-up-email">
+                    turn meeting notes into a follow-up email
+                  </Link>
+                  .
+                </p>
+              )}
               {isDealDesk && (
                 <p>
                   Use the{' '}

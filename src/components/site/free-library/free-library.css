@@ -1654,6 +1654,9 @@ html:has(main[data-free-library]) {
   grid-template-columns: minmax(0, 1fr);
   gap: 80px;
 }
+.fl-handover-preview + .fl-article {
+  margin-top: clamp(48px, 6vw, 80px);
+}
 .fl-sec,
 .fl-collection-copy {
   min-width: 0;

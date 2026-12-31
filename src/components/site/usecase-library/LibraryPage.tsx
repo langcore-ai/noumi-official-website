@@ -25,6 +25,7 @@ import {
 import { renderMarkdownToHtml } from '@/lib/site/markdown'
 import { restoreCaseDeliverableLinks } from '@/lib/site/usecase-deliverables'
 import { reviewFileLabels } from '@/lib/site/usecase-review-labels'
+import { updateCaseGuide } from '@/lib/site/guide-updates'
 import {
   findUseCaseExample,
   getCategoryExamples,
@@ -76,7 +77,10 @@ export async function libraryMetadata(pathSlug: string, search = ''): Promise<Me
     .replace(/\s*[—–|]\s*(?:Noumi(?:\.ai)?)?\s*$/i, '')
     .trim()
   const copy = caseExample(slug)
-  const title = copy?.title ?? (list ? entry.title : topic + ' | Noumi')
+  const title =
+    detailPath(slug) === '/use-cases-library/roi-calculator'
+      ? 'Presales ROI Model | Excel Workbook & One-Pager | Noumi'
+      : (copy?.title ?? (list ? entry.title : topic + ' | Noumi'))
   const base = createOfficialMetadata({
     title,
     description: copy?.description ?? entry.description,
@@ -229,7 +233,9 @@ function Editorial({ entry, detail = false, matrixReading = false }: {
       : original
   if (!body.trim()) return null
   // Published Markdown can still contain the former case names.
-  const linkedBody = restoreCaseDeliverableLinks(body).replace(
+  const linkedBody = restoreCaseDeliverableLinks(
+    detail ? updateCaseGuide(libraryPath(entry.slug), body) : body,
+  ).replace(
     /\[(?:Controlled RFP response|(?:Controlled )?solution proposal)\](?=\(\/use-cases-library\/solution-proposal\))/gi,
     '[Technical Proposal]',
   )

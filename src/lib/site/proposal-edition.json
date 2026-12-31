@@ -5924,11 +5924,14 @@
       "limitHeading": "Can a passing score override a mandatory failure?",
       "purposeHeading": "How can one rating change the bid decision?",
       "comparison": {
-        "caption": "Skyline, minimum score of 75 with mandatory checks",
-        "headers": ["Delivery rating", "Total", "References pass", "References fail"],
+        "caption": "Skyline when the mandatory checks pass",
+        "headers": ["Measure", "Initial", "Revised"],
         "rows": [
-          ["4 of 5", "80", "Bid", "Decline"],
-          ["3 of 5", "70", "Decline", "Decline"]
+          ["Delivery rating", "4 of 5", "3 of 5"],
+          ["Delivery contribution", "40", "30"],
+          ["Total weighted score", "80", "70"],
+          ["Minimum score", "75", "75"],
+          ["Score decision", "Proceed to approval", "Decline"]
         ]
       }
     }
@@ -14855,7 +14858,7 @@
     "steps": [
       "Assign a result to each stage and name the person who accepts it.",
       "Enter the days, rate and budget in the fee workbook. Check E11 for the total and F11 for the remaining budget.",
-      "List optional work separately and tie invoices to acceptance of the named results."
+      "List optional work separately and tie invoices to acceptance of the named results. Then use the agreed scope, deliverables, and fee to write a business proposal the sponsor can review."
     ],
     "inside": [
       "Editable consulting proposal in Word",
@@ -14896,6 +14899,10 @@
       "Blank consulting proposal with space for evidence, milestones, fees, exclusions and sponsor approval."
     ],
     "contextLinks": [
+      {
+        "label": "write a business proposal",
+        "href": "https://noumi.ai/blog/how-to-write-a-business-proposal-for-b2b-software"
+      },
       {
         "label": "scoping questionnaire",
         "slug": "consulting-engagement-scoping-questionnaire"
@@ -15007,7 +15014,7 @@
     "shareDescription": "Check what a daily upload and an hourly connector cost at launch and renewal.",
     "stage": "proposal-sow-handoff",
     "sub": "S08.1",
-    "example": "Fern Street needs one stock transfer list a day across 12 stores.",
+    "example": "Fern Street needs one stock transfer list a day across 12 stores. See how to write a B2B software proposal that explains the scope, recommendation, and decision the buyer needs to make.",
     "next": [
       "Choose which locations can go live first",
       "phased-software-rollout-proposal-example"
@@ -15023,6 +15030,16 @@
       "General software proposal with implementation milestones, acceptance evidence, commercial terms and release conditions."
     ],
     "contextLinks": [
+      {
+        "label": "write a B2B software proposal",
+        "href": "https://noumi.ai/blog/how-to-write-a-business-proposal-for-b2b-software",
+        "placement": "preview"
+      },
+      {
+        "label": "price a software proposal",
+        "href": "https://noumi.ai/blog/proposal-pricing",
+        "placement": "example"
+      },
       {
         "label": "implementation readiness",
         "slug": "saas-implementation-readiness-questionnaire"
@@ -15085,6 +15102,7 @@
       "sectionTitle": "Why the evening upload suits Fern Street",
       "scenario": "",
       "summary": "Store costs $75 per store each month and $2,400 to set up. The first year costs $13,200 and renewal costs $10,800. Connect adds an hourly API feed for $110 per store each month and $4,800 setup, or $20,640 in year one and $15,840 at renewal.",
+      "followUp": "See how to price a software proposal when setup fees affect the first year but do not recur at renewal.",
       "items": [],
       "shareParam": "share_link",
       "bridgePrompt": "Does the faster feed justify the higher price?",
@@ -18039,7 +18057,7 @@
       "The person who can supply each missing input and the next review date"
     ],
     "steps": [
-      "Classify each entry as a risk, assumption, issue or dependency and assign a response owner.",
+      "Classify each entry as a risk, assumption, issue or dependency and assign a response owner. If someone is taking over the project, use the project handover template to record who will review each open item next.",
       "Close the false assumption, link the new issue and carry the blocker into the weekly status report.",
       "List what must happen before release. If a choice exceeds the owner’s authority, prepare a request for the steering committee."
     ],
@@ -18081,6 +18099,10 @@
       "Risk, assumption, issue and dependency register with response owners, evidence and changes."
     ],
     "contextLinks": [
+      {
+        "label": "project handover template",
+        "slug": "project-handover-template"
+      },
       {
         "label": "missed dependency exercise",
         "slug": "how-to-estimate-the-impact-of-a-missed-dependency"
@@ -18286,7 +18308,7 @@
       "A draft proposal, missing evidence and the authorized reviewer"
     ],
     "steps": [
-      "Give each choice a separate ID and cross-reference the prior and replacement records.",
+      "Give each choice a separate ID and cross-reference the prior and replacement records. When you hand over the decision history, use the Excel handover template to record which decisions still apply and who can reopen them.",
       "Name the instructions that apply today. Check the release priorities for work affected by the change.",
       "Specify what would reopen the choice. Attach the evidence to a decision request when the reviewer is ready."
     ],
@@ -18328,6 +18350,10 @@
       "Decision history template with dated alternatives, evidence, superseding records and authority."
     ],
     "contextLinks": [
+      {
+        "label": "Excel handover template",
+        "slug": "project-handover-template"
+      },
       {
         "label": "meeting minutes",
         "slug": "project-meeting-minutes-template"
@@ -22533,7 +22559,7 @@
     "steps": [
       "Enter each schedule and amendment on a separate line.",
       "Check the service date, role and currency. Read the match count before using the price.",
-      "Resolve any overlap with the contract owner. Keep travel costs separate when preparing the quote."
+      "Resolve any overlap with the contract owner. Keep travel costs separate when preparing the quote. With the applicable rate and dates confirmed, use the estimated hours by role to calculate a software proposal price."
     ],
     "inside": ["Blank Excel rate card", "Completed weekend price checks for Elm Works"],
     "limits": "Check holidays separately. Before offering to absorb extra hours, compare fixed and hourly fees against the agreed work.",
@@ -22567,6 +22593,10 @@
       "Hourly rate lookup by role, date and currency with explicit warnings for gaps and overlaps."
     ],
     "contextLinks": [
+      {
+        "label": "calculate a software proposal price",
+        "href": "https://noumi.ai/blog/proposal-pricing"
+      },
       {
         "label": "timesheet",
         "slug": "consulting-timesheet-reconciliation-skill"
@@ -23268,6 +23298,11 @@
     ],
     "contextLinks": [
       {
+        "label": "turn discovery findings into a proposal",
+        "href": "https://noumi.ai/blog/how-to-write-a-business-proposal-for-b2b-software",
+        "placement": "example"
+      },
+      {
         "label": "scoping questions",
         "slug": "consulting-engagement-scoping-questionnaire"
       },
@@ -23332,6 +23367,7 @@
       "sectionTitle": "Why the prototype has to wait",
       "scenario": "",
       "summary": "Four days cost $3,800. For visit V3, P12 returns W33 and W34. The other three visits each have a single match. Deliver the four-row log, exception list with owners and written decision. Hold the prototype proposal.",
+      "followUp": "Once the sponsor confirms the findings, turn discovery findings into a proposal by separating the agreed scope from work that still needs approval.",
       "items": [],
       "shareParam": "share_link",
       "bridgePrompt": "What question will your sponsor pay to settle?",
@@ -23352,7 +23388,7 @@
     "steps": [
       "Calculate each total and the money left after the four reports. Check whether travel expenses are included before using this comparison for another project.",
       "Divide the fixed price and then the spending limit by the hourly rate.",
-      "Add the fifth report under each offer and record when work must stop. Check your answer against the worked comparison."
+      "Add the fifth report under each offer and record when work must stop. Check your answer against the worked comparison. Once you choose a fee model, present pricing in a software proposal with the included scope, the billing basis, and the cost of any added work."
     ],
     "inside": [
       "PDF pricing exercise with a change request",
@@ -23392,6 +23428,10 @@
       "Two offers for four reports distinguish additional work on agreed layouts from the cost of a fifth layout."
     ],
     "contextLinks": [
+      {
+        "label": "present pricing in a software proposal",
+        "href": "https://noumi.ai/blog/proposal-pricing"
+      },
       {
         "label": "paid discovery",
         "slug": "how-to-scope-a-paid-discovery-phase"
@@ -23710,5 +23750,99 @@
       "bridgeCta": "Compare rollout options in Noumi"
     },
     "coverOrient": "portrait"
+  },
+  {
+    "slug": "project-handover-template",
+    "title": "Project Handover Template for Excel",
+    "kind": "template",
+    "format": "ZIP",
+    "stage": "presales-ops-qbr",
+    "sub": "S10.1",
+    "featured": 0,
+    "hero": 0,
+    "description": "Get a blank Excel handover checklist, a worked example, and the records you need to take over an active project.",
+    "intro": "Use this kit when you take over a project already in progress. Record what you own, what still needs approval, and what the previous project manager needs to hand over.",
+    "howTitle": "Use the kit for your next handoff",
+    "inputs": [
+      "The latest project status and the decisions still awaiting approval",
+      "Your own account and a named contact who can grant access"
+    ],
+    "steps": [
+      "Read Start-Here.md to see what the incoming project manager agreed to own and what the sponsor still needs to approve.",
+      "Copy the Template sheet in Handover.xlsx. Record the evidence you have seen, the person responsible and the due date for each check.",
+      "Test access with your own account. Confirm who owns each open risk and how to escalate it.",
+      "After the handover meeting, confirm which items are still open, who will follow up, and when you will review them again."
+    ],
+    "example": "",
+    "body": "",
+    "file": "https://noumi.ai/api/media/file/project-handover-kit.zip",
+    "sheets": [
+      "Checklist",
+      "Template",
+      "Risks",
+      "Reconciliation"
+    ],
+    "cover": "https://noumi.ai/api/media/file/project-handover-cover.webp",
+    "coverOrient": "landscape",
+    "previewFormat": "XLSX",
+    "previewFile": "Handover.xlsx",
+    "previewSheet": "Template",
+    "coverAlt": "Two project managers transfer project files and access during a project handover.",
+    "pages": [],
+    "pageAlts": [],
+    "pageSizes": [],
+    "inside": [
+      "Start-Here.md covers the incoming project manager’s responsibilities and the decisions still with the sponsor.",
+      "Handover.xlsx includes the blank Template sheet, the worked Checklist example, Risks and Reconciliation.",
+      "Scope.xlsx, Weekly-brief.docx, Draft-minutes.docx and Call-notes.docx are the source materials for the worked example.",
+      "Brief.docx, Transition-meeting.md and Follow-up.txt show the brief, handover meeting and follow-up.",
+      "Owners.md, Access.md and Sign-off.md record decision rights, permission checks and pending sign-off.",
+      "Prompt.txt contains the prompt used with the sample materials."
+    ],
+    "limits": "Keep your project’s access and evidence records current. Ask the person with approval authority to record the decision and any conditions that remain open.",
+    "faq": [
+      {
+        "q": "Which sheet should I start with?",
+        "a": "Start with Template. Make a copy of the sheet, then use the worked Checklist to see how to fill it in."
+      },
+      {
+        "q": "Can I use just the blank Excel template?",
+        "a": "Yes. Download and unzip the kit, open Handover.xlsx, and copy the Template sheet into your own workbook."
+      },
+      {
+        "q": "Does taking over a project mean the client has accepted it?",
+        "a": "Taking over gives the incoming project manager responsibility for day-to-day delivery. Client acceptance is a separate decision made by the authorized client representative once the agreed checks are complete."
+      }
+    ],
+    "source": null,
+    "next": [
+      "Review which project decisions are still in force",
+      "project-decision-log-template"
+    ],
+    "related": [
+      "project-raid-log-template",
+      "presales-implementation-handoff"
+    ],
+    "searchTerms": "project handover template project handoff template project handover checklist template project handover template excel",
+    "topic": "Project handover kit",
+    "metaTitle": "Project Handover Template for Excel with Example | Noumi",
+    "metaDescription": "Download a blank Excel project handover template and a worked example. Review open risks, check access and agree on who owns the next steps.",
+    "share": "https://noumi.ai/api/media/file/project-handover-cover.webp",
+    "shareSize": [
+      1920,
+      1080
+    ],
+    "skill": null,
+    "edition": {
+      "batch": "project-handover",
+      "lead": "Taking over an active project? Start with a blank Excel checklist and use the worked example to see how to record open decisions, risks and access checks. The ZIP includes both sheets and the accompanying handover files.",
+      "audience": "Project managers taking over an active project",
+      "purposeHeading": "What the project handover kit covers",
+      "limitHeading": "Who approves the handover and client acceptance?",
+      "published": "2026-12-31",
+      "modified": "2026-12-31",
+      "action": "Download the project handover kit (.zip)",
+      "companionAction": ""
+    }
   }
 ]

@@ -56,6 +56,7 @@ import '../library-chrome.css'
 import './free-library.css'
 import './EmailReader.css'
 import './latin.css'
+import { GuideUpdate } from '../guide-updates/GuideUpdate'
 
 // Keep the same cached web fonts across the library and the rest of the site.
 function preloadLibraryFonts() {
@@ -571,6 +572,7 @@ export function FreeScenarioPage({
           </div>
         </header>
         <div className="fl-shell">
+          <GuideUpdate path={scenarioPath(scenario.slug)} slot="scenario" />
           <Library
             context={scenarioContext(scenario, items)}
             params={params}
@@ -1434,6 +1436,10 @@ export function FreeResourcePage({ item }: { item: Resource }) {
                   </>
                 )}
               </p>
+              <GuideUpdate path={pathFor(item.slug)} slot="purpose" />
+              {!item.companion && !item.emailExample && (
+                <GuideUpdate path={pathFor(item.slug)} slot="worked" />
+              )}
               {!isEmail && item.kind === 'template' && item.body && !item.inside.length && (
                 <p>{item.body}</p>
               )}
@@ -1441,6 +1447,7 @@ export function FreeResourcePage({ item }: { item: Resource }) {
             {isEmail && item.emailExample && (
               <Section id="fl-worked-example" title={item.emailExample.workedTitle}>
                 {item.emailExample.summary !== item.intro && <p>{item.emailExample.summary}</p>}
+                <GuideUpdate path={pathFor(item.slug)} slot="worked" />
                 <ExampleBridge item={item} example={item.emailExample} />
               </Section>
             )}
@@ -1571,6 +1578,7 @@ export function FreeResourcePage({ item }: { item: Resource }) {
                     label="Copy link with example"
                   />
                 </div>
+                <GuideUpdate path={pathFor(item.slug)} slot="worked" />
                 <ExampleBridge item={item} example={item.companion} />
               </Section>
             )}
@@ -1580,6 +1588,7 @@ export function FreeResourcePage({ item }: { item: Resource }) {
                 id="fl-inside"
                 title={cap(item.topic) + (item.kind === 'skill' ? ' files' : ' contents')}
               >
+                <GuideUpdate path={pathFor(item.slug)} slot="contents" />
                 <ul className="fl-inside">
                   {item.inside.map((x) => (
                     <li key={x}>{x}</li>

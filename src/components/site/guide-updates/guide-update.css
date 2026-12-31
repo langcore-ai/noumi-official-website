@@ -1,0 +1,26 @@
+.guide-update {
+  margin-block: 1.25rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.guide-update :where(h3, p, table) {
+  margin-block: 0.65rem;
+}
+.guide-update h3 {
+  font-weight: 650;
+}
+.guide-update a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.guide-update table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+.guide-update :is(th, td) {
+  padding: 0.5rem;
+  border-bottom: 1px solid #dedad4;
+  text-align: start;
+  vertical-align: top;
+}

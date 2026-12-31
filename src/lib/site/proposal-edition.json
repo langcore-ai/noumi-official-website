@@ -5924,11 +5924,14 @@
       "limitHeading": "Can a passing score override a mandatory failure?",
       "purposeHeading": "How can one rating change the bid decision?",
       "comparison": {
-        "caption": "Skyline, minimum score of 75 with mandatory checks",
-        "headers": ["Delivery rating", "Total", "References pass", "References fail"],
+        "caption": "Skyline when the mandatory checks pass",
+        "headers": ["Measure", "Initial", "Revised"],
         "rows": [
-          ["4 of 5", "80", "Bid", "Decline"],
-          ["3 of 5", "70", "Decline", "Decline"]
+          ["Delivery rating", "4 of 5", "3 of 5"],
+          ["Delivery contribution", "40", "30"],
+          ["Total weighted score", "80", "70"],
+          ["Minimum score", "75", "75"],
+          ["Score decision", "Proceed to approval", "Decline"]
         ]
       }
     }

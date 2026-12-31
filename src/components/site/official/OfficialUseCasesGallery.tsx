@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import playbook from './use-cases/playbook-copy.json'
 import Link from 'next/link'
 import { libraryPath, USECASE_LIBRARY_PATH } from '@/lib/site/usecase-library-routes'
@@ -123,7 +123,13 @@ function PlaybookLibrary({ picks }: { picks: PlaybookPick[] }) {
 }
 
 /** All markup is reviewed repository content, never CMS/user-supplied HTML. */
-export function OfficialUseCasesGallery({ picks = [] }: { picks?: PlaybookPick[] }) {
+export function OfficialUseCasesGallery({
+  picks = [],
+  clarificationGuide,
+}: {
+  picks?: PlaybookPick[]
+  clarificationGuide?: ReactNode
+}) {
   const [selected, setSelected] = useState(1)
   const root = useRef<HTMLDivElement>(null)
   const sidebar = useRef<HTMLElement>(null)
@@ -257,6 +263,7 @@ export function OfficialUseCasesGallery({ picks = [] }: { picks?: PlaybookPick[]
               data-case={selected}
               dangerouslySetInnerHTML={{ __html: withLazyImages(entry.html) }}
             />
+            {selected === 1 && clarificationGuide}
           </section>
         </div>
         <section className="playbook-workflow" aria-labelledby="playbook-workflow-heading">

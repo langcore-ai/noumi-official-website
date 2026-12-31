@@ -1,4 +1,5 @@
 import { Supplements } from '@/components/site/free-library/FreeLibraryPage'
+import { GuideUpdate } from '@/components/site/guide-updates/GuideUpdate'
 import { supplementFor } from '@/lib/site/free-library-supplements'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -238,6 +239,7 @@ export default function SalesDemoEnvironmentChecklist() {
           </section>
           <article className={`fl-article ${styles.article}`}>
             <Supplements item={resource} extra={supplementFor(slug)} />
+            <GuideUpdate path={'/resources/' + slug} slot="demo" />
             <section className="fl-sec">
               <h2 id="fl-how">{howTitle}</h2>
               <p>

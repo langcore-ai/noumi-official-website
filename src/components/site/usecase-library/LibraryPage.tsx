@@ -15,6 +15,7 @@ import {
 import { renderMarkdownToHtml } from '@/lib/site/markdown'
 import { restoreCaseDeliverableLinks } from '@/lib/site/usecase-deliverables'
 import { reviewFileLabels } from '@/lib/site/usecase-review-labels'
+import { updateCaseGuide } from '@/lib/site/guide-updates'
 import {
   findUseCaseExample,
   getCategoryExamples,
@@ -214,7 +215,9 @@ function Editorial({ entry, detail = false }: { entry: UseCaseLibraryEntry; deta
       : original
   if (!body.trim()) return null
   // Published Markdown can still contain the former case names.
-  const linkedBody = restoreCaseDeliverableLinks(body).replace(
+  const linkedBody = restoreCaseDeliverableLinks(
+    detail ? updateCaseGuide(libraryPath(entry.slug), body) : body,
+  ).replace(
     /\[(?:Controlled RFP response|(?:Controlled )?solution proposal)\](?=\(\/use-cases-library\/solution-proposal\))/gi,
     '[Technical Proposal]',
   )

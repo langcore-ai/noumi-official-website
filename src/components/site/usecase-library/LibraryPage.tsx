@@ -67,7 +67,10 @@ export async function libraryMetadata(pathSlug: string, search = ''): Promise<Me
     .replace(/\s*[—–|]\s*(?:Noumi(?:\.ai)?)?\s*$/i, '')
     .trim()
   const copy = caseExample(slug)
-  const title = copy?.title ?? (list ? entry.title : topic + ' | Noumi')
+  const title =
+    detailPath(slug) === '/use-cases-library/roi-calculator'
+      ? 'Presales ROI Model | Excel Workbook & One-Pager | Noumi'
+      : (copy?.title ?? (list ? entry.title : topic + ' | Noumi'))
   const base = createOfficialMetadata({
     title,
     description: copy?.description ?? entry.description,

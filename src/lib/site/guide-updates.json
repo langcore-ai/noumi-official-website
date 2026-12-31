@@ -17,7 +17,7 @@
   "/resources/software-implementation-statement-of-work": {
     "slot": "purpose",
     "title": "Review the customer dependencies before signing",
-    "body": "Use the pre-signature review in the 12-week SOW example to check which inputs the customer owes, when the supplier needs them and who can accept a revised plan. If migration data arrives late, assess the effect on testing and the affected milestone before confirming a new date. Use the written change process for work outside Section 2. The [consulting proposal example](/use-cases-library/consulting-proposal-example) shows how to carry scope and conditions into a proposal."
+    "body": "Use the pre-signature review in the 12-week SOW example to check which inputs the customer owes, when the supplier needs them and who can accept a revised plan. If migration data arrives late, assess the effect on testing and the affected milestone before confirming a new date. Use the written change process for work outside Section 2. The [consulting proposal example](/use-cases-library/consulting-proposal-example) shows how to carry scope and conditions into a proposal. Record the revised milestone and evidence of acceptance in the [milestone acceptance tracker](/resources/implementation-milestone-acceptance-tracker). If a delay changes fees or dates, use the [change impact review](/resources/software-change-request-impact-skill) to document the decision before updating the SOW."
   },
   "/use-cases-library/solution-proposal": {
     "slot": "case:Why is AV-026 only partially met?",
@@ -27,7 +27,7 @@
   "/resources/rfp-volume-and-file-checklist": {
     "slot": "purpose",
     "title": "Compare the blank workbook with the Pine City example",
-    "body": "Use the two workbooks to check the technical and price volumes separately. In the résumé support sheet, record the qualification, required years, documented years and volume reference together. If the requirement is eight years and the submitted evidence supports seven, flag it before packaging and assign a correction deadline. Verify the signed version before uploading the final files. The [final bid signature and version checklist](/resources/final-bid-signature-and-version-checklist) covers that last check."
+    "body": "Use the two workbooks to check the technical and price volumes separately. In the résumé support sheet, record the qualification, required years, documented years and volume reference together. If the requirement is eight years and the submitted evidence supports seven, flag it before packaging and assign a correction deadline. Verify the signed version before uploading the final files. The [final bid signature and version checklist](/resources/final-bid-signature-and-version-checklist) covers that last check. Check the [amendment tracker](/resources/rfp-amendment-acknowledgment-tracker) for changes to the submission rules, then cross-check the technical volume against the sections in the [IT RFP response template](/resources/enterprise-it-and-cloud-rfp-response-template)."
   },
   "/use-cases-library/requirements-traceability-matrix": {
     "slot": "case:files",
@@ -37,12 +37,12 @@
   "/resources/weighted-it-vendor-evaluation-scorecard": {
     "slot": "purpose",
     "title": "Compare weighted scores after checking eligibility",
-    "body": "Keep the original four-supplier scorecard as the full comparison. In the two-product example, score both bids against the same criterion and weight, then verify how each weighted contribution feeds the total. Record a mandatory exclusion separately and resolve it before shortlisting. The [software RFP template](/resources/software-request-for-proposal-template) helps define those mandatory criteria in advance."
+    "body": "Keep the original four-supplier scorecard as the full comparison. In the two-product example, score both bids against the same criterion and weight, then verify how each weighted contribution feeds the total. Record a mandatory exclusion separately and resolve it before shortlisting. The [software RFP template](/resources/software-request-for-proposal-template) helps define those mandatory criteria in advance. Use the [evaluation criteria extraction guide](/resources/rfp-evaluation-criteria-extraction-skill) to trace weights to the buyer’s instructions. Use the [vendor response comparison](/resources/vendor-response-comparison-skill) to identify missing evidence before assigning scores."
   },
   "/resources/delivery-raci-and-phase-schedule-workbook": {
     "slot": "purpose",
     "title": "Plan backward from the agreed acceptance date",
-    "body": "The Talon example covers a 16-week rollout for 450 users. Set the acceptance date, work backward to testing and integration, and enter a delay on the affected predecessor before reviewing the moved dates. Check each row for one accountable owner and at least one responsible executor. The [kickoff roadmap deck](/resources/software-implementation-kickoff-roadmap-deck) presents the same rollout at milestone level."
+    "body": "The Talon example covers a 16-week rollout for 450 users. Set the acceptance date, work backward to testing and integration, and enter a delay on the affected predecessor before reviewing the moved dates. Check each row for one accountable owner and at least one responsible executor. The [kickoff roadmap deck](/resources/software-implementation-kickoff-roadmap-deck) presents the same rollout at milestone level. Use the [implementation timeline example](/use-cases-library/implementation-timeline) to see how a slipped predecessor moves the schedule. Record the evidence and sign-off for the revised milestone in the [milestone acceptance tracker](/resources/implementation-milestone-acceptance-tracker)."
   },
   "/resources/api-integration-interview-worksheet": {
     "slot": "purpose",
@@ -57,7 +57,7 @@
   "/use-cases-library/solution-architecture-diagram": {
     "slot": "case:files",
     "title": "Follow the two excerpts into the architecture",
-    "body": "The source excerpts and the blueprint come from one LangHub delivery brief. The intake excerpt maps enterprise messaging to the Main Agent. The execution excerpt traces work from the Agent Runtime to the file output. Use the SVG to inspect the labels and the Mermaid file to edit the reconstructed diagram."
+    "body": "The source excerpts and the blueprint come from one LangHub delivery brief. The intake excerpt maps enterprise messaging to the Main Agent. The execution excerpt traces work from the Agent Runtime to the file output. Use the SVG to inspect the labels and the Mermaid file to edit the reconstructed diagram. Use the [API integration interview worksheet](/resources/api-integration-interview-worksheet) to verify access and data exchanges at each boundary. Compare design choices and open questions in the [architecture decision brief](/resources/architecture-options-and-open-questions-brief). The [BRD and FRD case](/use-cases-library/brd) shows how to carry agreed requirements into design."
   },
   "/use-cases-library/brd": {
     "slot": "case:files",
@@ -67,12 +67,12 @@
   "/resources/deliverable-expectations-and-acceptance-criteria": {
     "slot": "purpose",
     "title": "Record the threshold, blocker and sign-off together",
-    "body": "Use the editable acceptance criteria to put one measurable threshold, one source test and the authorized signatory on the same row. In the worked example a severity-one blocker requires rejection and retest. Keep that retest evidence beside the original UAT result, then record acceptance separately. Use the [UAT and sign-off workbook](/resources/user-acceptance-test-plan-and-sign-off-workbook) when the result needs its own test record."
+    "body": "Use the editable acceptance criteria to put one measurable threshold, one source test and the authorized signatory on the same row. In the worked example a severity-one blocker requires rejection and retest. Keep that retest evidence beside the original UAT result, then record acceptance separately. Use the [UAT and sign-off workbook](/resources/user-acceptance-test-plan-and-sign-off-workbook) when the result needs its own test record. Write agreed acceptance terms into the [implementation SOW](/resources/software-implementation-statement-of-work) and carry the evidence and signing decision into the [milestone acceptance tracker](/resources/implementation-milestone-acceptance-tracker)."
   },
   "/resources/proposal-content-audit-register": {
     "slot": "purpose",
     "title": "Decide whether to keep, replace or exclude an answer",
-    "body": "In the worked register, keep the approved workshop statement within the scope supported by its playbook. A price copied from an older quote needs a current approved source. A customer example needs explicit permission before reuse. Keep the source, approved scope, owner and next review date together in each row. Use the [approved-answer retirement guide](/resources/how-to-retire-and-replace-an-approved-rfp-answer) when a replacement supersedes the old wording."
+    "body": "In the worked register, keep the approved workshop statement within the scope supported by its playbook. A price copied from an older quote needs a current approved source. A customer example needs explicit permission before reuse. Keep the source, approved scope, owner and next review date together in each row. Use the [approved-answer retirement guide](/resources/how-to-retire-and-replace-an-approved-rfp-answer) when a replacement supersedes the old wording. Use the [RFP evidence citation guide](/resources/product-evidence-skill-for-rfp-answers) to check the source behind reused claims. For customer examples, verify permissions with the [reference and past performance brief](/resources/customer-reference-and-past-performance-brief)."
   },
   "/use-cases-library/change-impact-analysis": {
     "slot": "case:files",
@@ -82,12 +82,12 @@
   "/resources/presales-implementation-handoff": {
     "slot": "purpose",
     "title": "Separate signed terms from items needing a decision",
-    "body": "Use the dated customer commitment in the handoff example to record the accepted version, owner and receiving lead. Mark any unsigned exception separately and keep it out of the baseline until there is written approval. Track supplier issues in the [one-page status report](/resources/one-page-project-status-report); use the [vendor escalation email](/resources/vendor-escalation-email-template) when an item misses its agreed deadline."
+    "body": "Use the dated customer commitment in the handoff example to record the accepted version, owner and receiving lead. Mark any unsigned exception separately and keep it out of the baseline until there is written approval. Track supplier issues in the [one-page status report](/resources/one-page-project-status-report); use the [vendor escalation email](/resources/vendor-escalation-email-template) when an item misses its agreed deadline. Record who received each approved obligation in the [signed commitment handover register](/resources/signed-commitment-handover-register)."
   },
   "/resources/competitive-battlecard-and-objection-playbook": {
     "slot": "purpose",
     "title": "Use the customer brief for external conversations",
-    "body": "Use the fictional evaluation brief to compare customer-visible evidence and decide what to verify next. Before sharing any tailored brief, remove pricing boundaries, internal objection tactics, unsupported competitor statements, comments and tracked changes. Keep source versions and validation dates in the working copy used by the deal team."
+    "body": "Use the fictional evaluation brief to compare customer-visible evidence and decide what to verify next. Before sharing any tailored brief, remove pricing boundaries, internal objection tactics, unsupported competitor statements, comments and tracked changes. Keep source versions and validation dates in the working copy used by the deal team. Use a [win/loss report example](/use-cases-library/win-loss-analysis) to identify patterns worth testing and the [buyer interview script](/resources/buyer-win-loss-interview-and-debrief-guide) to verify the reasons with buyers. Cite only approved examples from the [customer reference brief](/resources/customer-reference-and-past-performance-brief)."
   },
   "/resources/customer-reference-and-past-performance-brief": {
     "slot": "purpose",
@@ -97,17 +97,17 @@
   "/resources/rfp-amendment-acknowledgment-tracker": {
     "slot": "purpose",
     "title": "Trace an amendment from receipt to the revised filing",
-    "body": "In the sample workbook, log the requirement ID, previous and revised values, amendment citation and every affected volume. State whether the change affects the quote and who must review it again. Keep the acknowledgement and resubmission receipts separately and check the [RFP file checklist](/resources/rfp-volume-and-file-checklist) before filing the updated package."
+    "body": "In the sample workbook, log the requirement ID, previous and revised values, amendment citation and every affected volume. State whether the change affects the quote and who must review it again. Keep the acknowledgement and resubmission receipts separately and check the [RFP file checklist](/resources/rfp-volume-and-file-checklist) before filing the updated package. Record any question that still needs a buyer reply in the [clarification log](/resources/rfi-response-workbook-and-clarification-log). Before resubmitting, use the [signature and version checklist](/resources/final-bid-signature-and-version-checklist) to verify the replacement files."
   },
   "/resources/vendor-ai-security-review-skill": {
     "slot": "purpose",
     "title": "Send the questionnaire and retain the review report",
-    "body": "Use the editable governance questionnaire to collect vendor answers, acceptable artifacts, scope and reviewer follow-up. The package’s worked report is an example of the reviewer’s output. Have the relevant owner verify evidence and document a review decision before accepting any vendor claim."
+    "body": "Use the editable governance questionnaire to collect vendor answers, acceptable artifacts, scope and reviewer follow-up. The package’s worked report is an example of the reviewer’s output. Have the relevant owner verify evidence and document a review decision before accepting any vendor claim. Use the [security questionnaire template](/resources/security-questionnaire-template) to collect vendor answers and the [evidence check guide](/resources/security-questionnaire-evidence-check-skill) to verify scope and dates. The [human-reviewed questionnaire case](/use-cases-library/security-questionnaire-response) shows how to record a conflict for follow-up."
   },
   "/resources/commercial-proposal-drafting-from-discovery-notes": {
     "slot": "purpose",
     "title": "Choose the editable Word template or the worked proposal",
-    "body": "Use the blank technical proposal DOCX for a structured technical submission. The discovery package and completed proposal show how source notes become a draft; verify the commercial terms and any assumptions against the approved quote. Compare the [Technical Proposal example](/use-cases-library/solution-proposal) when you need to carry an open requirement into a reviewed draft."
+    "body": "Use the blank technical proposal DOCX for a structured technical submission. The discovery package and completed proposal show how source notes become a draft; verify the commercial terms and any assumptions against the approved quote. Compare the [Technical Proposal example](/use-cases-library/solution-proposal) when you need to carry an open requirement into a reviewed draft. Separate confirmed requirements from open questions in the [discovery confirmation record](/resources/discovery-meeting-confirmation-record). Then structure scope, charges, and renewal terms in the [software proposal template](/resources/software-proposal-template)."
   },
   "/resources/enterprise-it-and-cloud-rfp-response-template": {
     "slot": "purpose",
@@ -117,27 +117,28 @@
   "/resources/software-implementation-kickoff-roadmap-deck": {
     "slot": "purpose",
     "title": "Match the kickoff milestones to the 16-week workbook",
-    "body": "The Talon example has 450 users and three integrations, beginning 11 January 2027 and targeting acceptance by 30 April. Compare the deck with the [RACI and phase schedule workbook](/resources/delivery-raci-and-phase-schedule-workbook) before the kickoff. If a prerequisite moves, update the dependent milestone and its accountable owner in both places."
+    "body": "The Talon example has 450 users and three integrations, beginning 11 January 2027 and targeting acceptance by 30 April. Compare the deck with the [RACI and phase schedule workbook](/resources/delivery-raci-and-phase-schedule-workbook) before the kickoff. If a prerequisite moves, update the dependent milestone and its accountable owner in both places. Use the [implementation timeline example](/use-cases-library/implementation-timeline) to show how a dependency changes the plan. Capture the buyer’s approval and the evidence for each closed milestone in the [acceptance tracker](/resources/implementation-milestone-acceptance-tracker)."
   },
   "/resources/discovery-meeting-confirmation-record": {
     "slot": "worked",
     "title": "Use the buyer reply for the point it confirms",
-    "body": "In the Northlake Dispatch example, Iris Moon’s dated reply confirms the West and East pilot depots while the launch date and history period remain open. Keep each point under its original decision ID and keep the next owner in the action log. Record a reply as evidence for that point; retain the formal signature as a separate step. Use the [interview worksheet and decision log](/resources/api-integration-interview-worksheet) to recover the original wording."
+    "body": "In the Northlake Dispatch example, Iris Moon’s dated reply confirms the West and East pilot depots while the launch date and history period remain open. Keep each point under its original decision ID and keep the next owner in the action log. Record a reply as evidence for that point; retain the formal signature as a separate step. Use the [interview worksheet and decision log](/resources/api-integration-interview-worksheet) to recover the original wording. Record changes to a confirmed decision in the [project decision log](/resources/project-decision-log-template). Use the [follow-up email example](/use-cases-library/meeting-follow-up-email) to recap who owns the remaining items and when they are due."
   },
   "/resources/buyer-review-agenda-for-a-software-proposal": {
     "slot": "purpose",
     "title": "Separate buyer feedback from the seller’s approval",
-    "body": "Use the Word agenda to record what the buyer wants reviewed and the decision expected in the meeting. Use the companion seller approval XLSX to trace the proposal version, pricing exception, requested correction and final approver. The buyer’s feedback helps revise the offer; release it after the seller’s authorized decision is recorded."
+    "body": "Use the Word agenda to record what the buyer wants reviewed and the decision expected in the meeting. Use the companion seller approval XLSX to trace the proposal version, pricing exception, requested correction and final approver. The buyer’s feedback helps revise the offer; release it after the seller’s authorized decision is recorded. Use the [Technical Proposal example](/use-cases-library/solution-proposal) to bring unresolved scope questions into the review. The [customer evaluation agenda](/use-cases-library/customer-evaluation-meeting-agenda) shows how to assign discussion time and owners. Record a price exception internally in the [Deal Desk approval request](/resources/deal-desk-approval-request-template)."
   },
   "/resources/bid-score-sensitivity-workbook": {
     "slot": "worked",
     "title": "Recalculate the result after Delivery falls one point",
-    "body": "Check the mandatory gates first, compare the weighted score with the approval threshold, then record the authorized decision. Skyline passes the mandatory gates in both scenarios.\n\nReview the [Go / No-Go worked case](/use-cases-library/go-no-go-decision) for how a score informs a decision memo."
+    "body": "Check the mandatory gates first, compare the weighted score with the approval threshold, then record the authorized decision. Skyline passes the mandatory gates in both scenarios.\n\nReview the [Go / No-Go worked case](/use-cases-library/go-no-go-decision) for how a score informs a decision memo. Use the [bid/no-bid scorecard](/resources/rfp-bid-no-bid) to identify conditions that rule out a bid. Use the [weighted vendor scorecard](/resources/weighted-it-vendor-evaluation-scorecard) to see how weighting works in a supplier comparison."
   },
   "/resources/rfp-security-compliance": {
     "slot": "scenario",
-    "title": "Choose the right security questionnaire resource",
-    "body": "Use the [Excel questionnaire](/resources/security-questionnaire-template) to draft a single response. Use the [evidence check skill](/resources/security-questionnaire-evidence-check-skill) to review citations and scope. See the [security questionnaire response case](/use-cases-library/security-questionnaire-response) for a worked review where a human corrects the response before release."
+    "title": "How to review an RFP security response before submission",
+    "anchor": "review-an-rfp-security-response",
+    "body": "Review an RFP security response in three passes: trace the requirement to the current bid documents, check evidence against the proposed deployment, and record the release decision.\n\n### Trace each claim to the buyer’s requirement\n\nRecord the clause, any amendment, the response owner, and the evidence in an [RFP compliance matrix](/use-cases-library/rfp-compliance-matrix). If the buyer’s wording leaves a requirement open to interpretation, list it in the [clarification log](/resources/rfi-response-workbook-and-clarification-log) with a due date and owner.\n\n### Verify the answer for the proposed deployment\n\nDraft in the [Excel security questionnaire](/resources/security-questionnaire-template), then run an [evidence check](/resources/security-questionnaire-evidence-check-skill). Confirm the source covers the product, deployment, and time period described in the answer. Escalate expired or conflicting evidence to the control owner.\n\n### Record what can be sent\n\nBefore submission, record which answers are approved, which need a qualified response, and which are still awaiting evidence. The [human-reviewed questionnaire case](/use-cases-library/security-questionnaire-response) shows how a reviewer corrects an access-review conflict and leaves an unsupported answer open."
   },
   "/resources/sales-demo-environment-checklist": {
     "slot": "demo",
@@ -147,12 +148,12 @@
   "/resources/security-questionnaire-template": {
     "slot": "contents",
     "title": "Confirm the allowed scope before reusing an answer",
-    "body": "In a fictional review, the evidence owner approves only the single sentence under A5 that matches the source and the applicable deployment. Record the original answer, source and scope, proof expiry, approver, and the condition that sends the item to manual review. Keep the rest of the questionnaire open until its evidence has been checked. Use the [evidence check skill](/resources/security-questionnaire-evidence-check-skill) or see the [human-reviewed response case](/use-cases-library/security-questionnaire-response)."
+    "body": "In a fictional review, the evidence owner approves only the single sentence under A5 that matches the source and the applicable deployment. Record the original answer, source and scope, proof expiry, approver, and the condition that sends the item to manual review. Keep the rest of the questionnaire open until its evidence has been checked. Use the [evidence check skill](/resources/security-questionnaire-evidence-check-skill) or see the [human-reviewed response case](/use-cases-library/security-questionnaire-response). For answers reused in an RFP, apply the [product evidence citation guide](/resources/product-evidence-skill-for-rfp-answers) to tie each claim to an approved source."
   },
   "/resources/security-questionnaire-evidence-check-skill": {
     "slot": "worked",
     "title": "Escalate evidence that is stale or conflicts with its source",
-    "body": "Use the Pine Compute example to identify the control and deployment scope before comparing citations. In a separate scope-check example, S8 needed fresh confirmation because T1 expired on June 30, 2026. For S9, T2 said quarterly and T3 said monthly for the same team and date. Ask the evidence owner which frequency applies. For S10, reuse the exact approved CSV wording from T4 while the approval remains current and the product scope matches. For a separate example of human review, open the [security questionnaire response case](/use-cases-library/security-questionnaire-response)."
+    "body": "Use the Pine Compute example to identify the control and deployment scope before comparing citations. In a separate scope-check example, S8 needed fresh confirmation because T1 expired on June 30, 2026. For S9, T2 said quarterly and T3 said monthly for the same team and date. Ask the evidence owner which frequency applies. For S10, reuse the exact approved CSV wording from T4 while the approval remains current and the product scope matches. For a separate example of human review, open the [security questionnaire response case](/use-cases-library/security-questionnaire-response). Use the [questionnaire template](/resources/security-questionnaire-template) to keep the answer, evidence, and owner together. For claims reused in an RFP, use the [product evidence citation guide](/resources/product-evidence-skill-for-rfp-answers) to carry the approved citation into the response."
   },
   "/use-cases-library/meeting-follow-up-email": {
     "slot": "case:Client Meeting Follow-Up Email Example",
@@ -177,7 +178,7 @@
   "/resources/custom-development-work-package-estimator": {
     "slot": "worked",
     "title": "Review the Build and Test estimates before pricing",
-    "body": "In the example workbook, the team estimates interfaces, business-unit mapping and reports separately. Change the quantity for an applicable work package and check the Build and Test totals before asking the consulting lead to review the assumptions. Leave an unknown effort cell blank and enter zero only when the work is ruled out. Keep the estimate separate from any fixed price already agreed. Once the reviewer clears the assumptions and hours, [turn effort estimates into a proposal price](https://noumi.ai/blog/proposal-pricing) by applying the rates and commercial terms for the new scope."
+    "body": "In the example workbook, the team estimates interfaces, business-unit mapping and reports separately. Change the quantity for an applicable work package and check the Build and Test totals before asking the consulting lead to review the assumptions. Leave an unknown effort cell blank and enter zero only when the work is ruled out. Keep the estimate separate from any fixed price already agreed. Once the reviewer clears the assumptions and hours, [turn effort estimates into a proposal price](https://noumi.ai/blog/proposal-pricing) by applying the rates and commercial terms for the new scope. Look up approved role rates in the [professional services rate card](/resources/professional-services-rate-card-template), then [check the quote against delivery costs](/resources/how-to-check-a-software-quote-against-delivery-costs) before quoting a fixed fee."
   },
   "/resources/it-request-for-quotation-pricing-schedule": {
     "slot": "purpose",

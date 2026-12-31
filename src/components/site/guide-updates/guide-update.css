@@ -3,7 +3,7 @@
   min-width: 0;
   overflow-wrap: anywhere;
 }
-.guide-update :where(h3, p, table) {
+.guide-update :where(h2, h3, p, table) {
   margin-block: 0.65rem;
 }
 .guide-update h3 {

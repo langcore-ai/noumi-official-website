@@ -1,6 +1,6 @@
 import updates from './guide-updates.json'
 
-type GuideUpdate = { slot: string; title: string; body: string }
+type GuideUpdate = { slot: string; title: string; body: string; anchor?: string }
 
 const byPath: Readonly<Partial<Record<string, GuideUpdate>>> = updates
 

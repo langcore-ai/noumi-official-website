@@ -857,6 +857,21 @@
   max-width: 960px;
   margin: clamp(42px, 5.1vw, 76px) auto 0;
 }
+.detailShell .readingEditorial {
+  max-width: none;
+  margin: 0;
+}
+.readingEditorial .articleRow {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+.readingEditorial .articleRow:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.detailShell :global(#rfp-matrix-demo) {
+  scroll-margin-top: calc(var(--official-header-height, 70px) + 26px);
+}
 .workflowCta {
   max-width: 960px;
   margin-inline: auto;

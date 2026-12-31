@@ -1,3 +1,4 @@
+import { presalesEditorial, presalesEditorialHtml } from './presales-page-editorial'
 import { replaceLegacyTrialCtas, trialCta } from './legacy-trial-cta'
 
 // These three original CMS templates also exist in published JSON snapshots.
@@ -49,11 +50,16 @@ export function prepareFeatureHtml(slug: string, source: string): string {
   if (!isLegacyFeature(slug) || !html.includes('-hero-sub"')) return html
   const feature = features[slug]
   const hero = trialCta('feature', 'hero')
+  const editorial = presalesEditorial(slug)
+  const sourceWithExample = editorial?.slot === 'feature'
+    ? html.replace(/(class="ws-card-title">Project-level or global[^<]*<\/h3>[\s\S]*?<\/section>)/,
+        (_match, scope: string) => scope + `<div class="presales-feature-editorial">${presalesEditorialHtml(editorial, 2)}</div>`)
+    : html
 
   // The renderer already supplies main. Preserve style selectors when repairing
   // h2 -> h4 jumps, and leave all unrelated attributes and inline scripts alone.
   return (
-    html
+    sourceWithExample
       // The imported :root rules also override navigation and footer fonts.
       // Inherit the shared site families, leaving other CMS styles intact.
       .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, (style) =>

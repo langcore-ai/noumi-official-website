@@ -2,6 +2,8 @@ import { OFFICIAL_PRODUCT_AUTH_TARGET_PATH, OFFICIAL_PRODUCT_AUTH_URL } from './
 import chatgpt from '@/app/(frontend)/compare/chatgpt.json'
 import seeds from './compare-seed.json'
 import proofCopy from './compare-proof-copy.json'
+import { presalesRevisions } from './presales-revisions'
+import { presalesEditorial, presalesEditorialHtml } from './presales-page-editorial'
 
 export type ComparePageContent = {
   slug: string
@@ -90,7 +92,7 @@ const proofImageAlts: Record<ProofImage, string[]> = {
 }
 
 /** Contextualize reviewed proof while keeping the actual evidence, downloads and interactions intact. */
-function renderSharedProductHtml(slug: string): string {
+function renderSharedProductHtml(slug: string, modified: string): string {
   const copy = competitorProofCopy[slug]
   if (!copy) return sharedProductHtml
 
@@ -112,6 +114,18 @@ function renderSharedProductHtml(slug: string): string {
     for (const original of proofImageAlts[key]) {
       html = html.replace(`alt="${original}"`, `alt="${escapeHtml(copy.alt[key])}"`)
     }
+  }
+  const editorial = presalesEditorial(slug)
+  if (editorial?.slot === 'compare') {
+    const displayDate = new Date(modified).toLocaleDateString('en-GB', {
+      timeZone: 'UTC',
+      dateStyle: 'medium',
+    })
+    const timestamp = `<p class="ed-proof-context">Page updated <time datetime="${escapeHtml(modified)}">${escapeHtml(displayDate)}</time>.</p>`
+    html = html.replace(
+      /(<h2 id="bv-accuracy-title">[^<]*<\/h2>\s*<p[^>]*>[\s\S]*?<\/p>)/,
+      (_match, introduction: string) => introduction + timestamp + presalesEditorialHtml(editorial),
+    )
   }
   return html
 }
@@ -183,6 +197,9 @@ export function renderComparePage(
   const isChatGPT = content.slug === 'noumi-vs-chatgpt'
   const name = escapeHtml(content.competitor)
   const path = `/compare/${encodeURIComponent(content.slug)}`
+  const editorialRevision = presalesRevisions[path] ?? '2026-12-15'
+  const cmsRevision = content.updatedAt?.slice(0, 10)
+  const modified = cmsRevision && cmsRevision > editorialRevision ? cmsRevision : editorialRevision
   const title = content.title || `Noumi vs ${content.competitor} for solution consultants | Noumi`
   const description =
     (isChatGPT && content.description === 'Compare Noumi’s specialist workspace for solution consultants with ChatGPT, from requirements analysis to complete, editable proposals, matrices and presentations.'
@@ -211,7 +228,7 @@ export function renderComparePage(
     isDetail: true,
     styles: [...chatgpt.styles, 'v5-comparisons'],
     html:
-      breadcrumb + hero + table + renderSharedProductHtml(content.slug) +
+      breadcrumb + hero + table + renderSharedProductHtml(content.slug, modified) +
       renderQuestions(questions, name) + renderRelatedComparisons(content.slug, published),
     schema: {
       '@context': 'https://schema.org',
@@ -224,7 +241,7 @@ export function renderComparePage(
           headline: `Noumi vs ${content.competitor}`,
           author: { '@type': 'Organization', name: 'Noumi' },
           ...(content.publishedAt && { datePublished: content.publishedAt.slice(0,10) }),
-          dateModified: content.updatedAt && content.updatedAt > '2026-12-15' ? content.updatedAt.slice(0,10) : '2026-12-15',
+          dateModified: modified,
           image: 'https://noumi.ai/compare-pages/assets/v3-deliverables/workspace-client.webp',
           description,
         },

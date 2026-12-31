@@ -85,7 +85,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           (/^\d{4}-\d{2}-\d{2}/.test(post.publishedAt || '') ? post.publishedAt : undefined),
       ),
     ),
-    ...comparisons.map(({ path, updatedAt }) => entry(path, latest(updatedAt))),
+    ...comparisons.map(({ path, updatedAt }) => entry(path, latest(updatedAt, presalesRevisions[path]))),
     ...Array.from(caseSlugs, (slug) => entry('/use-cases/' + slug)),
     entry('/features', FEATURE_HUB_UPDATED),
     ...getPluginsSitemapPaths().map(({ path, lastModified }) => entry(path, lastModified)),

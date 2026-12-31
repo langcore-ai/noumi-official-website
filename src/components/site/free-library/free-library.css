@@ -1644,6 +1644,9 @@ html:has(main[data-free-library]) {
   color: #2d2b38;
 }
 
+#rfp-matrix-workbook {
+  scroll-margin-top: calc(var(--official-header-height, 70px) + 26px);
+}
 .fl-article {
   width: min(720px, 100%);
   margin: 128px auto 0;

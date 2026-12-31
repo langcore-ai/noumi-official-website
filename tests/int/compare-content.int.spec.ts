@@ -81,7 +81,16 @@ describe('comparison content catalogue', () => {
         expect(current.textContent).toContain(copy[key].context)
         expect(contexts.has(copy[key].context)).toBe(false)
         contexts.add(copy[key].context)
-        expect(attributes(current)).toEqual(attributes(previous))
+        const preserved = current.cloneNode(true) as Element
+        const editorial = preserved.querySelector('.presales-editorial')
+        if (content.slug === 'noumi-vs-qorusdocs' && key === 'accuracy') {
+          expect(editorial?.textContent).toContain('Noumi-only test')
+          expect(editorial?.querySelector('a[href="/use-cases-library/ai-document-generator"]')).not.toBeNull()
+          editorial?.remove()
+        } else {
+          expect(editorial).toBeNull()
+        }
+        expect(attributes(preserved)).toEqual(attributes(previous))
         for (const paragraph of previous.querySelectorAll('p')) {
           expect(current.textContent).toContain(paragraph.textContent)
         }

@@ -38,6 +38,10 @@ Noumi compared the AsterVale RFP and buyer checklist with five reference files. 
 
 The buyer requested central review of employee conversations. The product guide rules out central administrator access to private conversations, so AV-026 is partially met. Q-01 asks whether reviewing shared project files would satisfy the buyer.
 
+## How should the bid team track open items?
+
+Record buyer questions separately from contract terms that need internal approval. In the AsterVale bid, keep Q-01 open until the buyer confirms whether evidence from shared project files satisfies AV-026. Use the [RFI clarification log](/resources/rfi-response-workbook-and-clarification-log) to record the original requirement, the question, its owner, and the buyer’s answer.
+
 ## How does the gap affect the bid?
 
 Check the product version and deployment before reusing an answer. Keep the exception open until the buyer responds. See the disclosure in the [Technical Proposal example](/use-cases-library/solution-proposal) or learn [how to use AI for RFP responses](https://noumi.ai/blog/how-to-use-ai-for-rfps).`,

@@ -4,6 +4,11 @@ import { supplementFor } from '@/lib/site/free-library-supplements'
 import { EmailReader, EmailSnippet } from './EmailReader'
 import { pageSize } from '@/lib/site/free-library-pagination'
 import { LibraryConnection } from '../LibraryConnection'
+import { DetailReadingLayout } from '../detail-reading/DetailReadingLayout'
+import { rfpMatrixCaseCard, rfpMatrixResourceSlug, rfpMatrixWorkbookId } from '../detail-reading/rfp-matrix'
+import { PresalesEditorial } from '../editorial/PresalesEditorial'
+import { ReadingPrompt } from '../reading-prompt/ReadingPrompt'
+import { presalesEditorial } from '@/lib/site/presales-page-editorial'
 import { cardFor, catalogue, coverFor } from '@/lib/site/free-library-cards'
 import { selectCards } from '@/lib/site/free-library-browse'
 import { matchesResourceType } from '@/lib/site/free-library-search'
@@ -1175,13 +1180,50 @@ export function Supplements({
   )
 }
 
+function ResourceArticle({ matrixReading, children }: {
+  matrixReading: boolean
+  children: ReactNode
+}) {
+  const article = <article className="fl-article" data-reading-prompt-body>{children}</article>
+  if (!matrixReading) return article
+  return (
+    <DetailReadingLayout
+      kind="resource"
+      related={rfpMatrixCaseCard}
+      sections={[
+        { id: rfpMatrixWorkbookId, label: 'Workbook preview' },
+        { id: 'fl-what', label: 'When to use it' },
+        { id: 'fl-inside', label: 'Workbook contents' },
+        { id: 'fl-how', label: 'How to fill it in' },
+        { id: 'fl-limits', label: 'Verification limits' },
+        { id: 'fl-faq', label: 'FAQs' },
+      ]}
+    >
+      {article}
+    </DetailReadingLayout>
+  )
+}
+
 export function FreeResourcePage({ item }: { item: Resource }) {
+  const matrixReading = item.slug === rfpMatrixResourceSlug
+  const editorial = presalesEditorial(item.slug)
+  const nistProfile = item.slug === 'nist-ai-600-1-generative-ai-profile'
+  const nistExampleLabel = 'Download the Noumi worked example (PDF)'
   preloadLibraryFonts()
   const isEmail = item.format === 'Email'
   const extra = supplementFor(item.slug)
   const isDealDesk = item.slug === 'deal-desk-approval-request-template'
   const scenario = scenarioFor(item)
   const updated = libraryModifiedAt(pathFor(item.slug))
+  const showUpdated = Boolean(item.edition && item.source) ||
+    (Boolean(editorial) && item.slug !== 'rfp-bid-no-bid')
+  const updatedTime = showUpdated ? (
+    <>Updated{' '}
+      <time dateTime={updated}>
+        {new Date(updated).toLocaleDateString('en-GB', { timeZone: 'UTC', dateStyle: 'medium' })}
+      </time>.
+    </>
+  ) : null
   const facts = fileFacts(item)
   const comparison = item.edition?.comparison
   const next = bySlug(item.next[1])!
@@ -1233,8 +1275,9 @@ export function FreeResourcePage({ item }: { item: Resource }) {
                   : 'Use an offline AI assistant that can read and write local Markdown files.'}
               </p>
             )}
+            {editorial?.slot === 'hero' && <PresalesEditorial entry={editorial} level={2} />}
             <DetailActions
-              item={cardFor(item)}
+              item={nistProfile ? { ...cardFor(item), companionAction: nistExampleLabel } : cardFor(item)}
               kind={item.kind}
               isThirdPartySkill={Boolean(item.source && item.kind === 'skill')}
               companion={
@@ -1244,9 +1287,11 @@ export function FreeResourcePage({ item }: { item: Resource }) {
                   format: item.companion.format,
                   shareParam: item.companion.shareParam,
                   originalLabel:
-                    item.slug === 'software-proposal-template'
-                      ? 'Download general template (DOCX)'
-                      : item.companion.originalLabel,
+                    nistProfile
+                      ? 'Download NIST AI 600-1 (official PDF)'
+                      : item.slug === 'software-proposal-template'
+                        ? 'Download general template (DOCX)'
+                        : item.companion.originalLabel,
                 }
               }
             />
@@ -1281,7 +1326,7 @@ export function FreeResourcePage({ item }: { item: Resource }) {
           {isEmail && item.messages ? (
             <EmailReader key={item.slug} item={ev(item)} messages={item.messages} />
           ) : (
-            <figure className="fl-proof">
+            <figure className="fl-proof" id={matrixReading ? rfpMatrixWorkbookId : undefined}>
               {item.kind === 'prompt' ? (
                 <div className="fl-proof-prompt" id="fl-prompt">
                   <pre tabIndex={0} aria-label="Copy-ready prompt text">
@@ -1322,7 +1367,7 @@ export function FreeResourcePage({ item }: { item: Resource }) {
             </figure>
           )}
 
-          <article className="fl-article">
+          <ResourceArticle matrixReading={matrixReading}>
             <Section
               id="fl-what"
               title={
@@ -1437,6 +1482,7 @@ export function FreeResourcePage({ item }: { item: Resource }) {
               {!isEmail && item.kind === 'template' && item.body && !item.inside.length && (
                 <p>{item.body}</p>
               )}
+              {editorial?.slot === 'purpose' && <PresalesEditorial entry={editorial} />}
             </Section>
             {isEmail && item.emailExample && (
               <Section id="fl-worked-example" title={item.emailExample.workedTitle}>
@@ -1446,7 +1492,12 @@ export function FreeResourcePage({ item }: { item: Resource }) {
             )}
             {item.companion && !isDealDesk && (
               <Section id="fl-worked-example" title={item.companion.sectionTitle}>
-                <p>{item.companion.summary}</p>
+                {editorial?.slot === 'example' && <PresalesEditorial entry={editorial} />}
+                {editorial?.slot === 'replaceExample' ? (
+                  <PresalesEditorial entry={editorial} />
+                ) : (
+                  <p>{item.companion.summary}</p>
+                )}
                 {comparison && (
                   <table className="fl-comparison">
                     <caption>{comparison.caption}</caption>
@@ -1557,7 +1608,7 @@ export function FreeResourcePage({ item }: { item: Resource }) {
                     className="fl-btn fl-btn-secondary"
                     href={assetFor(item.companion.file)}
                   >
-                    {item.edition?.companionAction ??
+                    {(nistProfile ? nistExampleLabel : item.edition?.companionAction) ??
                       (item.companion.label.startsWith('Download ')
                         ? item.companion.label
                         : `Download ${item.companion.label}`)}{' '}
@@ -1575,6 +1626,7 @@ export function FreeResourcePage({ item }: { item: Resource }) {
               </Section>
             )}
             <Supplements item={item} extra={extra} />
+            {editorial?.slot === 'beforeContents' && <PresalesEditorial entry={editorial} level={2} />}
             {item.inside.length > 0 && (
               <Section
                 id="fl-inside"
@@ -1585,9 +1637,11 @@ export function FreeResourcePage({ item }: { item: Resource }) {
                     <li key={x}>{x}</li>
                   ))}
                 </ul>
+                {editorial?.slot === 'inside' && <PresalesEditorial entry={editorial} />}
               </Section>
             )}
             <Section id="fl-how" title={item.howTitle || 'How to use ' + item.topic}>
+              {editorial?.slot === 'steps' && <PresalesEditorial entry={editorial} />}
               <ol className="fl-numbered">
                 {item.steps.map((s) => (
                   <li key={s}>{contextText(item, s)}</li>
@@ -1655,7 +1709,7 @@ export function FreeResourcePage({ item }: { item: Resource }) {
                   if the buyer asks for one.
                 </p>
               )}
-              <LibraryConnection resource={item.slug} />
+              {!matrixReading && <LibraryConnection resource={item.slug} />}
               {item.slug === 'rfp-bid-no-bid' && item.file && (
                 <FederalRfpScreen item={item} download={item.file} />
               )}
@@ -1768,20 +1822,10 @@ export function FreeResourcePage({ item }: { item: Resource }) {
                 </div>
               </Section>
             )}
+            {updatedTime && !item.source && <p className="fl-licence">{updatedTime}</p>}
             {item.source && (
               <p className="fl-licence" id="fl-source">
-                {item.edition && (
-                  <>
-                    Updated{' '}
-                    <time dateTime={updated}>
-                      {new Date(updated).toLocaleDateString('en-GB', {
-                        timeZone: 'UTC',
-                        dateStyle: 'medium',
-                      })}
-                    </time>
-                    .{' '}
-                  </>
-                )}
+                {updatedTime && <>{updatedTime}{' '}</>}
                 Source: {item.edition && item.source.by.replace(/[. ]+$/, '') + '. '}
                 {item.source.url ? (
                   <span className="fl-reference">
@@ -1819,7 +1863,7 @@ export function FreeResourcePage({ item }: { item: Resource }) {
                 </span>
               </p>
             )}
-          </article>
+          </ResourceArticle>
 
           <section className="fl-next" aria-labelledby="fl-next">
             <h2 id="fl-next" className="fl-sr">
@@ -1869,6 +1913,7 @@ export function FreeResourcePage({ item }: { item: Resource }) {
           )}
           <CollectionCard />
         </div>
+        <ReadingPrompt key={item.slug} pathname={pathFor(item.slug)} kind="resource" />
       </main>
     </DownloadFeedback>
   )

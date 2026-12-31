@@ -1,3 +1,4 @@
+import '@/components/site/editorial/presales-editorial.css'
 import type { ReactNode } from 'react'
 import { pageGraph } from '@/lib/site/page-evidence'
 import { StructuredData } from '@/components/site/StructuredData'

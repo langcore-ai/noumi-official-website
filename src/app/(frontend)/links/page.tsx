@@ -1,16 +1,12 @@
 import { NextSteps } from '@/components/site/NextSteps'
 import { pageGraph } from '@/lib/site/page-evidence'
 import { createManagedMetadata, getManagedJsonLd } from '@/lib/site/managed-settings'
-import Link from 'next/link'
 
 import { StructuredData } from '@/components/site/StructuredData'
 import { getOfficialFriendlyLinks, type OfficialFriendlyLinkView } from '@/lib/site/official-cms'
-import {
-  OFFICIAL_PRODUCT_AUTH_TARGET_PATH,
-  OFFICIAL_PRODUCT_AUTH_URL,
-  OFFICIAL_SITE_URL,
-} from '@/lib/site/official-site'
+import { OFFICIAL_SITE_URL } from '@/lib/site/official-site'
 
+import { DirectoryBadge } from './DirectoryBadge'
 import styles from './links.module.css'
 
 /** links 页面 SEO 标题。 */
@@ -37,10 +33,10 @@ export async function generateMetadata() {
  * @param links 友情链接列表
  * @returns JSON-LD 数据
  */
-function createLinksJsonLd(links: OfficialFriendlyLinkView[]) {
+async function createLinksJsonLd(links: OfficialFriendlyLinkView[]) {
   const pageUrl = `${OFFICIAL_SITE_URL}${LINKS_PAGE_PATH}`
 
-  return {
+  const defaults = {
     '@context': 'https://schema.org',
     '@graph': [
       {
@@ -70,42 +66,77 @@ function createLinksJsonLd(links: OfficialFriendlyLinkView[]) {
           },
         ],
       },
-      {
-        '@type': 'ItemList',
-        '@id': `${pageUrl}#directory-list`,
-        name: 'Noumi on AI Tool Directories',
-        numberOfItems: links.length,
-        itemListElement: links.map((link, index) => ({
-          '@type': 'ListItem',
-          position: index + 1,
-          name: link.title,
-          url: link.href,
-        })),
-      },
     ],
   }
-}
-
-/**
- * 合并 reveal 动画类名。
- * @param delayClass 延迟类名
- * @returns className
- */
-function getRevealClass(delayClass?: string): string {
-  return ['reveal', styles.reveal, delayClass].filter(Boolean).join(' ')
-}
-
-/**
- * 复刻静态稿中的卡片进入延迟。
- * @param index 当前卡片序号
- * @returns className
- */
-function getCardRevealClass(index: number): string {
-  if (index === 0) {
-    return getRevealClass()
+  // The CMS may contain an older ItemList. Keep its other SEO nodes intact.
+  const data = pageGraph(LINKS_PAGE_PATH, await getManagedJsonLd(LINKS_PAGE_PATH, defaults))
+  if (!data || !('@graph' in data) || !Array.isArray(data['@graph'])) return data
+  const list = {
+    '@type': 'ItemList',
+    '@id': `${pageUrl}#directory-list`,
+    name: 'Noumi across the web',
+    numberOfItems: links.length,
+    itemListElement: links.map((link, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: link.title,
+      url: link.href,
+    })),
   }
+  return {
+    ...data,
+    '@graph': [...data['@graph'].filter((node) => node['@type'] !== 'ItemList'), list],
+  }
+}
 
-  return getRevealClass(index < 3 ? styles.d1 : styles.d2)
+const seller: OfficialFriendlyLinkView = {
+  id: 'g2-agentwill',
+  title: 'G2',
+  description: 'View Noumi on G2 under AGENTWILL',
+  href: 'https://www.g2.com/sellers/agentwill',
+  avatar: null,
+  avatarLabel: 'G2',
+}
+
+function DirectoryGlobe() {
+  return (
+    <svg className={styles.globe} viewBox="0 0 440 300" fill="none" aria-hidden="true">
+      <defs>
+        <radialGradient id="links-orb" cx="30%" cy="20%" r="86%">
+          <stop stopColor="#fafaff" />
+          <stop offset=".58" stopColor="#dfddff" />
+          <stop offset="1" stopColor="#aaa6fb" />
+        </radialGradient>
+      </defs>
+      <g transform="translate(220 150) rotate(-18)" stroke="#7068bb" strokeWidth="1.15">
+        <ellipse rx="206" ry="57" stroke="#28243f" strokeWidth="1.6" />
+        <circle r="121" fill="url(#links-orb)" />
+        <ellipse rx="91" ry="121" />
+        <ellipse rx="45" ry="121" />
+        <path d="M-121 0h242 M-109 -52h218 M-109 52h218 M-79 -92h158 M-79 92H79" />
+        <path d="M-206 0a206 57 0 0 0 412 0" stroke="#28243f" strokeWidth="1.6" />
+        <circle cx="-183" cy="26" r="9" fill="#ff784d" stroke="none" />
+        <circle cx="161" cy="35.5" r="6" fill="#181424" stroke="none" />
+      </g>
+      <g fill="#161322">
+        <path d="M76 43Q79 63 96 64Q79 67 76 85Q73 67 56 64Q74 62 76 43Z" />
+        <path d="M374 203Q376 217 389 219Q376 221 374 236Q372 221 359 219Q372 217 374 203Z" />
+      </g>
+      <rect
+        x="145"
+        y="117"
+        width="150"
+        height="66"
+        rx="33"
+        fill="#fff"
+        stroke="#17141f"
+        strokeWidth="1.5"
+      />
+      <text className={styles.wordmark} x="220" y="150" textAnchor="middle" dy=".34em">
+        Noumi.ai
+      </text>
+    </svg>
+  )
 }
 
 /**
@@ -117,15 +148,7 @@ function FriendlyLinkAvatar(props: { link: OfficialFriendlyLinkView }) {
   const { link } = props
   const avatarUrl = link.avatar?.url ?? link.avatarUrl
 
-  if (!avatarUrl) {
-    return (
-      <span aria-hidden="true" className={styles.cardAvatarText}>
-        {link.avatarLabel}
-      </span>
-    )
-  }
-
-  return <img alt="" aria-hidden="true" className={styles.cardAvatarImage} src={avatarUrl} />
+  return <DirectoryBadge label={link.avatarLabel} url={avatarUrl} />
 }
 
 /**
@@ -133,80 +156,55 @@ function FriendlyLinkAvatar(props: { link: OfficialFriendlyLinkView }) {
  * @returns links 页面
  */
 export default async function LinksPage() {
-  const links = await getOfficialFriendlyLinks()
+  const directory = await getOfficialFriendlyLinks()
+  const links = [seller, ...directory.filter(({ href }) => href.replace(/\/$/, '') !== seller.href)]
 
   return (
     <div className={`page-body ${styles.linksPage}`}>
-      <StructuredData data={pageGraph('/links',await getManagedJsonLd('/links', createLinksJsonLd(links)))!} />
+      <StructuredData data={await createLinksJsonLd(links)} />
 
       <main>
         <section aria-labelledby="links-h1" className={styles.hero}>
-          <div className={`${styles.heroCat} ${getRevealClass()}`}>
-            <img
-              alt=""
-              aria-hidden="true"
-              className={styles.heroCatImage}
-              src="/assets/links/title-cat.webp"
-            />
+          <div>
+            <h1 className={styles.heroTitle} id="links-h1">
+              Noumi, across <span>the web.</span>
+            </h1>
+            <p className={styles.heroSub}>
+              Read reviews, explore AI directories, and share Noumi with your community.
+            </p>
           </div>
-          <div className={`${styles.badge} ${getRevealClass(styles.d1)}`}>Directory Listings</div>
-          <h1 className={`${styles.heroTitle} ${getRevealClass(styles.d2)}`} id="links-h1">
-            Noumi, across the web.
-          </h1>
-          <p className={`${styles.heroSub} ${getRevealClass(styles.d3)}`}>
-            We&apos;re listed and reviewed across leading AI tool directories.
-            <br />
-            Find us, rate us, or share Noumi with your community.
-          </p>
+          <DirectoryGlobe />
         </section>
 
-        <section aria-label="Directory listings" className={styles.gridSection}>
-          <div className={styles.directoryGrid}>
-            {links.map((link, index) => (
-              <a
-                className={`${styles.directoryCard} ${getCardRevealClass(index)}`}
-                key={link.id}
-                href={link.href}
-                rel="noopener noreferrer"
-                target="_blank"
-                aria-label={`Visit ${link.title} (opens in a new tab)`}
-              >
-                <div className={styles.cardTop}>
-                  <FriendlyLinkAvatar link={link} />
-                  <div className={styles.cardInfo}>
-                    <h2 className={styles.cardDomain}>{link.title}</h2>
-                    <p className={styles.cardCategory}>{link.description}</p>
-                  </div>
-                </div>
-                <div className={styles.cardBottom}>
-                  <span className={styles.cardVisit}>
-                    Visit <span aria-hidden="true">→</span>
-                  </span>
-                </div>
-              </a>
-            ))}
-          </div>
+        <section aria-label="Directory listings" className={styles.directoryGrid}>
+          {links.map((link) => (
+            <a
+              className={link === seller ? styles.seller : styles.card}
+              key={link.id}
+              href={link.href}
+              rel="noopener noreferrer"
+              target="_blank"
+              aria-label={`Visit ${link.title} (opens in a new tab)`}
+            >
+              {link === seller ? (
+                <span aria-hidden="true" className={styles.g2}>
+                  G<sup>2</sup>
+                </span>
+              ) : (
+                <FriendlyLinkAvatar link={link} />
+              )}
+              <div className={styles.info}>
+                <h2>{link.title}</h2>
+                {link.description && link.description !== link.title && <p>{link.description}</p>}
+              </div>
+              <span className={styles.visit}>
+                Visit <span aria-hidden="true">→</span>
+              </span>
+            </a>
+          ))}
         </section>
 
         <NextSteps page="links" />
-        <section aria-labelledby="links-cta" className={`${styles.ctaBand} official-cta-band`}>
-          <h2 className={getRevealClass()} id="links-cta">
-            Across the web.
-            <br />
-            Inside <em>your workflow.</em>
-          </h2>
-          <p className={getRevealClass(styles.d1)}>Free to start. No credit card required.</p>
-          <Link
-            className={`${styles.creamButton} official-cta-button ${getRevealClass(styles.d2)}`}
-            data-analytics-cta-id="links_band_try_free"
-            data-analytics-event="official_cta_clicked"
-            data-analytics-placement="cta_band"
-            data-analytics-target-path={OFFICIAL_PRODUCT_AUTH_TARGET_PATH}
-            href={OFFICIAL_PRODUCT_AUTH_URL}
-          >
-            Try Noumi free <span aria-hidden="true">→</span>
-          </Link>
-        </section>
       </main>
     </div>
   )
